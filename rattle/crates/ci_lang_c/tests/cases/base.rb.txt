@@ -1,0 +1,101 @@
+F first | A::B#first | 9-12 | (a, b = k(2), *c, d: 1, &e) | - | - | - | - | - | 5d70ba17dadb
+F second | A::B.second | 15-15 | - | - | # second doc\n# more | - | - | - | bd6452e8c80a
+F third | A::B#third | 16-16 | (x) | - | - | - | - | - | a1f34474449e
+F <=> | A::B#<=> | 17-17 | (o) | - | - | - | - | - | 74e7a519358c
+F []= | A::B#[]= | 18-18 | (a, b) | - | - | - | - | - | eb8d4bd419f6
+F name= | A::B#name= | 19-19 | (v) | - | - | - | - | - | 51d816f0810b
+F + | A::B#+ | 20-20 | (o) | - | - | - | - | - | 8b9f4aa54080
+F s1 | A::B.s1 | 24-24 | () | - | - | - | - | - | 64ac39325eba
+F top | - | 29-71 | a, b = 1 | - | # tr\n# d | - | - | - | 4df2d79f198f
+F m | - | 83-83 | - | - | - | - | - | - | e7de1c8f76f8
+C A::B | 8-26 | < C::D.new(k(1)) | # doc a\n# doc b | bf74ba05cceb
+C M | 101-101 | - | - | c59dc8018623
+I a | - | - | require | 2
+I b/c | - | - | require_relative | 3
+I File.join("x", 'y') | - | - | load | 4
+V x | 5 | 27
+V y | 1 | 75
+V z | 2 | 75
+V a, b | 1, 2 | 76
+V q | foo { w = 1 } | 77
+V r | -> { w = 1 } | 78
+V *a, (b, c) | [1] | 79
+V i | 1 | 80
+V A | Struct.new(:a) do\n  def m; end\nend | 82
+V x | foo rescue nil | 85
+V x.y | 3 | 86
+V x[1] | 4 | 87
+L <module> > join : 4
+L first > d : 10
+L first > c : 10
+L first > b : 10
+L first > s : 11
+L first > foo : 11
+L first > baz : 11
+L first > r : 11
+L second > k : 15
+L <module> > private : 16
+L third > k : 16
+L <module> > attr_reader : 21
+L s1 > super : 24
+L s1 > super : 24
+L top > prepare : 31
+L top > prep? : 32
+L top > prep! : 33
+L top > b : 34
+L top > d : 34
+L top > b : 35
+L top > b : 37
+L top > B : 38
+L top > c : 41
+L top > b : 41
+L top > + : 42
+L top > b : 43
+L top > z : 44
+L top > map : 44
+L top > y : 44
+L top > each : 45
+L top > upcase : 46
+L top > k : 46
+L top > join : 47
+L top > call : 48
+L top > k : 48
+L top > lambda : 49
+L top > k : 49
+L top > k : 50
+L top > k : 51
+L top > k : 51
+L top > foo : 52
+L top > foo : 54
+L top > foo : 56
+L top > foo : 58
+L top > foo : 60
+L top > foo : 62
+L top > foo : 64
+L top > foo : 65
+L top > foo : 66
+L top > foo : 67
+L top > @x : 68
+L top > k : 69
+L top > k : 70
+L <module> > p : 72
+L <module> > k : 73
+L <module> > foo : 77
+L <module> > puts : 81
+L <module> > new : 82
+L <module> > y : 86
+L <module> > k : 88
+L <module> > k : 89
+L <module> > k : 89
+L <module> > k : 93
+L <module> > k : 93
+L <module> > k : 97
+L <module> > k : 97
+L <module> > k : 98
+L <module> > k : 99
+L <module> > k : 99
+L <module> > k : 100
+L <module> > k : 100
+L <module> > k : 100
+L <module> > k : 100
+N 101

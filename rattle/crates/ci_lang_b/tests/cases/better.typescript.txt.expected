@@ -1,0 +1,86 @@
+F constructor | A.constructor | 1-1 | (private readonly x: X, public y = g(2)) | - | - | - | 9861b76fb57f
+F e | A.e | 1-1 | () | number | - | - | 4b3e5bafd768
+F gen | A.gen | 1-1 | () | AsyncGenerator<T> | - | async | 5ba62eda32b6
+F m | A.m | 1-1 | () | void | - | - | dc7a2b47d0eb
+C A | 1-1 | extends B<T> implements C, D<E> | - | 60cfc3b94fe7
+L <module> > f : 1
+L constructor > g : 1
+L constructor > super : 1
+L constructor > h : 1
+L e > i : 1
+L <module> > j : 1
+N 1
+----
+F a | - | 1-1 | (x: T) | T | - | - | 4ad3fd40437c
+F c | - | 1-1 | (x: T) | Promise<T> | - | async | 782b15c896fb
+F f | - | 1-1 | (x: number) | x is 5 | - | - | 10a1791d47c2
+F h | - | 1-1 | (a?: string, b: number = i(4)) | - | - | - | d23f6967a318
+F j | - | 1-1 | ({ a, b }: { a: string; b: number }) | - | - | - | 17c7c94bebf8
+L a > b : 1
+L c > e : 1
+L f > g : 1
+L h > i : 1
+L j > k : 1
+N 1
+----
+F constructor | A.constructor | 1-1 | (@Inject(D) private d: D, @H() e) | - | - | - | 4973a7bbcf1e
+F j | A.j | 1-1 | () | void | - | - | 912777639bda
+F p | A.p | 1-1 | () | - | - | - | 45a72f4c7d68
+C A | 1-1 | - | - | 20288d6dc9d7
+L <module> > Component : 1
+L <module> > g : 1
+L <module> > Input : 1
+L <module> > Output : 1
+L constructor > Inject : 1
+L constructor > H : 1
+L <module> > I : 1
+L j > k : 1
+L <module> > N : 1
+N 1
+----
+V t | a<b>`x${c(1)}` | 1
+V u | a?.<b>(2) | 1
+V v | new A<B> | 1
+V w | a<b> | 1
+L <module> > a : 1
+L <module> > c : 1
+L <module> > a : 1
+L <module> > f : 1
+N 1
+----
+F a | - | 1-1 | (x: A<B>=c(1), y: D<E<F>>=d(2)) | - | - | - | 366be0caf343
+C X | 1-1 | A<B> | - | 48f624345d21
+C Q | 1-1 | - | - | 0d147cc95dd0
+L a > c : 1
+L a > d : 1
+L <module> > c : 1
+N 1
+----
+V a | b(1) | 2
+L <module> > b : 2
+N 2
+----
+V x | new\nA(1) | 1
+L <module> > f : 2
+N 3
+----
+F area | Box.area | 6-6 | (x: number) | Promise<number> | /** Поле. */ | async | 430529a93350
+F make | Box.make | 7-7 | (u: U) | U | - | - | 3a17a6cc749f
+F #hidden | Box.#hidden | 9-9 | () | - | - | - | 98397e1a129b
+F get | Pair.get | 12-12 | () | number | - | - | e86aaff1e459
+F lazy | - | 13-13 | () | Promise<typeof import('mermaid').default> | - | async | bf910025534e
+C Kind | 2-2 | enum | - | ad20c5e6b741
+C Outer | 3-3 | enum | - | ec4776adebab
+C Box | 4-10 | extends mix(Base)<T> implements One<T>, Two | - | 5a9550683f14
+C Shape | 11-11 | implements One | - | d637f1eb2d28
+C Pair | 12-12 | interface extends One<string>, ns.Two | - | e6cc5adf780d
+I fs | - | - | require | 14
+V fs | require<Fs>("fs") | 14
+L <module> > first : 2
+L <module> > mix : 4
+L <module> > Input : 6
+L <module> > Log : 6
+L area > mul : 6
+L make > same : 7
+L #hidden > inHidden : 9
+N 14

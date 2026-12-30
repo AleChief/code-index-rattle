@@ -1,0 +1,27 @@
+# Сверка ci_lang_c с оригиналом. В сборку порта не входит.
+[package]
+name = "ci_lang_c_reference"
+version = "0.0.0"
+edition = "2021"
+[workspace]
+[[bin]]
+name = "port"
+path = "src/port.rs"
+[[bin]]
+name = "trees"
+path = "src/trees.rs"
+[dependencies]
+ci_lang_c = { path = "../../crates/ci_lang_c" }
+bsl-parse = { path = "../../../crates/bsl-parse" }
+serde_json = "1"
+tree-sitter = "0.25"
+tree-sitter-bsl = "0.1.7"
+tree-sitter-c = "0.23"
+tree-sitter-cpp = "0.23"
+tree-sitter-c-sharp = "0.23"
+tree-sitter-php = "0.23"
+tree-sitter-ruby = "0.23"
+tree-sitter-swift = "0.7"
+[profile.dev]
+opt-level = 1
+overflow-checks = true

@@ -1,0 +1,11 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "ci_sql",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//crates/ci_match",
+        "//crates/ci_tools",
+        "@rattle//library/std",
+    ],
+)

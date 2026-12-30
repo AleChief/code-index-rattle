@@ -1,0 +1,17 @@
+# Этот workspace нужен только для быстрых проверок обычным rustc.
+# Боевая сборка — компилятором Rattle (scripts/build.sh): те же файлы .rs
+# он читает в диалекте Rust. Внешних крейтов нет намеренно: в Rattle нет реестра пакетов.
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+debug = 1
+# Как в Rattle: переполнение — паника, а паника завершает процесс. Иначе проверки на сборке rustc ошибку не заметили бы.
+overflow-checks = true
+panic = "abort"

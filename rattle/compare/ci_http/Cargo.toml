@@ -1,0 +1,12 @@
+[package]
+name = "cmp_http"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[dependencies]
+ci_http = { path = "../../crates/ci_http" }
+http = "=1.5.0"
+httparse = "1"
+[profile.dev]
+opt-level = 1
+overflow-checks = true

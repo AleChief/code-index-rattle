@@ -1,0 +1,50 @@
+== linked: путь длиной в предел негоден
+    if froms.len() != tos.len() || froms.len() > most {
+->
+    if froms.len() != tos.len() || froms.len() >= most {
+== linked: длины списков не сверяются
+    if froms.len() != tos.len() || froms.len() > most {
+->
+    if froms.len() != froms.len() || froms.len() > most {
+== linked: путь начинается не с начала
+    let mut at = start;
+    let mut k = 0;
+    while k < froms.len() {
+->
+    let mut at = most;
+    let mut k = 0;
+    while k < froms.len() {
+== linked: следующий шаг сверяется с началом прежнего
+        at = tos[k];
+        k += 1;
+->
+        at = tos[0];
+        k += 1;
+== linked: шаги не сверяются
+        if froms[k] != at {
+            return false;
+        }
+->
+        if froms[k] != at {
+            return true;
+        }
+== levels: ребро первого уровня не из корня
+                ok = f == root;
+->
+                ok = f != root;
+== levels: конец родителя не сверяется с началом ребра
+                    ok = depths[p] == d - 1 && t == f;
+->
+                    ok = depths[p] == d - 1 && t == t;
+== levels: родитель на том же уровне
+                    ok = depths[p] == d - 1 && t == f;
+->
+                    ok = depths[p] == d && t == f;
+== levels: ребро последнего уровня не отмечается
+        if 1 <= d && d <= most {
+->
+        if 1 <= d && d < most {
+== levels: начало ребра за концом списка — единица
+        let mut f = 0;
+->
+        let mut f = 1;

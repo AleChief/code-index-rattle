@@ -1,0 +1,1287 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub mod Digits
+pub mod Lines
+pub mod Filter
+pub mod Glob
+pub mod Numbers
+pub mod Pages
+pub mod Reading
+pub mod Sums
+pub mod Units
+pub mod Linked
+pub mod Text
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.ci_proved.crate.needs use
+    hex_value-returns-then-byte-le57-goal,
+    hex_value-returns-then-byte-le102-goal,
+    hex_value-returns-then-byte-le70-goal,
+    hex_value-returns-goal,
+    short_sign-returns-goal,
+    take_hex-returns-then-len-lt4-goal,
+    take_hex-returns-then-fourth-gt15-goal,
+    take_hex-returns-goal,
+    take_sign-returns-then-at-len-goal,
+    take_sign-returns-in-Some-goal,
+    take_sign-returns-then-byte-ne117-goal,
+    take_sign-returns-in-Err-goal,
+    take_sign-returns-then-high-ge57344-goal,
+    take_sign-returns-then-high-ge56320-goal,
+    take_sign-returns-then-at-len-2-goal,
+    take_sign-returns-then-bytes-ne92-goal,
+    take_sign-returns-then-at-len-3-goal,
+    take_sign-returns-then-bytes-ne117-goal,
+    take_sign-returns-in-Err-2-goal,
+    take_sign-returns-then-low-ge57344-goal,
+    take_sign-returns-goal,
+    take_text-loop-at-init-goal,
+    take_text-returns-then-byte-eq34-clause-means-goal,
+    take_text-returns-then-byte-eq34-clause-reads_every-goal,
+    take_text-returns-then-byte-lt32-clause-reads_every-goal,
+    take_text-loop-at-preserved-goal,
+    take_text-overflow_add-at-in-Ok-goal,
+    take_text-overflow_add-at-in-Ok-2-goal,
+    take_text-returns-in-Err-clause-reads_every-goal,
+    take_text-loop-at-preserved-2-goal,
+    take_digits-returns-then-value-digit-goal,
+    take_digits-loop-at-preserved-goal,
+    take_digits-returns-goal,
+    line_at-loop-low-init-goal,
+    line_at-loop-low-preserved-goal,
+    line_starts-loop-at-init-goal,
+    line_starts-loop-at-preserved-goal,
+    line_starts-returns-goal,
+    put_number-loop-rest-preserved-goal,
+    put_number-returns-goal,
+    put_escaped-returns-goal,
+    put_text-loop-at-init-goal,
+    put_text-index-2-requires-goal,
+    put_text-index-requires-goal,
+    put_text-loop-at-preserved-2-goal,
+    put_text-loop-at-preserved-goal,
+    put_text-returns-clause-json-goal,
+    put_text-returns-clause-one_line-goal,
+    take_number-loop-at-init-goal,
+    take_number-returns-then-digit-gt1-clause-reads_back-goal,
+    take_number-overflow_mul-value-goal,
+    take_number-overflow_add-value-goal,
+    take_number-returns-then-byte-lt128-clause-reads_back-goal,
+    take_number-returns-then-place-eq9223372036854775808-clause-reads_back-goal,
+    take_number-overflow_mul-place-goal,
+    take_number-loop-at-preserved-goal,
+    take_number-returns-clause-reads_back-goal,
+    window-returns-clause-covers-goal,
+    listed-returns-then-eq-clause-hit-goal,
+    listed-loop-at-preserved-goal,
+    listed-returns-clause-miss-goal,
+    chosen-loop-at-preserved-goal,
+    chosen-returns-clause-exact-goal,
+    chosen-returns-clause-only-goal,
+    chosen-returns-clause-every-goal,
+    glob-loop-row-preserved-goal,
+    glob-loop-i-init-goal,
+    glob-loop-i-preserved-goal,
+    glob-loop-at-init-goal,
+    glob-loop-at-preserved-goal,
+    glob-loop-at-else-stars-preserved-goal,
+    checksum-loop-i-init-goal,
+    checksum-loop-i-preserved-goal,
+    checksum-loop-at-init-goal,
+    checksum-loop-at-preserved-goal,
+    checksum-returns-clause-detects-goal,
+    units-loop-row-preserved-goal,
+    units-loop-i-init-goal,
+    units-loop-i-preserved-goal,
+    units-loop-at-init-goal,
+    units-loop-at-preserved-goal,
+    units-loop-at-then-kinds-eq0-preserved-goal,
+    units-loop-at-else-kinds-eq0-init-goal,
+    units-loop-at-else-kinds-eq0-preserved-goal,
+    linked-returns-then-len-most-clause-exact-goal,
+    linked-returns-then-froms-at-clause-exact-goal,
+    linked-loop-k-preserved-goal,
+    linked-returns-clause-exact-goal,
+    levels-loop-i-preserved-goal
+from Rattle.ci_proved.crate.proofs.Digits use
+    digits_end, digits_step, digits_stop, fits_in, grows, over, too_big, value_end, value_step, value_stop
+from Rattle.ci_proved.crate.proofs.Pages use page_and_rest
+from Rattle.ci_proved.crate.proofs.Filter use chosen_every, chosen_next, chosen_only
+from Rattle.ci_proved.crate.proofs.Sums use byte_bound, byte_is, checksum_is, detects
+from Rattle.ci_proved.specs use checksum, run, scramble, tail_value, word_at
+from native.Nat use pow-succ'
+from Rattle.ci_proved.crate.proofs.Linked use get_or_past, linked_end, linked_step, linked_unequal
+from Rattle.ci_proved.crate.proofs.Units use u_one_last, u_one_step, u_skip_last, u_skip_split, u_skip_step, u_star_last, u_star_step, units_end
+from Rattle.ci_proved.specs use hangs, skip_at, units_at
+from Rattle.ci_proved.crate.proofs.Glob use first_row, glob_end, one_last, one_step, rep_snoc, star_last, star_step
+from native.List use replicate
+from RattleGenerated.Prelude use false, true
+from Prim.Native.Nat use suc
+from Rattle.ci_proved.specs use bit_at, fit, glob_at, row_bit
+from native.List use get_elem?-eq-get_or, get_or, set
+from RattleGenerated.Prelude use bit_xor, cond, eqb, leb, ltb, ◌^◌, ◌||◌, ◌&&◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_back, at_front, at_set_other, at_set_same
+from Rattle.core.specs.Lemmas.Auto use with_lists
+from Rattle.ci_proved.crate.proofs.Lines use line_inside, line_test, starts_found, starts_none, starts_same
+from Rattle.ci_proved.crate.proofs.Numbers use
+    encoded_large, encoded_small, next_place, nothing_left, reads_last, reads_on, sum_fits, too_large,
+    value_fits, wrote_digit
+from RattleGenerated.Prelude use List, ℕ, [], ◌∷◌, ◌%◌, ◌*◌, ◌+◌, ◌/◌, ◌<◌, ◌++◌, ◌≡◌, ◌≤◌
+from Rattle.ci_proved.crate.proofs.Reading use
+    done_means, done_reads, four_short, four_small, front_four, after_half, low_none, low_right, low_wrong,
+        never_control,
+    never_cut_off, never_wrong_sign, progress_init, progress_plain, progress_sign, scalar, second_low, second_no_u,
+    second_other, second_short, seen_high, seen_letter, seen_lone_low, seen_no_digits, seen_single, seen_unknown,
+        sign_end
+from Rattle.ci_proved.crate.proofs.Text use
+    digit_byte, goes_escaped, goes_plain, goes_to_end, joined, quoted_one_line
+from Rattle.ci_proved.specs use
+    chosen, Escaped, Means, backslash, backspace, code, digits_in, end, fitting, form_feed, hex, hex4, kept, line_feed, low_half, quote, return,
+    second, short, sign, starts, tab, value_in
+from Rattle.core.specs.Lemmas.Text.Str use after_ascii, before_ascii, test_in
+from Rattle.core.specs.Text.Str use between
+from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next, has_some
+from RattleGenerated.Prelude use Some, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from native.List use get_elem?-eq-none, drop, drop_of_length-le, get_elem?, length, length-drop, take_of_length-le
+from std.List use append-nil, append_assoc
+from std.Logic use inl, inr, ◌⊎◌, ◌≢◌
+from std.Path use ap, subst, refl, sym, ◌∙◌
+
+-- Записанный разряд и запись частного вместе — запись самого числа.
+pub put_number-loop-rest-preserved {𝓁} : put_number-loop-rest-preserved-goal {𝓁}
+put_number-loop-rest-preserved known =
+    wrote_digit _ _ _ _ _ known.push.ensures.value known.rest.is known.loop-rest-test.is known.loop-rest.invariant
+
+pub put_number-returns {𝓁} : put_number-returns-goal {𝓁}
+put_number-returns known =
+    known.push-2.ensures.value ∙ ap (λ l. known.loop-rest.out ++ l) (sym (encoded_small _ known.loop-rest-test.is))
+      ∙ known.loop-rest.invariant
+
+pub take_number-loop-at-init {𝓁} : take_number-loop-at-init-goal {𝓁}
+take_number-loop-at-init known =
+    (omega, omega, (9, refl), λ whole rest small there. (whole, there, omega, refl))
+
+pub take_number-overflow_add-value {𝓁} : take_number-overflow_add-value-goal {𝓁}
+take_number-overflow_add-value known = 
+    sum_fits known.loop-at.value known.loop-at.place known.digit.result known.loop-at.invariant.1
+      (omega known.digit.is) known.loop-at.invariant.2
+      (elim known.not-then-place-eq9223372036854775808.branch [
+        | inl way ↦ inl way.if-place-eq9223372036854775808.is
+        | inr way ↦ inr (way.if-place-eq9223372036854775808.is, way.if-digit-gt1.is)
+      ])
+
+pub take_number-overflow_mul-value {𝓁} : take_number-overflow_mul-value-goal {𝓁}
+take_number-overflow_mul-value known = omega (take_number-overflow_add-value known)
+
+pub take_number-overflow_mul-place {𝓁} : take_number-overflow_mul-place-goal {𝓁}
+take_number-overflow_mul-place known =
+    omega (next_place _ known.loop-at.invariant.2 known.if-place-eq9223372036854775808-2.is).1
+
+pub take_number-loop-at-preserved {𝓁} : take_number-loop-at-preserved-goal {𝓁}
+take_number-loop-at-preserved known = 
+    let old = known.loop-at.invariant in
+    let on = reads_on _ _ _ _ _ _ _ old.3 known.element-bytes.is known.digit.is known.if-byte-lt128.is in
+    let room = next_place _ old.2 known.if-place-eq9223372036854775808-2.is in
+    let fits = value_fits _ _ known.digit.result old.1 (omega known.digit.is) in
+    rw (known.at.is, known.value.is, known.place.is) (omega old.0, fits, room.0, on)
+
+pub take_number-returns-then-digit-gt1-clause-reads_back {𝓁}
+    : take_number-returns-then-digit-gt1-clause-reads_back-goal {𝓁}
+take_number-returns-then-digit-gt1-clause-reads_back known whole rest small there =
+    absurd (too_large _ _ _ _ _ _ _ known.loop-at.invariant.3 known.element-bytes.is known.digit.is
+      known.if-place-eq9223372036854775808.is (inr known.if-digit-gt1.is) whole rest small there)
+
+pub take_number-returns-then-byte-lt128-clause-reads_back {𝓁}
+    : take_number-returns-then-byte-lt128-clause-reads_back-goal {𝓁}
+take_number-returns-then-byte-lt128-clause-reads_back known whole rest small there = 
+    let all = reads_last _ _ _ _ _ _ _ known.loop-at.invariant.3 known.element-bytes.is known.digit.is
+      known.if-byte-lt128.is whole rest small there in
+    rw (known.value.is, known.at.is, all.0, all.1) refl
+
+pub take_number-returns-then-place-eq9223372036854775808-clause-reads_back {𝓁}
+    : take_number-returns-then-place-eq9223372036854775808-clause-reads_back-goal {𝓁}
+take_number-returns-then-place-eq9223372036854775808-clause-reads_back known whole rest small there =
+    absurd (too_large _ _ _ _ _ _ _ known.loop-at.invariant.3 known.element-bytes.is known.digit.is
+      known.if-place-eq9223372036854775808-2.is (inl known.if-byte-lt128.is) whole rest small there)
+
+pub take_number-returns-clause-reads_back {𝓁} : take_number-returns-clause-reads_back-goal {𝓁}
+take_number-returns-clause-reads_back known whole rest small there = 
+    let found = known.loop-at.invariant.3 whole rest small there in
+    absurd (nothing_left known.args.bytes.now known.loop-at.at found.0 rest
+      (omega (known.loop-at-test.is, known.len.ensures.value)) found.1)
+
+pub line_starts-loop-at-init {𝓁} : line_starts-loop-at-init-goal {𝓁}
+line_starts-loop-at-init known = (omega, known.push.ensures.value ∙ rw known.new-starts.ensures.value (sym
+    starts_none))
+
+pub line_starts-loop-at-preserved {𝓁} : line_starts-loop-at-preserved-goal {𝓁}
+line_starts-loop-at-preserved known = 
+    let inside : known.loop-at.at < length known.args.source.now =
+      omega (known.loop-at-test.is, known.len.ensures.value) in
+    let before = known.loop-at.invariant.1 in
+    (omega (known.at.is, inside), elim known.if-byte-eq10.branch [
+      | inl way ↦ way.starts-is ∙ way.push-then-byte-eq10.ensures.value ∙ rw (known.at.is, before)
+          (sym (starts_found _ _ _ known.element-source.is inside way.if-byte-eq10.is))
+      | inr way ↦ way.starts-is ∙ before ∙ rw known.at.is
+          (sym (starts_same _ _ _ known.element-source.is inside way.if-byte-eq10.is))
+    ])
+
+pub line_starts-returns {𝓁} : line_starts-returns-goal {𝓁}
+line_starts-returns known = 
+    let all : length known.args.source.now ≤ known.loop-at.at =
+      omega (known.loop-at-test.is, known.len.ensures.value) in
+    known.loop-at.invariant.1 ∙ ap starts (take_of_length-le known.args.source.now all)
+
+pub line_at-loop-low-init {𝓁} : line_at-loop-low-init-goal {𝓁}
+line_at-loop-low-init known = 
+    let long = known.len-high.ensures.value in
+    (omega, omega long, λ source is. (omega, omega (line_inside source known.args.offset, ap length is, long)))
+
+pub line_at-loop-low-preserved {𝓁} : line_at-loop-low-preserved-goal {𝓁}
+line_at-loop-low-preserved known = 
+    let old = known.loop-low.invariant in
+    let step = known.middle.is in
+    let test = λ (source : List ℕ) (is : known.args.starts.now ≡ starts source).
+      line_test source known.args.offset known.middle.result known.element-starts.value
+        (ap (λ l. get_elem? l known.middle.result) (sym is) ∙ known.element-starts.is) in
+    elim known.if-starts-offset.branch [
+      | inl way ↦
+          (omega (way.low-is, way.high-is, way.low.is, step, known.loop-low-test.is), omega (way.high-is, old.1),
+            λ source is. (omega (way.low-is, way.low.is, (test source is).0 way.if-starts-offset.is),
+              omega (way.high-is, (old.2 source is).1)))
+      | inr way ↦
+          (omega (way.low-is, way.high-is, step), omega (way.high-is, step, known.loop-low-test.is, old.1),
+            λ source is. (omega (way.low-is, (old.2 source is).0),
+              omega (way.high-is, (test source is).1 way.if-starts-offset.is)))
+    ]
+
+-- ---- Строка JSON
+
+pub put_escaped-returns {𝓁} : put_escaped-returns-goal {𝓁}
+put_escaped-returns known = elim known.match-byte.branch [
+    | inl way ↦ (_, way.push_str.ensures.value, subst (λ b. Escaped b _) (sym way.in_34.is) quote)
+    | inr (inl way) ↦ (_, way.push_str-in_92.ensures.value, subst (λ b. Escaped b _) (sym way.in_92.is) backslash)
+    | inr (inr (inl way)) ↦
+        (_, way.push_str-in_8.ensures.value, subst (λ b. Escaped b _) (sym way.in_8.is) backspace)
+    | inr (inr (inr (inl way))) ↦
+        (_, way.push_str-in_12.ensures.value, subst (λ b. Escaped b _) (sym way.in_12.is) form_feed)
+    | inr (inr (inr (inr (inl way)))) ↦
+        (_, way.push_str-in_10.ensures.value, subst (λ b. Escaped b _) (sym way.in_10.is) line_feed)
+    | inr (inr (inr (inr (inr (inl way))))) ↦
+        (_, way.push_str-in_13.ensures.value, subst (λ b. Escaped b _) (sym way.in_13.is) return)
+    | inr (inr (inr (inr (inr (inr (inl way)))))) ↦
+        (_, way.push_str-in_9.ensures.value, subst (λ b. Escaped b _) (sym way.in_9.is) tab)
+    | inr (inr (inr (inr (inr (inr (inr way)))))) ↦
+        let small : known.args.byte < 32 = grind only (known.requires, way.in_default.is) in
+        let first = way.digit.ensures.value in
+        let second = way.digit-in_default.ensures.value in
+        (_, way.push-in_default.ensures.value
+            ∙ rw (way.push.ensures.value, way.push_str-in_default.ensures.value, first, second,
+                digit_byte (known.args.byte / 16) omega, digit_byte (known.args.byte % 16) omega)
+              (append_assoc (known.args.out.old ++ [ 92, 117, 48, 48 ]) _ _
+                ∙ append_assoc known.args.out.old [ 92, 117, 48, 48 ] _),
+          code small)
+  ]
+
+pub put_text-loop-at-init {𝓁} : put_text-loop-at-init-goal {𝓁}
+put_text-loop-at-init known = 
+    (omega, omega, (omega, λ _ less. absurd omega), known.as_bytes-bytes.ensures.same,
+      ([], known.push.ensures.value, end))
+
+pub put_text-loop-at-preserved {𝓁} : put_text-loop-at-preserved-goal {𝓁}
+put_text-loop-at-preserved known = 
+    let old = known.loop-at.invariant in
+    let same = known.as_bytes-bytes.ensures.same in
+    let inside : known.loop-at.at < length known.args.text.now =
+      omega (known.loop-at-test.is, known.len.ensures.value, ap length same) in
+    let is = ap (λ l. get_elem? l known.loop-at.at) (sym same) ∙ known.element-bytes.is in
+    let next = goes_plain _ _ _ _ old.4.0 old.4.2 is inside old.0
+      known.if-byte-ge32.is known.if-byte-ne34.is known.if-byte-ne92.is in
+    rw known.at.is (omega old.0, omega inside, old.2, same, (old.4.0, old.4.1, next))
+
+pub put_text-index-requires {𝓁} : put_text-index-requires-goal {𝓁}
+put_text-index-requires known = 
+    let old = known.loop-at.invariant in
+    let is = ap (λ l. get_elem? l known.loop-at.at) (sym known.as_bytes-bytes.ensures.same)
+      ∙ known.element-bytes.is in
+    let small : known.element-bytes.value < 128 = elim known.not-then-byte-ge32.branch [
+      | inl way ↦ omega way.if-byte-ge32.is
+      | inr (inl way) ↦ omega way.if-byte-ne34.is
+      | inr (inr way) ↦ omega way.if-byte-ne92.is
+    ] in
+    (old.0, old.2, before_ascii known.args.text.now known.loop-at.at known.element-bytes.value is small)
+
+pub put_text-loop-at-preserved-2 {𝓁} : put_text-loop-at-preserved-2-goal {𝓁}
+put_text-loop-at-preserved-2 known = let picked = known.index.ensures.value in 
+    let old = known.loop-at.invariant in
+    let text = known.args.text.now in
+    let at = known.loop-at.at in
+    let same = known.as_bytes-bytes.ensures.same in
+    let inside : at < length text = omega (known.loop-at-test.is, known.len.ensures.value, ap length same) in
+    let is = ap (λ l. get_elem? l at) (sym same) ∙ known.element-bytes.is in
+    let put = known.put_escaped.ensures.value in
+    let next = goes_escaped text known.loop-at.start at known.element-bytes.value old.4.0 old.4.2 is inside
+      put.0 put.2 in
+    let small : known.element-bytes.value < 128 = elim known.not-then-byte-ge32.branch [
+      | inl way ↦ omega way.if-byte-ge32.is
+      | inr (inl way) ↦ omega way.if-byte-ne34.is
+      | inr (inr way) ↦ omega way.if-byte-ne92.is
+    ] in
+    let cut = after_ascii text at known.element-bytes.value
+      (test_in known.as_bytes-bytes.ensures.is_utf8) is small in
+    let out = put.1 ∙ ap (λ l. l ++ put.0) (known.push_str.ensures.value ∙ ap (λ l. known.loop-at.out ++ l) picked
+        ∙ ap (λ l. l ++ between text known.loop-at.start at) old.4.1)
+      ∙ joined known.args.out.old old.4.0 (between text known.loop-at.start at) put.0 in
+    rw known.at.is (omega, omega inside, (omega inside, λ byte later e. cut.1 byte omega (ap (get_elem? text) omega
+        ∙ e)), same, (_, out, next))
+
+pub put_text-index-2-requires {𝓁} : put_text-index-2-requires-goal {𝓁}
+put_text-index-2-requires known = known.loop-at.invariant.2
+
+pub put_text-returns-clause-json {𝓁} : put_text-returns-clause-json-goal {𝓁}
+put_text-returns-clause-json known = let picked = known.index-2.ensures.value in 
+    let old = known.loop-at.invariant in
+    let all : length known.args.text.now ≤ known.loop-at.at =
+      omega (known.loop-at-test.is, known.len.ensures.value, ap length known.as_bytes-bytes.ensures.same) in
+    (old.4.0 ++ drop known.loop-at.start known.args.text.now, known.push-2.ensures.value
+        ∙ ap (λ l. l ++ [ 34 ]) (known.push_str-2.ensures.value ∙ ap (λ l. known.loop-at.out ++ l) picked
+          ∙ ap (λ l. l ++ drop known.loop-at.start known.args.text.now) old.4.1)
+        ∙ joined known.args.out.old old.4.0 (drop known.loop-at.start known.args.text.now) [ 34 ],
+      goes_to_end known.args.text.now known.loop-at.start known.loop-at.at old.4.0 all old.4.2)
+
+pub put_text-returns-clause-one_line {𝓁} : put_text-returns-clause-one_line-goal {𝓁}
+put_text-returns-clause-one_line known =
+    let whole = put_text-returns-clause-json known in
+    ([ 34 ] ++ (whole.0 ++ [ 34 ]), whole.1, quoted_one_line whole.2)
+
+-- ---- Чтение строки JSON
+
+pub hex_value-returns-then-byte-le57 {𝓁} : hex_value-returns-then-byte-le57-goal {𝓁}
+unfolding hex
+hex_value-returns-then-byte-le57 known =
+    grind
+
+pub hex_value-returns-then-byte-le102 {𝓁} : hex_value-returns-then-byte-le102-goal {𝓁}
+unfolding hex
+hex_value-returns-then-byte-le102 known =
+    grind
+
+pub hex_value-returns-then-byte-le70 {𝓁} : hex_value-returns-then-byte-le70-goal {𝓁}
+unfolding hex
+hex_value-returns-then-byte-le70 known =
+    grind
+
+pub hex_value-returns {𝓁} : hex_value-returns-goal {𝓁}
+unfolding hex
+hex_value-returns known =
+    grind
+
+pub short_sign-returns {𝓁} : short_sign-returns-goal {𝓁}
+unfolding short
+short_sign-returns known =
+    grind
+
+pub take_hex-returns-then-len-lt4 {𝓁} : take_hex-returns-then-len-lt4-goal {𝓁}
+take_hex-returns-then-len-lt4 known =
+    sym (four_short (drop known.args.at known.args.bytes.now) (omega (known.if-len-lt4.is, known.len.ensures.value,
+        known.requires, length-drop known.args.at known.args.bytes.now)))
+
+pub take_hex-returns-then-fourth-gt15 {𝓁} : take_hex-returns-then-fourth-gt15-goal {𝓁}
+unfolding hex4
+take_hex-returns-then-fourth-gt15 known =
+    let shape = front_four known.args.bytes.now known.args.at known.element-bytes.is known.element-bytes-2.is
+      known.element-bytes-3.is known.element-bytes-4.is in
+    rw shape grind
+
+pub take_hex-returns {𝓁} : take_hex-returns-goal {𝓁}
+unfolding hex4
+take_hex-returns known =
+    let shape = front_four known.args.bytes.now known.args.at known.element-bytes.is known.element-bytes-2.is
+      known.element-bytes-3.is known.element-bytes-4.is in
+    rw shape grind
+
+pub take_sign-returns-then-at-len {𝓁} : take_sign-returns-then-at-len-goal {𝓁}
+take_sign-returns-then-at-len known =
+    sym (ap sign (drop_of_length-le known.args.bytes.now (omega (known.if-at-len.is, known.len.ensures.value)))
+        ∙ sign_end)
+
+pub take_sign-returns-in-Some {𝓁} : take_sign-returns-in-Some-goal {𝓁}
+take_sign-returns-in-Some known =
+    sym (seen_letter known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is
+        known.in-Some.field-0 (sym known.short_sign.ensures.value ∙ known.in-Some.is))
+
+pub take_sign-returns-then-byte-ne117 {𝓁} : take_sign-returns-then-byte-ne117-goal {𝓁}
+take_sign-returns-then-byte-ne117 known =
+    sym (seen_unknown known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is (sym
+        known.short_sign.ensures.value ∙ known.in-None.is) known.if-byte-ne117.is)
+
+pub take_sign-returns-in-Err {𝓁} : take_sign-returns-in-Err-goal {𝓁}
+take_sign-returns-in-Err known =
+    sym (seen_no_digits known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is (sym
+        known.short_sign.ensures.value ∙ known.in-None.is) known.if-byte-ne117.is (sym known.take_hex.ensures.value
+        ∙ ap kept known.in-Err.is))
+
+pub take_sign-returns-then-high-ge57344 {𝓁} : take_sign-returns-then-high-ge57344-goal {𝓁}
+take_sign-returns-then-high-ge57344 known =
+    let way : (known.in-Ok.field-0 < 55296) ⊎ (57344 ≤ known.in-Ok.field-0) = elim
+        known.after-if-high-lt55296-2.branch [
+        | inl one ↦ inl one.if-high-lt55296.is
+        | inr one ↦ inr one.if-high-ge57344.is
+      ] in
+    elim known.match-from_u32.branch [
+      | inl one ↦
+          let same = ((known.from_u32.ensures.value one.in-Some-from_u32.field-0).0 one.in-Some-from_u32.is).0 in
+          ap kept one.value-is ∙ ap (λ n. Some (n, 5)) same ∙ sym (seen_single known.args.bytes.now known.args.at
+              known.element-bytes.value known.element-bytes.is (sym known.short_sign.ensures.value
+              ∙ known.in-None.is) known.if-byte-ne117.is known.in-Ok.field-0 (sym known.take_hex.ensures.value ∙ ap
+              kept known.in-Ok.is) way)
+      | inr one ↦
+          let small = four_small (drop (known.args.at + 1) known.args.bytes.now) known.in-Ok.field-0 (sym
+              known.take_hex.ensures.value ∙ ap kept known.in-Ok.is) in
+          let found = (known.from_u32.ensures.value known.in-Ok.field-0).1 (refl, scalar known.in-Ok.field-0 small
+              way) in
+          absurd (grind only (found, one.in-None-from_u32.is))
+    ]
+
+pub take_sign-returns-then-high-ge56320 {𝓁} : take_sign-returns-then-high-ge56320-goal {𝓁}
+take_sign-returns-then-high-ge56320 known =
+    sym (seen_lone_low known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is (sym
+        known.short_sign.ensures.value ∙ known.in-None.is) known.if-byte-ne117.is known.in-Ok.field-0 (sym
+        known.take_hex.ensures.value ∙ ap kept known.in-Ok.is) known.if-high-ge56320.is known.if-high-ge57344.is)
+
+pub take_sign-returns-then-at-len-2 {𝓁} : take_sign-returns-then-at-len-2-goal {𝓁}
+take_sign-returns-then-at-len-2 known =
+    sym ((seen_high known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is (sym
+        known.short_sign.ensures.value ∙ known.in-None.is) known.if-byte-ne117.is known.in-Ok.field-0 (sym
+        known.take_hex.ensures.value ∙ ap kept known.in-Ok.is) known.if-high-lt55296.is known.if-high-ge56320.is)
+        ∙ second_short known.in-Ok.field-0 _ (omega (known.if-at-len-2.is, known.len-2.ensures.value, length-drop
+        (known.args.at + 5) known.args.bytes.now)))
+
+pub take_sign-returns-then-bytes-ne92 {𝓁} : take_sign-returns-then-bytes-ne92-goal {𝓁}
+take_sign-returns-then-bytes-ne92 known =
+    sym ((seen_high known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is (sym
+        known.short_sign.ensures.value ∙ known.in-None.is) known.if-byte-ne117.is known.in-Ok.field-0 (sym
+        known.take_hex.ensures.value ∙ ap kept known.in-Ok.is) known.if-high-lt55296.is known.if-high-ge56320.is)
+        ∙ ap (second known.in-Ok.field-0) (drop_next known.args.bytes.now (known.args.at + 5)
+        known.element-bytes-2.is) ∙ second_other known.in-Ok.field-0 _ _ known.if-bytes-ne92.is)
+
+pub take_sign-returns-then-at-len-3 {𝓁} : take_sign-returns-then-at-len-3-goal {𝓁}
+take_sign-returns-then-at-len-3 known =
+    sym ((seen_high known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is (sym
+        known.short_sign.ensures.value ∙ known.in-None.is) known.if-byte-ne117.is known.in-Ok.field-0 (sym
+        known.take_hex.ensures.value ∙ ap kept known.in-Ok.is) known.if-high-lt55296.is known.if-high-ge56320.is)
+        ∙ second_short known.in-Ok.field-0 _ (omega (known.if-at-len-3.is, known.len-3.ensures.value, length-drop
+        (known.args.at + 5) known.args.bytes.now)))
+
+pub take_sign-returns-then-bytes-ne117 {𝓁} : take_sign-returns-then-bytes-ne117-goal {𝓁}
+take_sign-returns-then-bytes-ne117 known =
+    sym ((seen_high known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is (sym
+        known.short_sign.ensures.value ∙ known.in-None.is) known.if-byte-ne117.is known.in-Ok.field-0 (sym
+        known.take_hex.ensures.value ∙ ap kept known.in-Ok.is) known.if-high-lt55296.is known.if-high-ge56320.is)
+        ∙ ap (second known.in-Ok.field-0) (after_half known.args.bytes.now known.args.at known.element-bytes-2.is
+        known.element-bytes-3.is) ∙ second_no_u known.in-Ok.field-0 _ _ _ known.if-bytes-ne117.is)
+
+pub take_sign-returns-in-Err-2 {𝓁} : take_sign-returns-in-Err-2-goal {𝓁}
+take_sign-returns-in-Err-2 known =
+    sym ((seen_high known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is (sym
+        known.short_sign.ensures.value ∙ known.in-None.is) known.if-byte-ne117.is known.in-Ok.field-0 (sym
+        known.take_hex.ensures.value ∙ ap kept known.in-Ok.is) known.if-high-lt55296.is known.if-high-ge56320.is)
+        ∙ ap (second known.in-Ok.field-0) (after_half known.args.bytes.now known.args.at known.element-bytes-2.is
+        known.element-bytes-3.is)
+      ∙ second_low known.in-Ok.field-0 _ _ _ known.if-bytes-ne92.is known.if-bytes-ne117.is
+      ∙ ap (low_half known.in-Ok.field-0) (sym known.take_hex-2.ensures.value ∙ ap kept known.in-Err-take_hex.is)
+          ∙ low_none known.in-Ok.field-0)
+
+pub take_sign-returns-then-low-ge57344 {𝓁} : take_sign-returns-then-low-ge57344-goal {𝓁}
+take_sign-returns-then-low-ge57344 known =
+    let way : (known.in-Ok-take_hex.field-0 < 56320) ⊎ (57344 ≤ known.in-Ok-take_hex.field-0) = elim
+        known.after-if-low-lt56320-2.branch [
+        | inl one ↦ inl one.if-low-lt56320.is
+        | inr one ↦ inr one.if-low-ge57344.is
+      ] in
+    sym ((seen_high known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is (sym
+        known.short_sign.ensures.value ∙ known.in-None.is) known.if-byte-ne117.is known.in-Ok.field-0 (sym
+        known.take_hex.ensures.value ∙ ap kept known.in-Ok.is) known.if-high-lt55296.is known.if-high-ge56320.is)
+        ∙ ap (second known.in-Ok.field-0) (after_half known.args.bytes.now known.args.at known.element-bytes-2.is
+        known.element-bytes-3.is)
+      ∙ second_low known.in-Ok.field-0 _ _ _ known.if-bytes-ne92.is known.if-bytes-ne117.is
+      ∙ ap (low_half known.in-Ok.field-0) (sym known.take_hex-2.ensures.value ∙ ap kept known.in-Ok-take_hex.is)
+          ∙ low_wrong known.in-Ok.field-0 known.in-Ok-take_hex.field-0 way)
+
+pub take_sign-returns {𝓁} : take_sign-returns-goal {𝓁}
+take_sign-returns known =
+    let whole = (seen_high known.args.bytes.now known.args.at known.element-bytes.value known.element-bytes.is (sym
+        known.short_sign.ensures.value ∙ known.in-None.is) known.if-byte-ne117.is known.in-Ok.field-0 (sym
+        known.take_hex.ensures.value ∙ ap kept known.in-Ok.is) known.if-high-lt55296.is known.if-high-ge56320.is)
+        ∙ ap (second known.in-Ok.field-0) (after_half known.args.bytes.now known.args.at known.element-bytes-2.is
+        known.element-bytes-3.is)
+      ∙ second_low known.in-Ok.field-0 _ _ _ known.if-bytes-ne92.is known.if-bytes-ne117.is
+      ∙ ap (low_half known.in-Ok.field-0) (sym known.take_hex-2.ensures.value ∙ ap kept known.in-Ok-take_hex.is)
+      ∙ low_right known.in-Ok.field-0 known.in-Ok-take_hex.field-0 known.if-low-lt56320.is known.if-low-ge57344.is
+          in
+    elim known.match-from_u32-2.branch [
+      | inl one ↦
+          let same = ((known.from_u32-2.ensures.value one.in-Some-from_u32-2.field-0).0
+              one.in-Some-from_u32-2.is).0 in
+          ap kept one.value-is ∙ ap (λ n. Some (n, 11)) same ∙ sym whole
+      | inr one ↦
+          let code = 65536 + (known.in-Ok.field-0 - 55296) * 1024 + (known.in-Ok-take_hex.field-0 - 56320) in
+          let found = (known.from_u32-2.ensures.value code).1
+            (refl, inr (omega, omega (known.if-high-ge56320.is, known.if-low-ge57344.is))) in
+          absurd (grind only (found, one.in-None-from_u32-2.is))
+    ]
+
+pub take_text-loop-at-init {𝓁} : take_text-loop-at-init-goal {𝓁}
+take_text-loop-at-init known =
+    (known.as_bytes-bytes.ensures.same, rw known.new-value.ensures.value (progress_init known.args.text.now
+        known.args.start
+      (known.is_char_boundary.ensures.value.0 known.if-not-is_char_boundary.is)))
+
+pub take_text-returns-then-byte-eq34-clause-means {𝓁} : take_text-returns-then-byte-eq34-clause-means-goal {𝓁}
+take_text-returns-then-byte-eq34-clause-means known =
+    λ value next is.
+    let same : (known.borrow-push_str.new ≡ value) × (known.loop-at.at + 1 ≡ next) = grind only is in
+    let (written, shape, count, means) = done_means known.args.text.now known.args.start known.loop-at.from
+        known.loop-at.at known.element-bytes.value known.loop-at.value known.loop-at.invariant.1 (ap (λ l.
+        get_elem? l known.loop-at.at) (sym known.as_bytes-bytes.ensures.same) ∙ known.element-bytes.is)
+        known.if-byte-eq34.is in
+    (written, rw (sym same.1) shape, sym same.1 ∙ count, subst (λ l. Means l written) (sym
+        (known.push_str.ensures.value ∙ ap (λ l. known.loop-at.value ++ l) known.index.ensures.value) ∙ same.0)
+        means)
+
+pub take_text-returns-then-byte-eq34-clause-reads_every {𝓁} :
+    take_text-returns-then-byte-eq34-clause-reads_every-goal {𝓁}
+take_text-returns-then-byte-eq34-clause-reads_every known =
+    λ value written rest _ means shape.
+    let (same, next) = done_reads known.args.text.now known.args.start known.loop-at.from known.loop-at.at
+        known.element-bytes.value known.loop-at.value known.loop-at.invariant.1 (ap (λ l. get_elem? l
+        known.loop-at.at) (sym known.as_bytes-bytes.ensures.same) ∙ known.element-bytes.is) known.if-byte-eq34.is
+        value written rest (means, shape) in
+    rw ((known.push_str.ensures.value ∙ ap (λ l. known.loop-at.value ++ l) known.index.ensures.value) ∙ same, next)
+        refl
+
+pub take_text-returns-then-byte-lt32-clause-reads_every {𝓁} :
+    take_text-returns-then-byte-lt32-clause-reads_every-goal {𝓁}
+take_text-returns-then-byte-lt32-clause-reads_every known =
+    λ value written rest _ means shape.
+    absurd (never_control known.args.text.now known.args.start known.loop-at.from known.loop-at.at
+        known.element-bytes.value known.loop-at.value known.loop-at.invariant.1 (ap (λ l. get_elem? l
+        known.loop-at.at) (sym known.as_bytes-bytes.ensures.same) ∙ known.element-bytes.is) known.if-byte-lt32.is
+        value written rest (means, shape))
+
+pub take_text-loop-at-preserved {𝓁} : take_text-loop-at-preserved-goal {𝓁}
+take_text-loop-at-preserved known =
+    (known.as_bytes-bytes.ensures.same, rw known.at.is (progress_plain known.args.text.now known.args.start
+        known.loop-at.from known.loop-at.at known.element-bytes.value known.loop-at.value known.loop-at.invariant.1
+        (ap (λ l. get_elem? l known.loop-at.at) (sym known.as_bytes-bytes.ensures.same) ∙ known.element-bytes.is)
+        known.if-byte-lt32.is known.if-byte-eq34.is known.if-byte-ne92.is))
+
+pub take_text-overflow_add-at-in-Ok {𝓁} : take_text-overflow_add-at-in-Ok-goal {𝓁}
+take_text-overflow_add-at-in-Ok known =
+    let next = progress_sign known.args.text.now known.args.start known.loop-at.from known.loop-at.at
+        known.element-bytes.value known.loop-at.value known.loop-at.invariant.1 (ap (λ l. get_elem? l
+        known.loop-at.at) (sym known.as_bytes-bytes.ensures.same) ∙ known.element-bytes.is) known.in-Ok.field-0.0
+        known.in-Ok.field-0.1 known.if-byte-ne92.is
+      (test_in known.as_bytes-bytes.ensures.is_utf8) (ap (λ l. sign (drop (known.loop-at.at + 1) l)) (sym
+          known.as_bytes-bytes.ensures.same) ∙ sym known.take_sign.ensures.value ∙ ap kept known.in-Ok.is) in
+    omega (next.2, known.ranges.text-facts)
+
+pub take_text-overflow_add-at-in-Ok-2 {𝓁} : take_text-overflow_add-at-in-Ok-2-goal {𝓁}
+take_text-overflow_add-at-in-Ok-2 known =
+    let next = progress_sign known.args.text.now known.args.start known.loop-at.from known.loop-at.at
+        known.element-bytes.value known.loop-at.value known.loop-at.invariant.1 (ap (λ l. get_elem? l
+        known.loop-at.at) (sym known.as_bytes-bytes.ensures.same) ∙ known.element-bytes.is) known.in-Ok.field-0.0
+        known.in-Ok.field-0.1 known.if-byte-ne92.is
+      (test_in known.as_bytes-bytes.ensures.is_utf8) (ap (λ l. sign (drop (known.loop-at.at + 1) l)) (sym
+          known.as_bytes-bytes.ensures.same) ∙ sym known.take_sign.ensures.value ∙ ap kept known.in-Ok.is) in
+    omega (next.2, known.ranges.text-facts)
+
+pub take_text-returns-in-Err-clause-reads_every {𝓁} : take_text-returns-in-Err-clause-reads_every-goal {𝓁}
+take_text-returns-in-Err-clause-reads_every known =
+    λ value written rest _ means shape.
+    absurd (never_wrong_sign known.args.text.now known.args.start known.loop-at.from known.loop-at.at
+        known.element-bytes.value known.loop-at.value known.loop-at.invariant.1 (ap (λ l. get_elem? l
+        known.loop-at.at) (sym known.as_bytes-bytes.ensures.same) ∙ known.element-bytes.is) known.if-byte-ne92.is
+      (ap (λ l. sign (drop (known.loop-at.at + 1) l)) (sym known.as_bytes-bytes.ensures.same) ∙ sym
+          known.take_sign.ensures.value ∙ ap kept known.in-Err.is) value written rest (means, shape))
+
+pub take_text-loop-at-preserved-2 {𝓁} : take_text-loop-at-preserved-2-goal {𝓁}
+take_text-loop-at-preserved-2 known =
+    (known.as_bytes-bytes.ensures.same, rw (known.at.is, known.push.ensures.value, known.push_str-2.ensures.value,
+        known.index-2.ensures.value) (progress_sign known.args.text.now known.args.start known.loop-at.from
+        known.loop-at.at known.element-bytes.value known.loop-at.value known.loop-at.invariant.1 (ap (λ l.
+        get_elem? l known.loop-at.at) (sym known.as_bytes-bytes.ensures.same) ∙ known.element-bytes.is)
+        known.in-Ok.field-0.0 known.in-Ok.field-0.1 known.if-byte-ne92.is
+      (test_in known.as_bytes-bytes.ensures.is_utf8) (ap (λ l. sign (drop (known.loop-at.at + 1) l)) (sym
+          known.as_bytes-bytes.ensures.same) ∙ sym known.take_sign.ensures.value ∙ ap kept known.in-Ok.is)))
+
+-- ---- Цифры
+
+pub take_digits-returns-then-value-digit {𝓁} : take_digits-returns-then-value-digit-goal {𝓁}
+take_digits-returns-then-value-digit known =
+    let base = known.args.base in
+    let digit : known.digit.result ≡ hex known.element-text.value = known.digit.is ∙ known.hex_value.ensures.value in
+    let small : hex known.element-text.value < base = omega (digit, known.if-digit-base.is) in
+    let tail = drop (known.loop-at.at + 1) known.args.text.now in
+    let next = drop_next known.args.text.now known.loop-at.at known.element-text.is in
+    let step : value_in base known.loop-at.value (drop known.loop-at.at known.args.text.now)
+        ≡ value_in base (known.loop-at.value * base + hex known.element-text.value) tail =
+      ap (value_in base known.loop-at.value) next ∙ value_step base known.loop-at.value known.element-text.value tail small in
+    let large = over base known.loop-at.value known.digit.result known.if-digit-base.is
+      (omega known.digit.range) known.if-value-digit.is in
+    let more = grows base (known.loop-at.value * base + hex known.element-text.value) tail (omega small) in
+    sym (too_big _ _ (omega (step, large, more, digit, known.loop-at.invariant.1)))
+
+pub take_digits-loop-at-preserved {𝓁} : take_digits-loop-at-preserved-goal {𝓁}
+take_digits-loop-at-preserved known =
+    let base = known.args.base in
+    let digit : known.digit.result ≡ hex known.element-text.value = known.digit.is ∙ known.hex_value.ensures.value in
+    let small : hex known.element-text.value < base = omega (digit, known.if-digit-base.is) in
+    let tail = drop (known.loop-at.at + 1) known.args.text.now in
+    let next = drop_next known.args.text.now known.loop-at.at known.element-text.is in
+    let step = ap (value_in base known.loop-at.value) next
+      ∙ value_step base known.loop-at.value known.element-text.value tail small in
+    let count = ap (digits_in base) next ∙ digits_step base known.element-text.value tail small in
+    let same : known.value.result ≡ known.loop-at.value * base + hex known.element-text.value =
+      omega (known.value.is, digit) in
+    rw (known.at.is)
+      (known.value.range, ap (λ v. value_in base v tail) same ∙ sym step ∙ known.loop-at.invariant.1,
+        omega (count, known.loop-at.invariant.2))
+
+pub take_digits-returns {𝓁} : take_digits-returns-goal {𝓁}
+take_digits-returns known =
+    let base = known.args.base in
+    let value = known.loop-at.value in
+    let left = drop known.loop-at.at known.args.text.now in
+    let done : (value_in base value left ≡ value) × (digits_in base left ≡ 0) = elim known.after-loop-at.branch [
+        | inl way ↦
+            let next = drop_next known.args.text.now known.loop-at.at way.element-text.is in
+            let stop : base ≤ hex way.element-text.value =
+              omega (way.digit.is, way.hex_value.ensures.value, way.if-digit-base.is) in
+            (ap (value_in base value) next ∙ value_stop base value way.element-text.value _ stop,
+              ap (digits_in base) next ∙ digits_stop base way.element-text.value _ stop)
+        | inr way ↦
+            let none = drop_of_length-le known.args.text.now
+              (omega (way.loop-at-test.is, known.len.ensures.value)) in
+            (ap (value_in base value) none ∙ value_end base value, ap (digits_in base) none ∙ digits_end base)
+      ] in
+    let whole : value_in base 0 (drop known.args.start known.args.text.now) ≡ value =
+      sym known.loop-at.invariant.1 ∙ done.0 in
+    let place : known.args.start + digits_in base (drop known.args.start known.args.text.now) ≡ known.loop-at.at =
+      omega (known.loop-at.invariant.2, done.1) in
+    sym (fits_in value known.loop-at.at known.loop-at.invariant.0) ∙ ap (λ v. fitting v known.loop-at.at) (sym whole)
+      ∙ ap (fitting (value_in base 0 (drop known.args.start known.args.text.now))) (sym place)
+
+-- Страница и всё, что за ней, — набор со смещения: окно начинается на смещении либо стоит в конце.
+pub window-returns-clause-covers {𝓁} : window-returns-clause-covers-goal {𝓁}
+window-returns-clause-covers known rows long =
+    page_and_rest rows known.args.offset known.if-offset-total.from known.if-want-total.to
+      (elim known.if-offset-total.branch [
+        | inl way ↦ inl (way.from-is, elim known.if-want-total.branch [
+            | inl step ↦ omega (step.to-is, step.to.is, way.from-is)
+            | inr step ↦ omega (step.to-is, way.if-offset-total.is, way.from-is)
+          ])
+        | inr way ↦ inr (omega (long, way.if-offset-total.is), omega (way.from-is, long),
+            elim known.if-want-total.branch [
+              | inl step ↦ absurd (omega (step.if-want-total.is, way.from-is))
+              | inr step ↦ omega (step.to-is, long, way.from-is)
+            ])
+      ])
+
+-- Найденное место держит то же значение: сравнение строк дало «равны».
+pub listed-returns-then-eq-clause-hit {𝓁} : listed-returns-then-eq-clause-hit-goal {𝓁}
+listed-returns-then-eq-clause-hit known at found =
+    let same : at ≡ known.loop-at.at = grind_qf in
+    (known.element-allowed.value, grind_qf (known.element-allowed.is, same),
+      grind (with_lists, known.eq.ensures.value, known.if-eq.is))
+
+-- Место, где сравнение дало «не равны», значения не держит.
+pub listed-loop-at-preserved {𝓁} : listed-loop-at-preserved-goal {𝓁}
+listed-loop-at-preserved known j item before there =
+    let cases : (j < known.loop-at.at) ⊎ (j ≡ known.loop-at.at) = omega (known.at.is) in
+    elim cases [
+      | inl earlier ↦ known.loop-at.invariant j item earlier there
+      | inr here ↦ grind (with_lists, known.eq.ensures.value, known.if-eq.is, known.element-allowed.is, here, there)
+    ]
+
+-- Перебор дошёл до конца: значения нет ни на одном месте.
+pub listed-returns-clause-miss {𝓁} : listed-returns-clause-miss-goal {𝓁}
+listed-returns-clause-miss known _ j item there =
+    let cases : (j < length known.args.allowed.now) ⊎ (length known.args.allowed.now ≤ j) = omega in
+    let inside : j < length known.args.allowed.now = elim cases [
+      | inl within ↦ within
+      | inr beyond ↦ absurd (grind (get_elem?-eq-none known.args.allowed.now beyond, there))
+    ] in
+    known.loop-at.invariant j item (omega (inside, known.len.ensures.value, known.loop-at-test.is)) there
+
+-- Взятое место и остаток дают все места отбора.
+pub chosen-loop-at-preserved {𝓁} : chosen-loop-at-preserved-goal {𝓁}
+chosen-loop-at-preserved known =
+    let next = chosen_next known.loop-at.at known.args.passed.now known.element-passed.value known.element-passed.is in
+    (omega (known.at.is, known.loop-at-test.is, known.len.ensures.value),
+      elim known.if-passed.branch [
+        | inl way ↦ grind (way.out-is, way.push.ensures.value, way.if-passed.is, known.at.is, next,
+            known.loop-at.invariant.1, append_assoc)
+        | inr way ↦ grind (way.out-is, way.if-passed.is, known.at.is, next, known.loop-at.invariant.1)
+      ])
+
+-- Перебор дошёл до конца: остатка нет.
+pub chosen-returns-clause-exact {𝓁} : chosen-returns-clause-exact-goal {𝓁}
+unfolding chosen
+chosen-returns-clause-exact known =
+    let ended : drop known.loop-at.at known.args.passed.now ≡ [] =
+        drop_of_length-le known.args.passed.now (omega (known.loop-at-test.is, known.len.ensures.value)) in
+    grind (known.loop-at.invariant.1, ended, append-nil)
+
+pub chosen-returns-clause-only {𝓁} : chosen-returns-clause-only-goal {𝓁}
+chosen-returns-clause-only known k i found =
+    let all = chosen-returns-clause-exact known in
+    let there = chosen_only 0 known.args.passed.now k i (ap (λ l. get_elem? l k) (sym all) ∙ found) in
+    grind (there)
+
+pub chosen-returns-clause-every {𝓁} : chosen-returns-clause-every-goal {𝓁}
+chosen-returns-clause-every known j found =
+    let all = chosen-returns-clause-exact known in
+    let there = chosen_every 0 known.args.passed.now j found in
+    (there.0, ap (λ l. get_elem? l there.0) all ∙ there.1 ∙ ap Some omega)
+
+-- Первый ряд копится: одни ложные места.
+pub glob-loop-row-preserved {𝓁} : glob-loop-row-preserved-goal {𝓁}
+glob-loop-row-preserved known =
+    let pushed : known.borrow-push.new ≡ known.loop-row.row ++ [ false ] = grind (known.push.ensures.value) in
+    let longer : length known.borrow-push.new ≡ suc (length known.loop-row.row) = grind (with_lists, pushed) in
+    (omega (longer, known.len.ensures.value, known.loop-row-test.is),
+      pushed ∙ ap (λ l. l ++ [ false ]) known.loop-row.invariant.1 ∙ rep_snoc (length known.loop-row.row)
+        ∙ ap (λ m. replicate m false) (sym longer))
+
+-- Ряд пустой маски: истина только в конце текста.
+pub glob-loop-i-init {𝓁} : glob-loop-i-init-goal {𝓁}
+glob-loop-i-init known =
+    let n_long : length known.loop-row.row ≡ known.args.n =
+        omega (known.loop-row.invariant.0, known.len.ensures.value, known.loop-row-test.is) in
+    let pushed : known.borrow-push-2.new ≡ known.loop-row.row ++ [ true ] = grind (known.push-2.ensures.value) in
+    let row : known.borrow-push-2.new ≡ replicate known.args.n false ++ [ true ] =
+        pushed ∙ ap (λ l. l ++ [ true ]) (known.loop-row.invariant.1 ∙ ap (λ m. replicate m false) n_long) in
+    (omega (known.len-i.ensures.value),
+      grind (with_lists, row),
+      λ x below. grind (row, first_row known.args.n x below,
+        glob_end known.args.stars.now known.args.fits.now known.args.n x, known.len-i.ensures.value))
+
+-- Шаг по звёздочке начинается с конца текста: там ряд не меняется.
+pub glob-loop-at-init {𝓁} : glob-loop-at-init-goal {𝓁}
+glob-loop-at-init known =
+    let inv = known.loop-i.invariant in
+    let old : known.loop-i.i ≡ suc known.i.result = omega (known.i.is, known.loop-i-test.is) in
+    let star : get_elem? known.args.stars.now known.i.result ≡ Some true = grind (known.element-stars.is, known.if-stars.is) in
+    let last = star_last known.args.stars.now known.args.fits.now known.args.n known.i.result star in
+    (omega, omega (known.i.is, known.loop-i-test.is, inv.0), star, inv.1,
+      λ x below.
+        let was = inv.2 x below in
+        let cases : (x < known.args.n) ⊎ (x ≡ known.args.n) = omega below in
+        elim cases [
+          | inl before ↦ grind (was, old, before)
+          | inr here ↦ grind (was, old, here, last)
+        ])
+
+-- Звёздочка: на месте `at` — прежний ответ или ответ со следующего места.
+pub glob-loop-at-preserved {𝓁} : glob-loop-at-preserved-goal {𝓁}
+glob-loop-at-preserved known =
+    let inv = known.loop-at.invariant in
+    let next : known.at.result + 1 ≡ known.loop-at.at = omega (known.at.is, known.loop-at-test.is) in
+    let below : known.at.result < known.args.n = omega (next, inv.0) in
+    let here : known.element-value.value
+        ≡ glob_at known.args.stars.now known.args.fits.now known.args.n (suc known.i.result) known.at.result =
+        grind (known.element-value.is, known.deref-here.ensures.value, inv.4 known.at.result (omega below), next) in
+    let later : known.element-value-2.value
+        ≡ glob_at known.args.stars.now known.args.fits.now known.args.n known.i.result (suc known.at.result) =
+        grind (known.element-value-2.is, known.deref-later.ensures.value, inv.4 (known.at.result + 1) (omega (next, inv.0)), next) in
+    let step = star_step known.args.stars.now known.args.fits.now known.args.n known.i.result known.at.result inv.2 below in
+    let row : known.borrow-deref_mut.new ≡ set known.loop-at.row known.at.result (known.element-value.value || known.element-value-2.value) =
+        grind (known.end-value, known.deref_mut.ensures) in
+    (omega (next, inv.0), inv.1, inv.2, grind (with_lists, row, inv.3),
+      λ x le.
+        let cases : (x ≡ known.at.result) ⊎ (x ≢ known.at.result) = omega in
+        elim cases [
+          | inl same ↦ grind (row, same, here, later, step,
+              at_set_same known.loop-at.row known.at.result (known.element-value.value || known.element-value-2.value)
+                (omega (inv.3, below)))
+          | inr other ↦ grind (row, other, inv.4 x le, next,
+              at_set_other known.loop-at.row known.at.result x (known.element-value.value || known.element-value-2.value) other)
+        ])
+
+-- Знак, который забирает один знак текста: на месте `at` — подходит ли знак и совпадает ли остаток со следующего места.
+pub glob-loop-at-else-stars-preserved {𝓁} : glob-loop-at-else-stars-preserved-goal {𝓁}
+unfolding fit row_bit bit_at
+glob-loop-at-else-stars-preserved known =
+    let inv = known.loop-at-else-stars.invariant in
+    let a = known.loop-at-else-stars.at in
+    let below : a < known.args.n = known.loop-at-else-stars-test.is in
+    let fits : known.after-if-i-len.fit ≡ fit known.args.fits.now known.i.result a =
+        elim known.after-if-i-len.branch [
+          | inl way ↦ grind (way.fit-is, way.element-value.is, way.deref-fit.ensures.value, way.element-fits.is)
+          | inr way ↦ elim way.not-then-i-len.branch [
+              | inl miss ↦ grind (way.fit-is, miss.if-i-len.is, known.len-else-stars.ensures.value,
+                  get_elem?-eq-none known.args.fits.now {n = known.i.result} (omega (miss.if-i-len.is, known.len-else-stars.ensures.value)))
+              | inr miss ↦ grind (way.fit-is, miss.element-fits.is, miss.if-at-len.is, miss.len-then-i-len.ensures.value,
+                  get_elem?-eq-none miss.element-fits.value {n = a} (omega (miss.if-at-len.is, miss.len-then-i-len.ensures.value)))
+            ]
+        ] in
+    let later : known.element-value.value
+        ≡ glob_at known.args.stars.now known.args.fits.now known.args.n (suc known.i.result) (suc a) =
+        grind (known.element-value.is, known.deref-later-else-stars.ensures.value, inv.4 (a + 1) (omega below)) in
+    let step = one_step known.args.stars.now known.args.fits.now known.args.n known.i.result a inv.2 below in
+    let row : known.borrow-deref_mut-else-stars.new ≡ set known.loop-at-else-stars.row a (known.after-if-i-len.fit && known.element-value.value) =
+        grind (known.end-value, known.deref_mut-else-stars.ensures) in
+    (omega (known.at.is, below), inv.1, inv.2, grind (with_lists, row, inv.3),
+      λ x le.
+        let cases : (x ≡ a) ⊎ (x ≢ a) = omega in
+        elim cases [
+          | inl same ↦ grind (row, same, fits, later, step, known.at.is,
+              at_set_same known.loop-at-else-stars.row a (known.after-if-i-len.fit && known.element-value.value)
+                (omega (inv.3, below)))
+          | inr other ↦ grind (row, other, inv.4 x le, known.at.is,
+              at_set_other known.loop-at-else-stars.row a x (known.after-if-i-len.fit && known.element-value.value) other)
+        ])
+
+-- Знак разобран: ряд — ответы маски от него.
+pub glob-loop-i-preserved {𝓁} : glob-loop-i-preserved-goal {𝓁}
+glob-loop-i-preserved known =
+    let inv = known.loop-i.invariant in
+    let old : known.loop-i.i ≡ suc known.i.result = omega (known.i.is, known.loop-i-test.is) in
+    elim known.if-stars.branch [
+      | inl way ↦
+          let done = way.loop-at.invariant in
+          (omega (known.i.is, known.loop-i-test.is, inv.0), grind (way.row-is, done.3),
+            λ x le. grind (way.row-is, done.4 x le, way.loop-at-test.is))
+      | inr way ↦
+          let done = way.loop-at-else-stars.invariant in
+          let none : known.args.n ≡ way.loop-at-else-stars.at = omega (done.0, way.loop-at-else-stars-test.is) in
+          let last = one_last known.args.stars.now known.args.fits.now known.args.n known.i.result done.2 in
+          let row : known.if-stars.row ≡ set way.loop-at-else-stars.row known.args.n false =
+              grind (way.row-is, way.end-value, way.deref_mut-else-stars-2.ensures) in
+          (omega (known.i.is, known.loop-i-test.is, inv.0), grind (with_lists, row, done.3),
+            λ x le.
+              let cases : (x ≡ known.args.n) ⊎ (x < known.args.n) = omega le in
+              elim cases [
+                | inl same ↦ grind (row, same, last,
+                    at_set_same way.loop-at-else-stars.row known.args.n false (omega (done.3)))
+                | inr other ↦ grind (row, other, done.4 x le, none,
+                    at_set_other way.loop-at-else-stars.row known.args.n x false (omega other))
+              ])
+    ]
+
+-- Сумма страницы: начало — умноженные номер и длина.
+pub checksum-loop-i-init {𝓁} : checksum-loop-i-init-goal {𝓁}
+unfolding run
+checksum-loop-i-init known =
+    (known.len-len.ensures.value, known.words.is, omega, grind (known.wrapping_mul-sum.range),
+      grind (known.wrapping_mul-sum.ensures.value, known.target-width, known.wide_words.address_space))
+
+-- Слово `i` из восьми прочитанных байтов — `word_at`, а шаг суммы — `stir`.
+pub checksum-loop-i-preserved {𝓁} : checksum-loop-i-preserved-goal {𝓁}
+unfolding run
+checksum-loop-i-preserved known =
+    let old = known.loop-i.invariant in
+    let bytes = known.args.bytes.now in
+    let i = known.loop-i.i in
+    let b0 = byte_is bytes known.at.result (8 * i) known.element-bytes.value (omega (known.at.is)) known.element-bytes.is in
+    let b1 = byte_is bytes (known.at.result + 1) (8 * i + 1) known.element-bytes-2.value (omega (known.at.is)) known.element-bytes-2.is in
+    let b2 = byte_is bytes (known.at.result + 2) (8 * i + 2) known.element-bytes-3.value (omega (known.at.is)) known.element-bytes-3.is in
+    let b3 = byte_is bytes (known.at.result + 3) (8 * i + 3) known.element-bytes-4.value (omega (known.at.is)) known.element-bytes-4.is in
+    let b4 = byte_is bytes (known.at.result + 4) (8 * i + 4) known.element-bytes-5.value (omega (known.at.is)) known.element-bytes-5.is in
+    let b5 = byte_is bytes (known.at.result + 5) (8 * i + 5) known.element-bytes-6.value (omega (known.at.is)) known.element-bytes-6.is in
+    let b6 = byte_is bytes (known.at.result + 6) (8 * i + 6) known.element-bytes-7.value (omega (known.at.is)) known.element-bytes-7.is in
+    let b7 = byte_is bytes (known.at.result + 7) (8 * i + 7) known.element-bytes-8.value (omega (known.at.is)) known.element-bytes-8.is in
+    let w : known.word.result ≡ word_at bytes i = omega (known.word.is, b0, b1, b2, b3, b4, b5, b6, b7) in
+    let m : known.wrapping_mul-sum-2.result ≡ scramble (bit_xor known.loop-i.sum known.word.result) =
+        grind (known.wrapping_mul-sum-2.ensures.value, known.target-width, known.wide_words.address_space) in
+    let next : known.i.result ≡ suc i = omega (known.i.is) in
+    (old.0, old.1, omega (known.i.is, known.loop-i-test.is), grind (known.sum.range),
+      rw next (grind (known.sum.is, m, w, old.4)))
+
+-- Хвост начинается пустым, сумма слов — та, что после всех слов.
+pub checksum-loop-at-init {𝓁} : checksum-loop-at-init-goal {𝓁}
+unfolding tail_value
+checksum-loop-at-init known =
+    let old = known.loop-i.invariant in
+    let same : known.loop-i.i ≡ known.words.result = omega (old.2, known.loop-i-test.is) in
+    let none : known.at.result - 8 * known.words.result ≡ 0 = omega (known.at.is) in
+    (old.0, old.1, omega (known.at.is), omega (known.at.is, old.0, old.1),
+      old.4 ∙ ap (λ m. run (scramble (bit_xor known.args.seed known.len-len.result)) (word_at known.args.bytes.now) m) same,
+      rw none refl, rw none omega)
+
+-- Байт хвоста дописывается младшим.
+pub checksum-loop-at-preserved {𝓁} : checksum-loop-at-preserved-goal {𝓁}
+unfolding tail_value
+checksum-loop-at-preserved known =
+    let old = known.loop-at.invariant in
+    let start = 8 * known.words.result in
+    let done = known.loop-at.at - start in
+    let c : known.at-2.result - start ≡ suc done = omega (known.at-2.is, old.2) in
+    let v = byte_is known.args.bytes.now known.loop-at.at (start + done) known.element-bytes.value (omega (old.2)) known.element-bytes.is in
+    let small : known.element-bytes.value < 256 = grind (known.ranges-bytes.value) in
+    let p : 256 ^ suc done ≡ 256 * 256 ^ done = pow-succ' 256 done in
+    (old.0, old.1, omega (old.2, known.at-2.is), omega (known.at-2.is, known.loop-at-test.is), old.4,
+      rw c (grind (known.last.is, old.5, v)),
+      rw (c, p) (omega (known.last.is, old.6, small)))
+
+-- Сумма — `specs.checksum`, а у той правка внутри одного слова меняет ответ (`detects` в proofs/Sums.antt).
+pub checksum-returns-clause-detects {𝓁} : checksum-returns-clause-detects-goal {𝓁}
+checksum-returns-clause-detects known other k theirs len same inside differ =
+    let old = known.loop-at.invariant in
+    let bytes = known.args.bytes.now in
+    let n = length bytes in
+    let words : known.words.result ≡ n / 8 = omega (old.0, old.1) in
+    let count : known.loop-at.at - 8 * known.words.result ≡ n % 8 = omega (old.0, old.1, old.3, known.loop-at-test.is) in
+    let sum : known.loop-i.sum ≡ run (scramble (bit_xor known.args.seed n)) (word_at bytes) (n / 8) =
+        rw (sym words, sym old.0) old.4 in
+    let last : known.loop-at.last ≡ tail_value bytes (8 * (n / 8)) (n % 8) = rw (sym count, sym words) old.5 in
+    let result : bit_xor known.wrapping_mul-sum-3.result (known.wrapping_mul-sum-3.result / 2 ^ 32) ≡ checksum bytes known.args.seed =
+        grind (known.wrapping_mul-sum-3.ensures.value, known.target-width, known.wide_words.address_space, sum, last,
+          checksum_is bytes known.args.seed) in
+    let mine = λ (j : ℕ). byte_bound bytes j known.ranges.bytes-items in
+    λ e. detects other bytes known.args.seed k theirs mine len same (omega (len, inside)) differ (e ∙ result)
+
+-- ---- Маска из единиц: ряды, как у `glob`
+
+pub units-loop-row-preserved {𝓁} : units-loop-row-preserved-goal {𝓁}
+units-loop-row-preserved known =
+    let pushed : known.borrow-push.new ≡ known.loop-row.row ++ [ false ] = grind (known.push.ensures.value) in
+    let longer : length known.borrow-push.new ≡ suc (length known.loop-row.row) = grind (with_lists, pushed) in
+    (omega (longer, known.len.ensures.value, known.loop-row-test.is),
+      pushed ∙ ap (λ l. l ++ [ false ]) known.loop-row.invariant.1 ∙ rep_snoc (length known.loop-row.row)
+        ∙ ap (λ m. replicate m false) (sym longer))
+
+pub units-loop-i-init {𝓁} : units-loop-i-init-goal {𝓁}
+units-loop-i-init known =
+    let n_long : length known.loop-row.row ≡ known.args.n =
+        omega (known.loop-row.invariant.0, known.len.ensures.value, known.loop-row-test.is) in
+    let pushed : known.borrow-push-2.new ≡ known.loop-row.row ++ [ true ] = grind (known.push-2.ensures.value) in
+    let row : known.borrow-push-2.new ≡ replicate known.args.n false ++ [ true ] =
+        pushed ∙ ap (λ l. l ++ [ true ]) (known.loop-row.invariant.1 ∙ ap (λ m. replicate m false) n_long) in
+    (omega (known.len-i.ensures.value),
+      grind (with_lists, row),
+      λ x below. grind (row, first_row known.args.n x below,
+        units_end known.args.kinds.now known.args.fits.now known.args.n x, known.len-i.ensures.value))
+
+pub units-loop-at-init {𝓁} : units-loop-at-init-goal {𝓁}
+units-loop-at-init known =
+    let inv = known.loop-i.invariant in
+    let old : known.loop-i.i ≡ suc known.i.result = omega (known.i.is, known.loop-i-test.is) in
+    let star : get_elem? known.args.kinds.now known.i.result ≡ Some 1 = grind (known.element-kinds.is, known.if-kinds-eq1.is) in
+    let last = u_star_last known.args.kinds.now known.args.fits.now known.args.n known.i.result star in
+    (omega, omega (known.i.is, known.loop-i-test.is, inv.0), star, inv.1,
+      λ x below.
+        let was = inv.2 x below in
+        let cases : (x < known.args.n) ⊎ (x ≡ known.args.n) = omega below in
+        elim cases [
+          | inl before ↦ grind (was, old, before)
+          | inr here ↦ grind (was, old, here, last)
+        ])
+
+pub units-loop-at-preserved {𝓁} : units-loop-at-preserved-goal {𝓁}
+units-loop-at-preserved known =
+    let inv = known.loop-at.invariant in
+    let next : known.at.result + 1 ≡ known.loop-at.at = omega (known.at.is, known.loop-at-test.is) in
+    let below : known.at.result < known.args.n = omega (next, inv.0) in
+    let here : known.element-value.value
+        ≡ units_at known.args.kinds.now known.args.fits.now known.args.n (suc known.i.result) known.at.result =
+        grind (known.element-value.is, known.deref-here.ensures.value, inv.4 known.at.result (omega below), next) in
+    let later : known.element-value-2.value
+        ≡ units_at known.args.kinds.now known.args.fits.now known.args.n known.i.result (suc known.at.result) =
+        grind (known.element-value-2.is, known.deref-later.ensures.value, inv.4 (known.at.result + 1) (omega (next, inv.0)), next) in
+    let step = u_star_step known.args.kinds.now known.args.fits.now known.args.n known.i.result known.at.result inv.2 below in
+    let row : known.borrow-deref_mut.new ≡ set known.loop-at.row known.at.result (known.element-value.value || known.element-value-2.value) =
+        grind (known.end-value, known.deref_mut.ensures) in
+    (omega (next, inv.0), inv.1, inv.2, grind (with_lists, row, inv.3),
+      λ x le.
+        let cases : (x ≡ known.at.result) ⊎ (x ≢ known.at.result) = omega in
+        elim cases [
+          | inl same ↦ grind (row, same, here, later, step,
+              at_set_same known.loop-at.row known.at.result (known.element-value.value || known.element-value-2.value)
+                (omega (inv.3, below)))
+          | inr other ↦ grind (row, other, inv.4 x le, next,
+              at_set_other known.loop-at.row known.at.result x (known.element-value.value || known.element-value-2.value) other)
+        ])
+
+pub units-loop-at-then-kinds-eq0-preserved {𝓁} : units-loop-at-then-kinds-eq0-preserved-goal {𝓁}
+unfolding fit row_bit bit_at
+units-loop-at-then-kinds-eq0-preserved known =
+    let inv = known.loop-at-then-kinds-eq0.invariant in
+    let a = known.loop-at-then-kinds-eq0.at in
+    let below : a < known.args.n = known.loop-at-then-kinds-eq0-test.is in
+    let fits : known.after-if-i-len.fit ≡ fit known.args.fits.now known.i.result a =
+        elim known.after-if-i-len.branch [
+          | inl way ↦ grind (way.fit-is, way.element-value.is, way.deref-fit.ensures.value, way.element-fits.is)
+          | inr way ↦ elim way.not-then-i-len.branch [
+              | inl miss ↦ grind (way.fit-is, miss.if-i-len.is, known.len-then-kinds-eq0.ensures.value,
+                  get_elem?-eq-none known.args.fits.now {n = known.i.result} (omega (miss.if-i-len.is, known.len-then-kinds-eq0.ensures.value)))
+              | inr miss ↦ grind (way.fit-is, miss.element-fits.is, miss.if-at-len.is, miss.len-then-i-len.ensures.value,
+                  get_elem?-eq-none miss.element-fits.value {n = a} (omega (miss.if-at-len.is, miss.len-then-i-len.ensures.value)))
+            ]
+        ] in
+    let later : known.element-value.value
+        ≡ units_at known.args.kinds.now known.args.fits.now known.args.n (suc known.i.result) (suc a) =
+        grind (known.element-value.is, known.deref-later-then-kinds-eq0.ensures.value, inv.4 (a + 1) (omega below)) in
+    let step = u_one_step known.args.kinds.now known.args.fits.now known.args.n known.i.result a inv.2 below in
+    let row : known.borrow-deref_mut-then-kinds-eq0.new ≡ set known.loop-at-then-kinds-eq0.row a (known.after-if-i-len.fit && known.element-value.value) =
+        grind (known.end-value, known.deref_mut-then-kinds-eq0.ensures) in
+    (omega (known.at.is, below), inv.1, inv.2, grind (with_lists, row, inv.3),
+      λ x le.
+        let cases : (x ≡ a) ⊎ (x ≢ a) = omega in
+        elim cases [
+          | inl same ↦ grind (row, same, fits, later, step, known.at.is,
+              at_set_same known.loop-at-then-kinds-eq0.row a (known.after-if-i-len.fit && known.element-value.value)
+                (omega (inv.3, below)))
+          | inr other ↦ grind (row, other, inv.4 x le, known.at.is,
+              at_set_other known.loop-at-then-kinds-eq0.row a x (known.after-if-i-len.fit && known.element-value.value) other)
+        ])
+
+-- Пропуск начинается с конца пути: там ряд прежний, пропуску нечего забрать.
+pub units-loop-at-else-kinds-eq0-init {𝓁} : units-loop-at-else-kinds-eq0-init-goal {𝓁}
+units-loop-at-else-kinds-eq0-init known =
+    let inv = known.loop-i.invariant in
+    let kinds = known.args.kinds.now in
+    let rows = known.args.fits.now in
+    let n = known.args.n in
+    let i = known.i.result in
+    let old : known.loop-i.i ≡ suc i = omega (known.i.is, known.loop-i-test.is) in
+    let v = known.element-kinds.value in
+    let got : get_or kinds i 0 ≡ v = byte_is kinds i i v refl known.element-kinds.is in
+    let big : 2 ≤ v = omega (known.if-kinds-eq1.is, known.if-kinds-eq0.is) in
+    let found : get_elem? kinds i ≡ Some v = known.element-kinds.is in
+    let after : known.element-value.value ≡ units_at kinds rows n (suc i) n =
+        grind (known.element-value.is, known.deref-after.ensures.value, inv.2 n (omega), old) in
+    let last = u_skip_last kinds rows n i in
+    let split = u_skip_split kinds rows n i n v found big in
+    (omega, omega (known.i.is, known.loop-i-test.is, inv.0), found ∙ ap Some (sym got), omega (got, big), inv.1,
+      after, sym last,
+      λ x below.
+        let was = inv.2 x below in
+        let cases : (x < n) ⊎ (x ≡ n) = omega below in
+        elim cases [
+          | inl before ↦ grind (was, old, before)
+          | inr here ↦ grind (was, old, here, split, last)
+        ])
+
+-- Шаг пропуска на место `at - 1`: его ответ — подходит ли байт там и совпадает ли остаток дальше, либо ответ с места `at`.
+pub units-loop-at-else-kinds-eq0-preserved {𝓁} : units-loop-at-else-kinds-eq0-preserved-goal {𝓁}
+unfolding fit row_bit bit_at
+units-loop-at-else-kinds-eq0-preserved known =
+    let inv = known.loop-at-else-kinds-eq0.invariant in
+    let kinds = known.args.kinds.now in
+    let rows = known.args.fits.now in
+    let n = known.args.n in
+    let i = known.i.result in
+    let a = known.loop-at-else-kinds-eq0.at in
+    let b = known.at.result in
+    let next : suc b ≡ a = omega (known.at.is, known.loop-at-else-kinds-eq0-test.is) in
+    let below : b < n = omega (next, inv.0) in
+    let fits : known.after-if-i-len-else-kinds-eq0.fit ≡ fit rows i b =
+        elim known.after-if-i-len-else-kinds-eq0.branch [
+          | inl way ↦ grind (way.fit-is, way.element-value-2.is, way.deref-fit-then-at-len.ensures.value, way.element-fits.is)
+          | inr way ↦ elim way.not-then-i-len-else-kinds-eq0.branch [
+              | inl miss ↦ grind (way.fit-is, miss.if-i-len-else-kinds-eq0.is, known.len-else-kinds-eq0.ensures.value,
+                  get_elem?-eq-none rows {n = i} (omega (miss.if-i-len-else-kinds-eq0.is, known.len-else-kinds-eq0.ensures.value)))
+              | inr miss ↦ grind (way.fit-is, miss.element-fits.is, miss.if-at-len-then-i-len.is, miss.len-then-i-len-2.ensures.value,
+                  get_elem?-eq-none miss.element-fits.value {n = b} (omega (miss.if-at-len-then-i-len.is, miss.len-then-i-len-2.ensures.value)))
+            ]
+        ] in
+    let here : known.element-value-2.value ≡ units_at kinds rows n (suc i) b =
+        grind (known.element-value-2.is, known.deref-here-else-kinds-eq0.ensures.value, inv.7 b (omega below), next) in
+    let skip : known.later.result ≡ skip_at kinds rows n i b =
+        let step = u_skip_step kinds rows n i b below in
+        grind (known.later.is, fits, inv.5, inv.6, step, next) in
+    let whole = u_skip_split kinds rows n i b (get_or kinds i 0) inv.2 inv.3 in
+    let row : known.borrow-deref_mut-else-kinds-eq0.new ≡ set known.loop-at-else-kinds-eq0.row b (known.element-value-2.value || known.later.result) =
+        grind (known.end-value, known.deref_mut-else-kinds-eq0.ensures) in
+    (omega below, inv.1, inv.2, inv.3, grind (with_lists, row, inv.4), here, skip,
+      λ x le.
+        let cases : (x ≡ b) ⊎ (x ≢ b) = omega in
+        elim cases [
+          | inl same ↦ grind (row, same, here, skip, whole,
+              at_set_same known.loop-at-else-kinds-eq0.row b (known.element-value-2.value || known.later.result)
+                (omega (inv.4, below)))
+          | inr other ↦ grind (row, other, inv.7 x le, next,
+              at_set_other known.loop-at-else-kinds-eq0.row b x (known.element-value-2.value || known.later.result) other)
+        ])
+
+-- Единица разобрана: ряд — ответы маски от неё.
+pub units-loop-i-preserved {𝓁} : units-loop-i-preserved-goal {𝓁}
+units-loop-i-preserved known =
+    let inv = known.loop-i.invariant in
+    let n = known.args.n in
+    elim known.if-kinds-eq1.branch [
+      | inl way ↦
+          let done = way.loop-at.invariant in
+          (omega (known.i.is, known.loop-i-test.is, inv.0), grind (way.row-is, done.3),
+            λ x le. grind (way.row-is, done.4 x le, way.loop-at-test.is))
+      | inr way ↦ elim way.if-kinds-eq0.branch [
+          | inl one ↦
+              let done = one.loop-at-then-kinds-eq0.invariant in
+              let none : n ≡ one.loop-at-then-kinds-eq0.at = omega (done.0, one.loop-at-then-kinds-eq0-test.is) in
+              let last = u_one_last known.args.kinds.now known.args.fits.now n known.i.result done.2 in
+              let row : known.if-kinds-eq1.row ≡ set one.loop-at-then-kinds-eq0.row n false =
+                  grind (way.row-is, one.row-is, one.end-value, one.deref_mut-then-kinds-eq0-2.ensures) in
+              (omega (known.i.is, known.loop-i-test.is, inv.0), grind (with_lists, row, done.3),
+                λ x le.
+                  let cases : (x ≡ n) ⊎ (x < n) = omega le in
+                  elim cases [
+                    | inl same ↦ grind (row, same, last,
+                        at_set_same one.loop-at-then-kinds-eq0.row n false (omega (done.3)))
+                    | inr other ↦ grind (row, other, done.4 x le, none,
+                        at_set_other one.loop-at-then-kinds-eq0.row n x false (omega other))
+                  ])
+          | inr skip ↦
+              let done = skip.loop-at-else-kinds-eq0.invariant in
+              let row : known.if-kinds-eq1.row ≡ skip.loop-at-else-kinds-eq0.row = way.row-is ∙ skip.row-is in
+              (omega (known.i.is, known.loop-i-test.is, inv.0), grind (row, done.4),
+                λ x le. grind (row, done.7 x le, skip.loop-at-else-kinds-eq0-test.is))
+        ]
+    ]
+
+-- ---- Путь по графу вызовов
+
+-- Списки разной длины или шагов больше предела: путь негоден.
+pub linked-returns-then-len-most-clause-exact {𝓁} : linked-returns-then-len-most-clause-exact-goal {𝓁}
+linked-returns-then-len-most-clause-exact known =
+    let froms = known.args.froms.now in
+    let tos = known.args.tos.now in
+    elim known.after-if-len-len-2.branch [
+      | inl way ↦
+          let differ : length froms ≢ length tos =
+              λ e. way.if-len-len.is (grind (e, known.len.ensures.value, known.len-2.ensures.value)) in
+          grind (linked_unequal froms tos known.args.start differ)
+      | inr way ↦ grind (way.if-len-most.is, way.len-else-len-len.ensures.value)
+    ]
+
+-- Шаг начинается не там, где кончился прежний: путь негоден.
+pub linked-returns-then-froms-at-clause-exact {𝓁} : linked-returns-then-froms-at-clause-exact-goal {𝓁}
+linked-returns-then-froms-at-clause-exact known =
+    let inv = known.loop-k.invariant in
+    let froms = known.args.froms.now in
+    let tos = known.args.tos.now in
+    let k = known.loop-k.k in
+    let inside : k < length tos = omega (known.loop-k-test.is, known.len-3.ensures.value, inv.1) in
+    let step = linked_step froms tos k known.element-froms.value known.loop-k.at known.element-froms.is inside in
+    grind (inv.2, inv.3, step, known.if-froms-at.is)
+
+pub linked-loop-k-preserved {𝓁} : linked-loop-k-preserved-goal {𝓁}
+linked-loop-k-preserved known =
+    let inv = known.loop-k.invariant in
+    let froms = known.args.froms.now in
+    let tos = known.args.tos.now in
+    let k = known.loop-k.k in
+    let f = known.element-froms.value in
+    let t = known.element-tos.value in
+    let below : k < length froms = omega (known.loop-k-test.is, known.len-3.ensures.value) in
+    let inside : k < length tos = omega (below, inv.1) in
+    let step = linked_step froms tos k f known.loop-k.at known.element-froms.is inside in
+    let got : get_or tos k 0 ≡ t = byte_is tos k k t refl known.element-tos.is in
+    let same : f ≡ known.loop-k.at = known.if-froms-at.is in
+    let next : known.k.result ≡ suc k = omega (known.k.is) in
+    (omega (known.k.is, below), inv.1, inv.2,
+      rw next (inv.3 ∙ step ∙ grind (same, got)),
+      λ j u lower found more.
+        let cases : (j + 1 < k) ⊎ (j + 1 ≡ k) = omega (lower, known.k.is) in
+        elim cases [
+          | inl earlier ↦ inv.4 j u earlier found more
+          | inr last ↦
+              let was : u ≡ known.loop-k.at = inv.6 u (omega last) (grind (found, last)) in
+              grind (known.element-froms.is, last, was, same)
+        ],
+      λ g positive found.
+        let cases : (0 < k) ⊎ (k ≡ 0) = omega in
+        elim cases [
+          | inl later ↦ inv.5 g later found
+          | inr first ↦ grind (found, known.element-froms.is, first, same, inv.7 first)
+        ],
+      λ u positive found. grind (found, known.element-tos.is, known.k.is),
+      λ zero. absurd (omega (zero, known.k.is)))
+
+-- Все шаги пройдены: путь годен.
+pub linked-returns-clause-exact {𝓁} : linked-returns-clause-exact-goal {𝓁}
+linked-returns-clause-exact known =
+    let inv = known.loop-k.invariant in
+    let froms = known.args.froms.now in
+    let tos = known.args.tos.now in
+    let k = known.loop-k.k in
+    let done = linked_end froms tos k known.loop-k.at (omega (known.loop-k-test.is, known.len-3.ensures.value))
+        (omega (known.loop-k-test.is, known.len-3.ensures.value, inv.1)) in
+    grind (inv.2, inv.3, done)
+
+-- ---- Уровни дерева вызовов
+
+pub levels-loop-i-preserved {𝓁} : levels-loop-i-preserved-goal {𝓁}
+unfolding hangs
+levels-loop-i-preserved known =
+    let inv = known.loop-i.invariant in
+    let i = known.loop-i.i in
+    let depths = known.args.depths.now in
+    let froms = known.args.froms.now in
+    let tos = known.args.tos.now in
+    let parents = known.args.parents.now in
+    let d : known.element-depths.value ≡ get_or depths i 0 =
+        sym (byte_is depths i i known.element-depths.value refl known.element-depths.is) in
+    let f : known.if-i-len.f ≡ get_or froms i 0 =
+        elim known.if-i-len.branch [
+          | inl way ↦ way.f-is ∙ sym (byte_is froms i i way.element-froms.value refl way.element-froms.is)
+          | inr way ↦ way.f-is ∙ sym (get_or_past froms i (omega (way.if-i-len.is, known.len-2.ensures.value)))
+        ] in
+    let ok : known.after-if-d.ok ≡ hangs depths froms tos parents known.args.root known.args.most i =
+        elim known.after-if-d.branch [
+          | inl way ↦ elim way.if-d-eq1.branch [
+              | inl one ↦ grind (way.ok-is, one.ok-is, one.ok.is, one.if-d-eq1.is, way.if-d.is, way.if-d-most.is, d, f)
+              | inr many ↦
+                  let pp = many.if-i-len-else-d-eq1.p in
+                  let p : pp ≡ get_or parents i 0 =
+                      elim many.if-i-len-else-d-eq1.branch [
+                        | inl got ↦ got.p-is ∙ sym (byte_is parents i i got.element-parents.value refl got.element-parents.is)
+                        | inr none ↦ none.p-is
+                            ∙ sym (get_or_past parents i (omega (none.if-i-len-else-d-eq1.is, many.len-else-d-eq1.ensures.value)))
+                      ] in
+                  let base : hangs depths froms tos parents known.args.root known.args.most i
+                      ≡ (ltb pp i && eqb (get_or depths pp 0) (known.element-depths.value - 1) && eqb (get_or tos pp 0) known.if-i-len.f) =
+                      grind (many.if-d-eq1.is, way.if-d.is, way.if-d-most.is, d, f, p) in
+                  let inner : way.if-d-eq1.ok
+                      ≡ (ltb pp i && eqb (get_or depths pp 0) (known.element-depths.value - 1) && eqb (get_or tos pp 0) known.if-i-len.f) =
+                      elim many.if-p-i.branch [
+                        | inl near ↦
+                            let t : near.if-p-len.t ≡ get_or tos pp 0 =
+                                elim near.if-p-len.branch [
+                                  | inl got ↦ got.t-is ∙ sym (byte_is tos pp pp got.element-tos.value refl got.element-tos.is)
+                                  | inr none ↦ none.t-is
+                                      ∙ sym (get_or_past tos pp (omega (none.if-p-len.is, near.len-then-p-i.ensures.value)))
+                                ] in
+                            let dp : near.element-depths-2.value ≡ get_or depths pp 0 =
+                                sym (byte_is depths pp pp near.element-depths-2.value refl near.element-depths-2.is) in
+                            elim near.after-if-depths-d.branch [
+                              | inl fine ↦ grind (many.ok-is, near.ok-is, fine.value-is, fine.if-depths-d.is, fine.if-t-f.is, near.if-p-i.is, t, dp)
+                              | inr miss ↦ elim miss.not-then-depths-d.branch [
+                                  | inl other ↦ grind (many.ok-is, near.ok-is, miss.value-is, other.if-depths-d.is, near.if-p-i.is, dp)
+                                  | inr other ↦ grind (many.ok-is, near.ok-is, miss.value-is, other.if-t-f.is, near.if-p-i.is, t)
+                                ]
+                            ]
+                        | inr far ↦ grind (many.ok-is, far.ok-is, far.if-p-i.is)
+                      ] in
+                  way.ok-is ∙ inner ∙ sym base
+            ]
+          | inr way ↦ elim way.not-then-d.branch [
+              | inl low ↦ grind (way.ok-is, low.if-d.is, d)
+              | inr high ↦ grind (way.ok-is, high.if-d-most.is, d)
+            ]
+        ] in
+    let pushed : known.borrow-push.new ≡ known.loop-i.out ++ [ known.after-if-d.ok ] = grind (known.push.ensures.value) in
+    (omega (known.i.is, known.loop-i-test.is, known.len.ensures.value), grind (with_lists, pushed, inv.1, known.i.is),
+      λ k below.
+        let cases : (k < i) ⊎ (k ≡ i) = omega (below, known.i.is) in
+        elim cases [
+          | inl earlier ↦
+              let keep : get_elem? known.borrow-push.new k ≡ get_elem? known.loop-i.out k =
+                  ap (λ l. get_elem? l k) pushed ∙ at_front known.loop-i.out [ known.after-if-d.ok ] k (omega (inv.1, earlier)) in
+              keep ∙ inv.2 k earlier
+          | inr here ↦
+              let at : get_elem? known.borrow-push.new i ≡ Some known.after-if-d.ok =
+                  ap (λ l. get_elem? l i) pushed ∙ at_back known.loop-i.out [ known.after-if-d.ok ] i 0 (omega (inv.1)) in
+              rw here (at ∙ ap Some ok)
+        ])

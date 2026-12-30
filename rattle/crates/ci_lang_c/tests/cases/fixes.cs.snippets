@@ -1,0 +1,266 @@
+class A { void pb::I.F(ref pb::W o) { a.b(); } }
+=>
+F F | A.F | 1-1 | (ref pb::W o) | void | - | - | - | - | 31d6ad51b2c7
+C A | 1-1 | - | - | 8fde6730fae4
+L F > b : 1
+N 1
+---
+class A { int pb::I.P { get { return a(1); } } }
+=>
+C A | 1-1 | - | - | 0040198b92c4
+L <module> > a : 1
+N 1
+---
+class A { void N.I<int>.H() { c(); } }
+=>
+F H | A.H | 1-1 | () | void | - | - | - | - | 27cd057f23bf
+C A | 1-1 | - | - | 610bd3d52a16
+L H > c : 1
+N 1
+---
+class A { void pb::I<int>.K<T>() { c(); } }
+=>
+F K | A.K | 1-1 | () | void | - | - | - | - | ad3385ba3ba0
+C A | 1-1 | - | - | f170ec7be118
+L K > c : 1
+N 1
+---
+class A { pb::X pb::I.L() { c(); } }
+=>
+F L | A.L | 1-1 | () | pb::X | - | - | - | - | 57f98e843fe3
+C A | 1-1 | - | - | c22dd03493b1
+L L > c : 1
+N 1
+---
+class A { void f() { var a = new M<string,string>.Codec(d(1), 2); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | b420479d0b39
+C A | 1-1 | - | - | bd15d7ce73f4
+L f > d : 1
+N 1
+---
+class A { void f() { var a = new M<int>.N<int>.Codec(1); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | ebc12fd0ef6f
+C A | 1-1 | - | - | c272ad215fb0
+N 1
+---
+class A { void f() { var a = new P.M<int>(1); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | b1697db54435
+C A | 1-1 | - | - | fc7fc482f975
+N 1
+---
+class A { void f() { var a = new pb::M<int>.C(1); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | 8bf3272bbaa7
+C A | 1-1 | - | - | 4b460732d7c8
+N 1
+---
+class A { void f() { var a = new M<int>.C { X = 1 }; } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | e1f46a261fa2
+C A | 1-1 | - | - | 3ecf0fb01d9c
+N 1
+---
+class A { void f() { var a = new M<int>.C(1).D(2); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | fda95bebd821
+C A | 1-1 | - | - | 5be1f13d2a96
+L f > D : 1
+N 1
+---
+class A { void f() { var a = new M<int>().D(2); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | b598028163ae
+C A | 1-1 | - | - | 7fc2135d83cf
+L f > D : 1
+N 1
+---
+class A { void f() { var a = M<int>.C(1); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | a0bd4cb8d9a2
+C A | 1-1 | - | - | 6b535c91a9ff
+L f > C : 1
+N 1
+---
+class A { void f() { var a = new M<int>.C[g(1)]; } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | 87fc6ebb3d22
+C A | 1-1 | - | - | 00667f6960c8
+L f > g : 1
+N 1
+---
+class A { void f() { throw new M<int>.E(1); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | 86f1c0a8f23d
+C A | 1-1 | - | - | 96e34a6c84f1
+N 1
+---
+class A { void f() { f(new M<int>.C(1).D[2].E(3)); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | cc0413759c45
+C A | 1-1 | - | - | 2eae0c6968a6
+L f > f : 1
+L f > E : 1
+N 1
+---
+using System /* c */;
+using Alias = Foo.Bar /* d */;
+=>
+I System | - | - | using | 1
+I Foo.Bar | - | Alias | using | 2
+N 2
+---
+using System /* c */;
+using System.IO // x
+;
+using A = B.C /* d */;
+using static X.Y /* e */ ;
+using /* a */ System.B;
+using System . /* q */ C;
+global using G /* z */;
+class A { }
+=>
+C A | 9-9 | - | - | 866b7ef8374c
+I System | - | - | using | 1
+I System.IO | - | - | using | 2
+I B.C | - | A | using | 4
+I X.Y | - | - | using | 5
+I System.B | - | - | using | 6
+I System . /* q */ C | - | - | using | 7
+I G | - | - | using | 8
+N 9
+---
+class A {
+    void F() {
+#if !X
+        P();
+#else
+        if (a) {
+#endif
+        G();
+#if X
+        }
+#endif
+    }
+    void M() { N(); }
+}
+=>
+F F | A.F | 2-12 | () | void | - | - | - | - | e3efde62dd9b
+F M | A.M | 13-13 | () | void | - | - | - | - | 736298ea8d54
+C A | 1-14 | - | - | adaad67c4da7
+L F > P : 4
+L F > G : 8
+L M > N : 13
+N 14
+---
+class A { int F(B select) => a == null ? select(b, c) : d; int G(B on) { return on(1); } void H(B let) { let(3); g(let(4), [let(5)]); } }
+=>
+F F | A.F | 1-1 | (B select) | int | - | - | - | - | 3271fdfb42bb
+F G | A.G | 1-1 | (B on) | int | - | - | - | - | 458984acff81
+F H | A.H | 1-1 | (B let) | void | - | - | - | - | 879b38184ee5
+C A | 1-1 | - | - | d39249ed7115
+L F > select : 1
+L G > on : 1
+L H > let : 1
+L H > g : 1
+L H > let : 1
+L H > let : 1
+N 1
+---
+class B { void F() { var q = from x in y where f(x) orderby (x.A) group (x) by (x.B) into z select (z); var w = from x in y join u in (v) on (x.A) equals (u.A) let t = (x) select g(t); if (o is not (1 or 2)) {} } }
+=>
+F F | B.F | 1-1 | () | void | - | - | - | - | f61a9f741702
+C B | 1-1 | - | - | b68178f15b0e
+L F > f : 1
+L F > g : 1
+N 1
+---
+class A {
+    int M() => x switch {
+        { IsArray: true } when t.GetElementType() is { } a => Call(b),
+        { C: false } when t.D(null) is { E: true } => New(t),
+        { B: 1 } when g(1) => 2
+    };
+}
+=>
+F M | A.M | 2-6 | () | int | - | - | - | - | a13de6ea8ab6
+C A | 1-7 | - | - | 5d0bbcc75eba
+L M > GetElementType : 3
+L M > Call : 3
+L M > D : 4
+L M > New : 4
+L M > g : 5
+N 7
+---
+class A {
+    void M() {
+        var y = new List<B>[] { [f(1), g(2)], [h(3)] };
+        B[][] z = { [f(1), g(2)], [h(3)] };
+        var d = new D { [f(1)] = g(2), ["a"] = h(3) };
+        [Attr(1)] void F() { }
+        [A(1)][B(2)] static int G(int a) => f(a);
+        [C(3)] (int, int) H() => (1, 2);
+        [f(1)].Sort();
+    }
+}
+=>
+F M | A.M | 2-10 | () | void | - | - | - | - | df3b11f30ee3
+F F | A.F | 6-6 | () | void | - | - | - | - | 11dd8acf434b
+F G | A.G | 7-7 | (int a) | int | - | - | - | - | 44697cbf73da
+F H | A.H | 8-8 | () | (int, int) | - | - | - | - | f33ae20b39b1
+C A | 1-11 | - | - | 6fc6450a2058
+L M > f : 3
+L M > g : 3
+L M > h : 3
+L M > f : 4
+L M > g : 4
+L M > h : 4
+L M > f : 5
+L M > g : 5
+L M > h : 5
+L G > f : 7
+L M > Sort : 9
+L M > f : 9
+N 11
+---
+class A {
+    void M() {
+        var d = new D { { a ? nameof(B) : C, "0" }, { a ? g(2) : b(1), h(3) } };
+        var e = new D { { a ? g(2) : C, new E { f(1) } }, { A[1] ? g(2) : C } };
+        int? f(int a) { return 1; }
+        List<int>? g() { }
+        A? h() => 1;
+    }
+}
+=>
+F M | A.M | 2-8 | () | void | - | - | - | - | 8013fe60387e
+F f | A.f | 5-5 | (int a) | int? | - | - | - | - | 1d8b74a8d655
+F g | A.g | 6-6 | () | List<int>? | - | - | - | - | b79175e79a95
+F h | A.h | 7-7 | () | A? | - | - | - | - | f085a78cd692
+C A | 1-9 | - | - | 01b9c1297e1f
+L M > nameof : 3
+L M > g : 3
+L M > b : 3
+L M > h : 3
+L M > g : 4
+L M > f : 4
+L M > g : 4
+N 9
+---
+class A {
+    async void M() {
+        var a = await
+            (from o in b select new { o }).ToListAsync();
+        await (f).G(); await (x)(1); await(y); await (T)z.F(); (await (h)).I();
+    }
+}
+=>
+F M | A.M | 2-6 | () | void | - | async | - | - | ab3eb037168f
+C A | 1-7 | - | - | 818d2e85795d
+L M > ToListAsync : 4
+L M > G : 5
+L M > F : 5
+L M > I : 5
+N 7

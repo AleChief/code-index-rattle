@@ -1,0 +1,7 @@
+# Контекст rattle/deploy/Dockerfile: исходники порта и сценарий запуска, больше ничего.
+*
+!rattle/Cargo.toml
+!rattle/Cargo.lock
+!rattle/crates
+rattle/crates/*/target
+!deploy/docker/entrypoint.sh

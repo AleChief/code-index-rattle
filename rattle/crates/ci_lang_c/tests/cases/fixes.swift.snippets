@@ -1,0 +1,2877 @@
+func f() { test(#"""#); g(1) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 96d514c08e99
+L f > test : 1
+L f > g : 1
+N 1
+---
+func f() { macro.a(1); let b = macro.c(); try macro.d(X.self)!.e() }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 38af367aba01
+L f > a : 1
+L f > c : 1
+L f > e : 1
+L f > d : 1
+N 1
+---
+func f() { (.init(1) ... .init(2)).c(x) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | f3d2c4a1e55a
+L f > c : 1
+L f > init : 1
+L f > init : 1
+N 1
+---
+func f() { a = b(.init(1) ... .init(2)) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 0af69531fc12
+L f > b : 1
+L f > init : 1
+L f > init : 1
+N 1
+---
+var a: Bool { (.init(1) ... .init(2)).c(x) || (.init(3) ... .init(4)).c(x) }
+=>
+V a | - | 1
+L <module> > c : 1
+L <module> > init : 1
+L <module> > init : 1
+L <module> > c : 1
+L <module> > init : 1
+L <module> > init : 1
+N 1
+---
+func f() { e as? P
+ ?? .g("", .init(1)) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 1cf397ca066f
+L f > g : 1
+L f > init : 2
+N 2
+---
+func f() { e is P ?? .g(1) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 31062f90cf3c
+L f > g : 1
+N 1
+---
+func f() { a.x += b.y
+
+ (t as N).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 9b14e3597ed3
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a.x += b.y
+
+ (t, u).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 648f5e519d36
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a.x = b.y
+
+ (t).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | d527f0153c03
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a.x = b.y
+
+ (t as? N)?.d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 9076f743a2d5
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { x = b.y
+
+ (1).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 06c0e6dd2791
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { x = b.y
+
+ (t(1)).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | c0caf810d95d
+L f > d : 1
+L f > y : 1
+L f > t : 3
+N 3
+---
+func f() { x += b.y
+
+ (t + 1).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | e3431a5c7b8f
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { let x = b.y
+
+ (t as N).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 13e3b054ad13
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { let x = b.y
+
+ (t, u).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 0cbd50236458
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { b.y
+
+ (t).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | a02037ee2bfa
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { b.y
+
+ (t as? N)?.d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | f944d387aebc
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { g(1)
+ b.y
+
+ (1).d(1) }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | f95534a2e215
+L f > g : 1
+L f > d : 2
+L f > y : 2
+N 4
+---
+func f() { g(1)
+ b.y
+
+ (t(1)).d(1) }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | 0f97ffaa237c
+L f > g : 1
+L f > d : 2
+L f > y : 2
+L f > t : 4
+N 4
+---
+func f() { a.x + b.y
+
+ (t + 1).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 10aec92293bb
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a.x -= b.y
+
+ (t as N).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 78ed9da7a35b
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a.x -= b.y
+
+ (t, u).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | c7a39706ebbe
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a.x += b.y.z
+
+ (t).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 3190798f8a8a
+L f > d : 1
+L f > z : 1
+N 3
+---
+func f() { a.x += b.y.z
+
+ (t as? N)?.d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 8d8af24192b0
+L f > d : 1
+L f > z : 1
+N 3
+---
+func f() { x = c + b.y
+
+ (1).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 9336448467d4
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { x = c + b.y
+
+ (t(1)).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 9094c7059deb
+L f > d : 1
+L f > y : 1
+L f > t : 3
+N 3
+---
+func f() { a.x += c * b.y
+
+ (t + 1).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | dad578ac90bb
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a.x == b.y
+
+ (t as N).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | e395a86f8d84
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a.x == b.y
+
+ (t, u).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 662873537236
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { return b.y
+
+ (t).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | a26eec812ffe
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { return b.y
+
+ (t as? N)?.d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 7ec19448ec23
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a = c ? d : b.y
+
+ (1).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 6f650e34a69b
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a = c ? d : b.y
+
+ (t(1)).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | dfe1f94c515d
+L f > d : 1
+L f > y : 1
+L f > t : 3
+N 3
+---
+func f() { a[1] += b.y
+
+ (t + 1).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 8cb4677992f4
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a.y += b.y
+
+ (t as N).d(at: o, w: r) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | e35629e34e85
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { if q { a.y += b.y
+
+ (t as N).d(1) } }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 5a7f86d9fe0b
+L f > d : 1
+L f > y : 1
+N 3
+---
+func f() { a.x + b.x
+ a.y + b.y
+ (t as N).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 57f22933b60d
+L f > d : 2
+L f > y : 2
+N 3
+---
+func f() { a.x = b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 3e1391819ccc
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | f1debbac6a7f
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { await b.y
+ (t).d(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 0074c3548634
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { k(1); b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 930586168c69
+L f > k : 1
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { let k: A = b.y
+ (t).d(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 0777f52c8929
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { return c ? d : b.y
+ (t).d(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 1d3228c1feef
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { var k = b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 1028489a6765
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { a.x = !b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 29c67576bd88
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { g(1)
+ a + b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | e49fa6d103f6
+L f > g : 1
+L f > d : 2
+L f > y : 2
+L f > h : 3
+N 3
+---
+func f() { g { a.x += b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | eafd3170c2e6
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { return b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | a1d68f3029b2
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { a + b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 7ac3d24682eb
+L f > g : 1
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { g { await b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 5eb03c7be0a9
+L f > g : 1
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { g { a[1] = b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | c94eaa327a98
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { let k: A = b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | b4fe2c81a45a
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { a.x = try b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | b76586e1bbf2
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { c ? d : b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | b6d3fc83cbb3
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { h(1)
+ a + b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 7cf9e021487e
+L f > g : 1
+L f > h : 1
+L f > d : 2
+L f > y : 2
+L f > h : 3
+N 3
+---
+func f() { g { x in a.x = b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | b34a1fcaa068
+L f > g : 1
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { g { x in return b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 4b913696c53e
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { x in a + b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 519017b7af9d
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { x in await b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | d92e4cd009d9
+L f > g : 1
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { g { x in a[1] = b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 5c071f7224d2
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { x in let k: A = b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 23e7932a791e
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { x in var k = b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 2239121bb1ff
+L f > g : 1
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { g { x in c ? d : b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | d6a5f779926e
+L f > g : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g { x in
+ h(1)
+ a + b.y
+ (t).d(1) } }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | 156859cd7e43
+L f > g : 1
+L f > h : 2
+L f > d : 3
+L f > y : 3
+N 4
+---
+a.x = b.y
+ (t).d { h(2) }
+=>
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+let k = b.y
+ (t).d { h(2) }
+=>
+V k | b.y\n (t).d { h(2) } | 1
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+a + b.y
+ (t).d { h(2) }
+=>
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+x = b.y
+ (t).d(1)
+=>
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+a[1] = b.y
+ (t).d(1)
+=>
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+let k: A = b.y
+ (t.u)
+=>
+V k | b.y\n (t.u) | 1
+L <module> > y : 1
+N 2
+---
+throw b.y
+ (t).d(1)
+=>
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+a.x = try b.y
+ (t).d(1)
+=>
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+g(1)
+a + b.y
+ (t).d { h(2) }
+=>
+L <module> > g : 1
+L <module> > d : 2
+L <module> > y : 2
+L <module> > h : 3
+N 3
+---
+func f() { switch x { case 1: g(1)
+ b.y
+ (t).d(1)
+ default: break } }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | 604585409576
+L f > g : 1
+L f > d : 2
+L f > y : 2
+N 4
+---
+func f() { switch x { case 1: g(1)
+ k(1); b.y
+ (t).d(1)
+ default: break } }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | 91f219051213
+L f > g : 1
+L f > k : 2
+L f > d : 2
+L f > y : 2
+N 4
+---
+func f() { if x { a.x += b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 674f929b2e6c
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { if x { return b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 435d092b7019
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { if x { try b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | cd4ebe185e9c
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { if x { x = b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 56e60f29249a
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { if x { a[1] = b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 337a6f1d483f
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { if x { a.x = c ? d : b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 2e4cb303abba
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { if x { throw b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 3b15a888cb87
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { if x { a.x = try b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 8b47719a2941
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { guard x else { let k = b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 7ca1b18e3f6e
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { guard x else { b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | e3bed2f1123d
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { guard x else { try b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | f9e996821cd6
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { guard x else { k(1); b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | b21a655af786
+L f > k : 1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { guard x else { a.x = c + b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | ed57eaf88435
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { guard x else { throw b.y
+ (t).d { h(2) } } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 8b0452f826f7
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { guard x else { a.x = !b.y
+ (t).d(1) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 0ec0dc3982ef
+L f > d : 1
+L f > y : 1
+N 2
+---
+var v: A { a.x = b.y
+ (t).d(1) }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+var v: A { let k = b.y
+ (t).d { h(2) } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+var v: A { a + b.y
+ (t).d(1) }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+var v: A { await b.y
+ (t).d(1) }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+var v: A { k(1); b.y
+ (t).d { h(2) } }
+=>
+V v | - | 1
+L <module> > k : 1
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+var v: A { a.x = c + b.y
+ (t).d { h(2) } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+var v: A { return c ? d : b.y
+ (t).d(1) }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+var v: A { var k = b.y
+ (t).d(1) }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+var v: A { a.x = !b.y
+ (t).d { h(2) } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+var v: A { g(1)
+ a + b.y
+ (t).d(1) }
+=>
+V v | - | 1
+L <module> > g : 1
+L <module> > d : 2
+L <module> > y : 2
+N 3
+---
+var v: A { get { a.x = b.y
+ (t).d(1) } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+var v: A { get { let k = b.y
+ (t).d { h(2) } } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+var v: A { get { b.y
+ (t).d { h(2) } } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+var v: A { get { await b.y
+ (t).d(1) } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+var v: A { get { k(1); b.y
+ (t).d(1) } }
+=>
+V v | - | 1
+L <module> > k : 1
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+var v: A { get { a.x = c + b.y
+ (t).d { h(2) } } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+var v: A { get { return c ? d : b.y
+ (t).d(1) } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+var v: A { get { var k = b.y
+ (t).d(1) } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+N 2
+---
+var v: A { get { a.x = !b.y
+ (t).d { h(2) } } }
+=>
+V v | - | 1
+L <module> > d : 1
+L <module> > y : 1
+L <module> > h : 2
+N 2
+---
+func f() { if x { h(1) }
+ b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | d5fcf542c057
+L f > h : 1
+L f > d : 2
+L f > y : 2
+L f > h : 3
+N 3
+---
+func f() { let z = 1
+ b.y
+ (t).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | ad3044825d41
+L f > d : 2
+L f > y : 2
+N 3
+---
+func f() { let z = 1
+ k(1); b.y
+ (t).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 6c2efb5d933b
+L f > k : 2
+L f > d : 2
+L f > y : 2
+N 3
+---
+func f() { do { a.x += b.y
+ (t).d { h(2) } } catch { } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | e3b127402133
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { do { b.y
+ (t).d(1) } catch { } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | cba2f14e99f8
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { do { try b.y
+ (t).d(1) } catch { } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | fe0dddccb5c1
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { do { x = b.y
+ (t).d { h(2) } } catch { } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | c8111abb15c2
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { do { a[1] = b.y
+ (t).d { h(2) } } catch { } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 800a8ab96a45
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { do { a.x = c ? d : b.y
+ (t).d(1) } catch { } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | c555fa6bc323
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { do { throw b.y
+ (t).d(1) } catch { } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 74a235dfa6f7
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { do { a.x = try b.y
+ (t).d { h(2) } } catch { } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 0accad291b82
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { !b.y
+ (t).d(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 5b02224c76f3
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { -b.y
+ (t).d(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 15db2900f3fc
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { a < b.y
+ (t).d(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | a091055cc46f
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { A.B.y
+ (t).d(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 3317260e6905
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { g(1)
+ A<B>.c.y
+ (t).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 39df87666862
+L f > g : 1
+L f > d : 2
+L f > y : 2
+N 3
+---
+func f() { g(1)
+ 1 + 2 * b.y
+ (t).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 65e1e2b12f1b
+L f > g : 1
+L f > d : 2
+L f > y : 2
+N 3
+---
+func f() { &b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 092fa7564635
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { a
+ .b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 998ce89951f7
+L f > d : 1
+L f > y : 1
+L f > h : 3
+N 3
+---
+func f() { g(1)
+ defer { }
+ b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | b5ef855bea20
+L f > g : 1
+L f > defer : 2
+L f > d : 3
+L f > y : 3
+L f > h : 4
+N 4
+---
+func f() { g(1)
+ if a { }
+ b.y
+ (t).d { h(2) } }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | 208299b82ada
+L f > g : 1
+L f > d : 3
+L f > y : 3
+L f > h : 4
+N 4
+---
+func f() { b.y // c
+ (t).d { h(2) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | ee6503c43399
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { a = 1; b.y
+ (t).d(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 0545cc0557cf
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { a.x = b.y // c
+ (t).d { h(2) } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 3cd19704da77
+L f > d : 1
+L f > y : 1
+L f > h : 2
+N 2
+---
+func f() { return a == b.y
+ (t).d(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 5d3905078d39
+L f > d : 1
+L f > y : 1
+N 2
+---
+func f() { a.b.self
+ (t).d(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 95b8549bc3d9
+L f > d : 1
+L f > self : 1
+N 2
+---
+func f() { g(1)
+ a.init
+ (t).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | fe5c13e4cd32
+L f > g : 1
+L f > d : 2
+L f > init : 2
+N 3
+---
+func f() { g(1)
+ a.class
+ (t).d(1) }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 5fb6c90c757f
+L f > g : 1
+L f > d : 2
+L f > class : 2
+N 3
+---
+class S { var lazy
+ init() {} }
+=>
+F init | S.init | 2-2 | - | - | - | - | - | - | 03b89b2f9e0c
+C S | 1-2 | - | - | e0c5bbc1d3bf
+N 2
+---
+class S { let open
+ func f() {} }
+=>
+F f | S.f | 2-2 | - | - | - | - | - | - | 73d166c9a554
+C S | 1-2 | - | - | 07fb0905245c
+N 2
+---
+class S { let a = lazy
+ init() {} }
+=>
+F init | S.init | 2-2 | - | - | - | - | - | - | 03b89b2f9e0c
+C S | 1-2 | - | - | 33579bc542a0
+N 2
+---
+func async(a: Int) { async(a: a) }
+=>
+F async | - | 1-1 | (a: Int) | - | - | - | - | - | fd797151f591
+L async > async : 1
+N 1
+---
+func f() { rethrows(1); throws(2) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | da479105abee
+L f > rethrows : 1
+L f > throws : 1
+N 1
+---
+func f() { a(x: [.f: try? b ?? c.d?.e() ?? h, .p: N().then { g(1) }]) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 72454d179e58
+L f > a : 1
+L f > e : 1
+L f > then : 1
+L f > N : 1
+L f > g : 1
+N 1
+---
+func f() { let s: G<V> = G<Void>
+ .after(on: s, x: y)
+ .map(on: s) { z }
+ return s }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | 0dd023e39149
+L f > map : 2
+L f > after : 2
+N 4
+---
+func f() { G<Void>
+ .after { z } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 4334db220b6e
+L f > after : 1
+N 2
+---
+let s = G<Void>
+ .after(on: s, x: y)
+ .map(on: s) { z }
+=>
+V s | G<Void>\n .after(on: s, x: y)\n .map(on: s) { z } | 1
+L <module> > map : 2
+L <module> > after : 2
+N 3
+---
+func f() { let s = G<V>.a(1).m(1) { z } }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 1bdc3376b9ec
+L f > m : 1
+L f > a : 1
+N 1
+---
+func f() { let s = G<V>
+.a(1)
+.m(1) { z }
+.n(1) }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | 8db62e4a1749
+L f > n : 1
+L f > m : 2
+L f > a : 2
+N 4
+---
+func f() { let s = N.G<V>.a(1).m(1) { z } }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | a4a6a4a88a52
+L f > m : 1
+L f > a : 1
+N 1
+---
+func f() { let s = G<V>.a(1)
+  .m(1) { z in z }
+}
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 1cfad4ce13e1
+L f > m : 1
+L f > a : 1
+N 3
+---
+class A {
+ /// d
+ @objc class public func f() { g(1) }
+ /// d
+ class public func f() { g(1) }
+ /// d
+ public class func f() { g(1) }
+ /// d
+ class open override func f() { g(1) }
+ /// d
+ class public var x: Int { 1 }
+ /// d
+ static public func f() { g(1) }
+ /// d
+ class private(set) var y = 1
+ /// d
+ @objc class final func f() { g(1) }
+ /// d
+ override class public func f() { g(1) }
+}
+=>
+F f | A.f | 3-3 | - | - | /// d | - | - | - | e5cda8810806
+F f | A.f | 5-5 | - | - | /// d | - | - | - | e313ec382565
+F f | A.f | 7-7 | - | - | /// d | - | - | - | 31b2875b6adb
+F f | A.f | 9-9 | - | - | /// d | - | - | - | c964a51b1300
+F f | A.f | 13-13 | - | - | /// d | - | - | - | 9990ba0c06d1
+F f | A.f | 17-17 | - | - | /// d | - | - | - | dddb14808bd9
+F f | A.f | 19-19 | - | - | /// d | - | - | - | c948c542da38
+C A | 1-20 | - | - | 40aa5a940bb1
+L f > g : 3
+L f > g : 5
+L f > g : 7
+L f > g : 9
+L f > g : 13
+L f > g : 17
+L f > g : 19
+N 20
+---
+func f() { let a: any (B & C) = g(1); let b = c as any (B & C); let d = x as? any (B & C) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | bf31ec0581a7
+L f > g : 1
+N 1
+---
+typealias A = some (B & C)
+=>
+N 1
+---
+func f() { a.b(-.m(6)) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | b3e6b7cd30f7
+L f > b : 1
+L f > m : 1
+N 1
+---
+func f() { a.b(-.m(6).n) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | de2bc2bd0c8e
+L f > b : 1
+L f > m : 1
+N 1
+---
+func f() { var r: T??
+ h.c
+ .g()
+ .s { x in y }
+ .t(in: 1) }
+=>
+F f | - | 1-5 | - | - | - | - | - | - | 87fe73a6842c
+L f > t : 2
+L f > s : 2
+L f > g : 2
+N 5
+---
+func f() { switch a { default:
+ class I: E { }
+ x() } }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 5ba10185ec3f
+C I | 2-2 | E | - | 8b6166ae3122
+L f > x : 3
+N 3
+---
+func f() { let e = i as? [B] ?? [].map { $0.r } }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 0f0436d5e990
+L f > map : 1
+N 1
+---
+func f() { let p = G<any W>(); let q = G<some W>.q(1) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 990b50289bd9
+L f > G : 1
+L f > q : 1
+N 1
+---
+func f() { x(G<any W>.q(1)) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 738d2a98aea1
+L f > x : 1
+L f > q : 1
+N 1
+---
+func f() { if G<any W>.q(1) { g(1) } }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | f66daacbe3e8
+L f > q : 1
+L f > g : 1
+N 1
+---
+func f() { G<any W & Z>.q(1) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 19253502e6cc
+L f > q : 1
+N 1
+---
+func f() { G<any W>.q.r(1) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | d8a12c8371ec
+L f > r : 1
+N 1
+---
+func f() { G<()>.q(1) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 977d788b1a4d
+L f > q : 1
+N 1
+---
+func f() { let a = G<[W]>.a(1).m(1) { z } }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 89af31ea1770
+L f > m : 1
+L f > a : 1
+N 1
+---
+func f() { let a = G<() -> Int>.a(1) { x }.m(1) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 3c552caf9db0
+L f > m : 1
+L f > a : 1
+N 1
+---
+func f() { repeat { a() } while s.contains { $0 == t }
+ return t }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 9c268dca69b6
+L f > a : 1
+L f > contains : 1
+N 2
+---
+func f() { repeat { a() } while g { h() } }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 0bb4491c2906
+L f > a : 1
+L f > g : 1
+L f > h : 1
+N 1
+---
+func f() { repeat { a() } while s.x.contains { h() }
+ g(1) }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 2f2377af356f
+L f > a : 1
+L f > contains : 1
+L f > h : 1
+L f > g : 2
+N 2
+---
+func f() {
+  typealias V = A<String>
+  g { t in h(1) }
+}
+=>
+F f | - | 1-4 | - | - | - | - | - | - | dbc0bf542494
+L f > g : 3
+L f > h : 3
+N 4
+---
+let v = t.i(for: k.map { $0 + 1 })
+=>
+V v | t.i(for: k.map { $0 + 1 }) | 1
+L <module> > i : 1
+L <module> > map : 1
+N 1
+---
+func f() { g(\.a[id: 1][id: 2]) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 24cdc1f4491c
+L f > g : 1
+N 1
+---
+#Preview("a", traits: .x(1)) {
+  let t = 2
+  V { let z = 3 }
+}
+=>
+V t | 2 | 2
+L <module> > x : 1
+L <module> > V : 3
+N 4
+---
+struct S {
+  func g(@B<S, A> _ b: () -> R, @C<X> c: Int, @D.E<X> d: Int) {}
+}
+=>
+F g | S.g | 2-2 | (_ b: () -> R, c: Int, d: Int) | - | - | - | - | - | 894ee96ec50c
+C S | 1-3 | - | - | 5f92c7f6ed99
+N 3
+---
+func f() { g(\.b?[id: 1]) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | f72daf7295f3
+L f > g : 1
+N 1
+---
+let k = \.c[id: 1].d(2)
+=>
+V k | \\.c[id: 1].d(2) | 1
+L <module> > d : 1
+N 1
+---
+f(A<Int, C>.all(1), 2)
+=>
+L <module> > f : 1
+L <module> > all : 1
+N 1
+---
+#Preview { let a = V(x: 1) { let b = 2 }; return a }
+=>
+V a | V(x: 1) { let b = 2 } | 1
+L <module> > V : 1
+N 1
+---
+f(x: A<Int, C>.all(1), y: 3)
+=>
+L <module> > f : 1
+L <module> > all : 1
+N 1
+---
+let x = (A<Int, C>.all(1), 2)
+=>
+V x | (A<Int, C>.all(1), 2) | 1
+L <module> > all : 1
+N 1
+---
+f(A<Int, C, D>.all(1), 3)
+=>
+L <module> > f : 1
+L <module> > all : 1
+N 1
+---
+if let x = A<Int, C>.all(1) { g() }
+=>
+L <module> > all : 1
+L <module> > g : 1
+N 1
+---
+let x =
+  a
+  ...
+  d.run { g() }
+  .h(1)
+=>
+V x | a | 1
+L <module> > h : 4
+L <module> > run : 4
+L <module> > g : 4
+N 5
+---
+let x = A<Int>.m(1) + 1
+=>
+V x | A<Int>.m(1) + 1 | 1
+L <module> > m : 1
+N 1
+---
+let x = a ?? A<Int>.m(1)
+=>
+V x | a ?? A<Int>.m(1) | 1
+L <module> > m : 1
+N 1
+---
+let x = A<Int>.m(1)...
+=>
+V x | A<Int>.m(1)... | 1
+L <module> > m : 1
+N 1
+---
+if A<Int>.m(1) == x { h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+let x: T = A<Int>.m { g() }
+=>
+V x | A<Int>.m { g() } | 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+let x = A<Int>.m { g() } ?? a
+=>
+V x | A<Int>.m { g() } ?? a | 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+let x = [2, A<Int>.m { g() }]
+=>
+V x | [2, A<Int>.m { g() }] | 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+let x = (A<Int>.m { g() })
+=>
+V x | (A<Int>.m { g() }) | 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+f(A<Int>.m { g() })
+=>
+L <module> > f : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+f(x: A<Int>.m { g() })
+=>
+L <module> > f : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+x = A<Int>.m { g() }
+=>
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+if A<Int>.m { g() }, b { h() }
+=>
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+func g() { return A<Int>.m { g() } }
+=>
+F g | - | 1-1 | - | - | - | - | - | - | fcb448f32e71
+L g > m : 1
+L g > g : 1
+N 1
+---
+func g() { A<Int>.m { g() } }
+=>
+F g | - | 1-1 | - | - | - | - | - | - | e5a94c77a391
+L g > m : 1
+L g > g : 1
+N 1
+---
+struct S { lazy var a: T = A<Int>.m { g() } }
+=>
+C S | 1-1 | - | - | c98e1ecd99cc
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+let x = 1 + A<Int, C>.m(1)
+=>
+V x | 1 + A<Int, C>.m(1) | 1
+L <module> > m : 1
+N 1
+---
+let x = (A<Int, C>.m(1))
+=>
+V x | (A<Int, C>.m(1)) | 1
+L <module> > m : 1
+N 1
+---
+f(&A<Int, C>.m(1))
+=>
+L <module> > f : 1
+L <module> > m : 1
+N 1
+---
+let x = 1 + A<Int, C>.m { g() }
+=>
+V x | 1 + A<Int, C>.m { g() } | 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+if let y = A<Int, C>.m { g() }, b { h() }
+=>
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+if x.m { g() }, b { h() }
+=>
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+switch x.m { g() } { case 1: h() }
+=>
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+if .m { g() }, b { h() }
+=>
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+if m { g() }, b { h() }
+=>
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+func f() {
+  guard a.b { x(1) } else { return }
+  guard let y = c.d { x(1) }.e, let z = g { h() } else { return }
+  let t = q { 1 }
+  if a.b { x(1) }
+  if a == b { x(1) } else if c { d() }
+  switch x { case 1: a.b { c() } }
+  switch x.y { $0 } { case 1: a.b { c() } }
+}
+=>
+F f | - | 1-9 | - | - | - | - | - | - | a5b78bedb024
+L f > b : 2
+L f > x : 2
+L f > d : 3
+L f > x : 3
+L f > g : 3
+L f > h : 3
+L f > q : 4
+L f > x : 5
+L f > x : 6
+L f > d : 6
+L f > b : 7
+L f > c : 7
+L f > y : 8
+L f > b : 8
+L f > c : 8
+N 9
+---
+guard let a = b.first(where: { $0 }), let c = d.map { e($0) } else { return }
+=>
+L <module> > first : 1
+L <module> > map : 1
+L <module> > e : 1
+N 1
+---
+guard #available(iOS 1, *), a.b { c() } else { return }
+=>
+L <module> > b : 1
+L <module> > c : 1
+N 1
+---
+if A<Int> { g() }, b { h() }
+=>
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+if let y = A<Int> { g() }, b { h() }
+=>
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+if A<Int, C>(a: 1) { g() }, b { h() }
+=>
+L <module> > A : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+func f() { x .+ g(1).h(2) }
+=>
+F f | - | 1-1 | - | - | - | - | - | - | 41b10cd52044
+L f > h : 1
+L f > g : 1
+N 1
+---
+struct S { init() { init(1) } }
+=>
+F init | S.init | 1-1 | - | - | - | - | - | - | ebcc3dd875d6
+C S | 1-1 | - | - | 88b854b2c927
+L init > init : 1
+N 1
+---
+guard case K.c(r: .d) = e, a(1) else { return }
+=>
+L <module> > a : 1
+N 1
+---
+guard case K.c(x) = e else { return }
+=>
+N 1
+---
+if case K.c(1) = e { g() }
+=>
+L <module> > g : 1
+N 1
+---
+if a, case K.c(1) = e { g() }
+=>
+L <module> > g : 1
+N 1
+---
+A<Int>.m(1)!
+=>
+L <module> > m : 1
+N 1
+---
+let x = A<Int>.m(1)! + 1
+=>
+V x | A<Int>.m(1)! + 1 | 1
+L <module> > m : 1
+N 1
+---
+let x = A<Int>.m(1)! ?? a
+=>
+V x | A<Int>.m(1)! ?? a | 1
+L <module> > m : 1
+N 1
+---
+let x = try? A<Int>.m(1)!
+=>
+V x | try? A<Int>.m(1)! | 1
+L <module> > m : 1
+N 1
+---
+let x = [2, A<Int>.m(1)!, 3]
+=>
+V x | [2, A<Int>.m(1)!, 3] | 1
+L <module> > m : 1
+N 1
+---
+let x = (A<Int>.m(1)!, 2)
+=>
+V x | (A<Int>.m(1)!, 2) | 1
+L <module> > m : 1
+N 1
+---
+f(A<Int>.m(1)!, 2)
+=>
+L <module> > f : 1
+L <module> > m : 1
+N 1
+---
+f(x: A<Int>.m(1)!, y: 2)
+=>
+L <module> > f : 1
+L <module> > m : 1
+N 1
+---
+f { x in A<Int>.m(1)! }
+=>
+L <module> > f : 1
+L <module> > m : 1
+N 1
+---
+x[1, A<Int>.m(1)!] = 1
+=>
+L <module> > m : 1
+N 1
+---
+if a && A<Int>.m(1)! { h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+while A<Int>.m(1)! { h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+switch A<Int>.m(1)! { case 1: h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+func g() { A<Int>.m(1)! }
+=>
+F g | - | 1-1 | - | - | - | - | - | - | a4d1dacf465f
+L g > m : 1
+N 1
+---
+struct S { let a = A<Int>.m(1)! }
+=>
+C S | 1-1 | - | - | f57a4ffacbe4
+L <module> > m : 1
+N 1
+---
+do { try A<Int>.m(1)! } catch { h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+let x: T = A<Int>.m(1)[0]
+=>
+V x | A<Int>.m(1)[0] | 1
+L <module> > m : 1
+N 1
+---
+let x = a && A<Int>.m(1)[0]
+=>
+V x | a && A<Int>.m(1)[0] | 1
+L <module> > m : 1
+N 1
+---
+let x = try A<Int>.m(1)[0]
+=>
+V x | try A<Int>.m(1)[0] | 1
+L <module> > m : 1
+N 1
+---
+let x = ["a": A<Int>.m(1)[0]]
+=>
+V x | ["a": A<Int>.m(1)[0]] | 1
+L <module> > m : 1
+N 1
+---
+let x = A<Int>.m(1)[0]...
+=>
+V x | A<Int>.m(1)[0]... | 1
+L <module> > m : 1
+N 1
+---
+f(x: A<Int>.m(1)[0])
+=>
+L <module> > f : 1
+L <module> > m : 1
+N 1
+---
+f { A<Int>.m(1)[0] }
+=>
+L <module> > f : 1
+L <module> > m : 1
+N 1
+---
+x[A<Int>.m(1)[0]] = 1
+=>
+L <module> > m : 1
+N 1
+---
+if a, A<Int>.m(1)[0] { h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+if let y = A<Int>.m(1)[0], b { h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+for x in A<Int>.m(1)[0] { h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+func g() { return try await A<Int>.m(1)[0] }
+=>
+F g | - | 1-1 | - | - | - | - | - | - | 814a2cbe3e08
+L g > m : 1
+N 1
+---
+struct S { let a = A<Int>.m(1)[0] }
+=>
+C S | 1-1 | - | - | 84401acfac48
+L <module> > m : 1
+N 1
+---
+var x: T { A<Int>.m(1)[0] }
+=>
+V x | - | 1
+L <module> > m : 1
+N 1
+---
+let x: T = A<Int>.m(1)?.x
+=>
+V x | A<Int>.m(1)?.x | 1
+L <module> > m : 1
+N 1
+---
+let x = A<Int>.m(1)?.x == 1
+=>
+V x | A<Int>.m(1)?.x == 1 | 1
+L <module> > m : 1
+N 1
+---
+let x = a ? b : A<Int>.m(1)?.x
+=>
+V x | a ? b : A<Int>.m(1)?.x | 1
+L <module> > m : 1
+N 1
+---
+let x = [A<Int>.m(1)?.x, 2]
+=>
+V x | [A<Int>.m(1)?.x, 2] | 1
+L <module> > m : 1
+N 1
+---
+let x = ["a": A<Int>.m(1)?.x, "b": 2]
+=>
+V x | ["a": A<Int>.m(1)?.x, "b": 2] | 1
+L <module> > m : 1
+N 1
+---
+let x = A<Int>.m(1)?.x...
+=>
+V x | A<Int>.m(1)?.x... | 1
+L <module> > m : 1
+N 1
+---
+f(2, A<Int>.m(1)?.x, 3)
+=>
+L <module> > f : 1
+L <module> > m : 1
+N 1
+---
+f(1 == A<Int>.m(1)?.x, 2)
+=>
+L <module> > f : 1
+L <module> > m : 1
+N 1
+---
+x += A<Int>.m(1)?.x
+=>
+L <module> > m : 1
+N 1
+---
+if A<Int>.m(1)?.x == x { h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+if let y = A<Int>.m(1)?.x { h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+guard let y = A<Int>.m(1)?.x else { h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+func g() { return A<Int>.m(1)?.x; h() }
+=>
+F g | - | 1-1 | - | - | - | - | - | - | 23d0ac724b9f
+L g > m : 1
+L g > h : 1
+N 1
+---
+switch x { case A<Int>.m(1)?.x: h() }
+=>
+L <module> > m : 1
+L <module> > h : 1
+N 1
+---
+enum E: Int { case a = A<Int>.m(1)?.x }
+=>
+C E | 1-1 | Int | - | 620d0f4b4c43
+L <module> > m : 1
+N 1
+---
+let x = 1 + A<Int, C>.m(1)!
+=>
+V x | 1 + A<Int, C>.m(1)! | 1
+L <module> > m : 1
+N 1
+---
+let x = 1 + A<Int, C>.m[0]
+=>
+V x | 1 + A<Int, C>.m[0] | 1
+N 1
+---
+let x = (A<Int, C>.m[0])
+=>
+V x | (A<Int, C>.m[0]) | 1
+N 1
+---
+f(1 == A<Int, C>.m[0])
+=>
+L <module> > f : 1
+N 1
+---
+if x == A<Int, C>.m[0] { h() }
+=>
+L <module> > h : 1
+N 1
+---
+let x = A<Int>.m[0] + 1
+=>
+V x | A<Int>.m[0] + 1 | 1
+N 1
+---
+let x = A<Int>.m[0] ?? a
+=>
+V x | A<Int>.m[0] ?? a | 1
+N 1
+---
+f(1 == A<Int>.m[0])
+=>
+L <module> > f : 1
+N 1
+---
+func f() {
+  o.p
+  (o.q).e.z(1)
+}
+=>
+F f | - | 1-4 | - | - | - | - | - | - | cdf79970a26b
+L f > z : 2
+L f > p : 2
+N 4
+---
+func f() {
+  p == o.r
+  (o.q).e(1)
+}
+=>
+F f | - | 1-4 | - | - | - | - | - | - | b012b95323c8
+L f > e : 2
+L f > r : 2
+N 4
+---
+func f() {
+  x = o.p
+  (a, b: 1).e(1)
+}
+=>
+F f | - | 1-4 | - | - | - | - | - | - | 1755d0d787a6
+L f > e : 2
+L f > p : 2
+N 4
+---
+a(1)
+  .b(2)
+  #if !os(iOS)
+    .c(3)
+    .d(4)
+  #endif
+  .e(5)
+  .f(6)
+g(1)
+=>
+L <module> > b : 1
+L <module> > a : 1
+L <module> > d : 3
+L <module> > c : 3
+L <module> > f : 6
+L <module> > e : 6
+L <module> > g : 9
+N 9
+---
+a(1)
+  .b(2)
+  #if A
+    .c(3)
+  #endif
+g(1)
+=>
+L <module> > b : 1
+L <module> > a : 1
+L <module> > c : 3
+L <module> > g : 6
+N 6
+---
+a(1)
+  .b(2)
+  #if canImport(X)
+    .c { z(3) }
+  #endif
+g(1)
+=>
+L <module> > b : 1
+L <module> > a : 1
+L <module> > c : 3
+L <module> > z : 4
+L <module> > g : 6
+N 6
+---
+a.b
+  #if canImport(X)
+  .c(3)
+  #endif
+  .d(1)
+=>
+L <module> > c : 2
+L <module> > d : 4
+N 5
+---
+func f() {
+  return a.b
+  #if DEBUG
+  .c(3)
+  #else
+  .d(3)
+  #endif
+}
+=>
+F f | - | 1-8 | - | - | - | - | - | - | d07498cbdb69
+L f > c : 3
+L f > d : 5
+N 8
+---
+a.b(1)
+  #if swift(>=5.9)
+  .c(3)
+  #endif
+  .d(1)
+=>
+L <module> > b : 1
+L <module> > c : 2
+L <module> > d : 4
+N 5
+---
+a.b(1)
+  #if targetEnvironment(macCatalyst)
+  .c(3)
+  #endif
+  .d(1)
+=>
+L <module> > b : 1
+L <module> > c : 2
+L <module> > d : 4
+N 5
+---
+let x = 1 == A<Int>.m(1) { g() }
+=>
+V x | 1 == A<Int>.m(1) { g() } | 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+let x = 1..<A<Int>.m(1) { g() }
+=>
+V x | 1..<A<Int>.m(1) { g() } | 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+if A<Int>.m(1) { g() }, b { h() }
+=>
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+let x = a && A<Int>.m(1) { g() }.z(1)
+=>
+V x | a && A<Int>.m(1) { g() }.z(1) | 1
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+let x = [2, A<Int>.m(1) { g() }.z(1)]
+=>
+V x | [2, A<Int>.m(1) { g() }.z(1)] | 1
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+let x = { A<Int>.m(1) { g() }.z(1) }
+=>
+V x | { A<Int>.m(1) { g() }.z(1) } | 1
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+f(2, A<Int>.m(1) { g() }.z(1), 3)
+=>
+L <module> > f : 1
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+f(1 == A<Int>.m(1) { g() }.z(1))
+=>
+L <module> > f : 1
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+x += A<Int>.m(1) { g() }.z(1)
+=>
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+if let y = A<Int>.m(1) { g() }.z(1), b { h() }
+=>
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+func g() { throw A<Int>.m(1) { g() }.z(1) }
+=>
+F g | - | 1-1 | - | - | - | - | - | - | fb94e077308a
+L g > z : 1
+L g > m : 1
+L g > g : 1
+N 1
+---
+switch x { case A<Int>.m(1) { g() }.z(1): h() }
+=>
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+do { try A<Int>.m(1) { g() }.z(1) } catch { h() }
+=>
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+let x = [A<Int, C>.m(1) { g() }]
+=>
+V x | [A<Int, C>.m(1) { g() }] | 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+f(A<Int, C>.m(1) { g() }, 2)
+=>
+L <module> > f : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+f(1 == A<Int, C>.m(1) { g() }, 2)
+=>
+L <module> > f : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+if A<Int, C>.m(1) { g() }, b { h() }
+=>
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+let x = 1 + A<Int, C>.m(1) { g() }.z(1)
+=>
+V x | 1 + A<Int, C>.m(1) { g() }.z(1) | 1
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+f(A<Int, C>.m(1) { g() }.z(1), 2)
+=>
+L <module> > f : 1
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+if A<Int, C>.m(1) { g() }.z(1) { h() }
+=>
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+if a && A<Int, C>.m(1) { g() }.z(1) { h() }
+=>
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+if let y = A<Int, C>.m(1) { g() }.z(1) as T { h() }
+=>
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+let x = 1 + A<Int>.m { g() }.z(1)
+=>
+V x | 1 + A<Int>.m { g() }.z(1) | 1
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+N 1
+---
+if A<Int>.m { g() }.z(1), b { h() }
+=>
+L <module> > z : 1
+L <module> > m : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+---
+func f() { if T.self is String.Type
+{ g() } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 408e3d2ca5bb
+L f > g : 2
+N 2
+---
+func f() { if T.self is String.Type
+ // c
+ { g() } }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | f9aa1ae802e8
+L f > g : 3
+N 3
+---
+func f() { if T.self
+// c
+ is String.Type
+// c
+{ g() } }
+=>
+F f | - | 1-5 | - | - | - | - | - | - | 430a8554535c
+L f > g : 5
+N 5
+---
+func f() { if T.self
+ is String.Type
+{ g() } }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | d5ea33487237
+L f > g : 3
+N 3
+---
+func f() { if T.self
+ is String.Type { g() } else { h() } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 6451ef2eeb37
+L f > g : 2
+L f > h : 2
+N 2
+---
+func f() { if T.self is String
+{ g() } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 3c2f27139248
+L f > g : 2
+N 2
+---
+func f() { if a is String.Type
+{ g() } else { h() } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 9e1bd77eec0e
+L f > g : 2
+L f > h : 2
+N 2
+---
+func f() { if a
+{ g() } else { h() } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 5eca0fc272a8
+L f > g : 2
+L f > h : 2
+N 2
+---
+func f() { if a.b
+{ g() }
+ while a.b
+{ g() } }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | d1e62829459d
+L f > g : 2
+L f > g : 4
+N 4
+---
+func f() { if a == b.c
+{ g() } }
+=>
+F f | - | 1-2 | - | - | - | - | - | - | 259dea75ac38
+L f > g : 2
+N 2
+---
+func f() { let x = a.b
+ is C
+ g() }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | aadf77e7ef23
+L f > g : 3
+N 3
+---
+func f() { let x = a.b(1)
+ is C.D
+ g() }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 8761e09eb935
+L f > b : 1
+L f > g : 3
+N 3
+---
+func f() { a.b { g() }
+ is C.D
+ g() }
+=>
+F f | - | 1-3 | - | - | - | - | - | - | 1a3c13835863
+L f > b : 1
+L f > g : 1
+L f > g : 3
+N 3
+---
+func f() { switch a { case 1: g()
+ case is B: h()
+ case
+ is C: h() } }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | 52a8478ca432
+L f > g : 1
+L f > h : 2
+L f > h : 4
+N 4
+---
+func f() { guard let a = b,
+ a
+ is C.D
+ else { return }
+ g() }
+=>
+F f | - | 1-5 | - | - | - | - | - | - | 0e0ce852c8b1
+L f > g : 5
+N 5
+---
+func f() { if let a = b as? C,
+ a.d
+ is C.D { h() }
+ g() }
+=>
+F f | - | 1-4 | - | - | - | - | - | - | 7d367b4660f2
+L f > h : 3
+L f > g : 4
+N 4
+---
+func m(x: Int) {
+    let a = !inNot(x)
+    let b = 1 + inSum(x)
+    let c = 1 - obj.inMember(x)
+    Foo<Int>.inGeneric(1)
+    let d = (x + y)
+}
+=>
+F m | - | 1-7 | (x: Int) | - | - | - | - | - | da4bdb64fe65
+L m > inNot : 2
+L m > inSum : 3
+L m > inMember : 4
+L m > inGeneric : 5
+N 7
+---
+func m(table: [Int], flags: [Bool], rows: [Row]) {
+    let a = 1 + table[2]
+    let b = -table[0]
+    let c = !flags[1]
+    let d = table[3]
+    let e = table[inIndex(1)]
+    rows[0].load()
+}
+=>
+F m | - | 1-8 | (table: [Int], flags: [Bool], rows: [Row]) | - | - | - | - | - | 4d2f8ed497f5
+L m > inIndex : 6
+L m > load : 7
+N 8
+---
+func m() { let a = Foo<Int>(make()); let b = [Int](); let c = Bar(1) }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | 77040d83fc1b
+L m > Foo : 1
+L m > make : 1
+L m > Bar : 1
+N 1
+---
+func m() { let a = A<B> { c in d() }; A<B> { d() }; f(A<B> { d() }); A<B>(1) { d() } }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | d599babcc29f
+L m > d : 1
+L m > d : 1
+L m > f : 1
+L m > d : 1
+L m > A : 1
+L m > d : 1
+N 1
+---
+func m() { return A<B> { d() } }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | 728c5d6308a5
+L m > d : 1
+N 1
+---
+func m() { let a = A<B>.c { d() }; A<B>.c { d() }; A<B>.c(1) { d() } }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | b482d4fe37e8
+L m > c : 1
+L m > d : 1
+L m > c : 1
+L m > d : 1
+L m > c : 1
+L m > d : 1
+N 1
+---
+func m() { let a = !A<B>(1); let b = 1 + A<B>(2); let c = x * A<B>(3); let d = x == A<B>(4) }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | 102f70a3cc41
+L m > A : 1
+L m > A : 1
+L m > A : 1
+L m > A : 1
+N 1
+---
+func m() { let a = A<B, C>(1); f(A<B, C>(1)); let d = A<B, C>.c(1); let e = A<B, C>.c(1).d(2) }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | d4ec7a52a961
+L m > A : 1
+L m > f : 1
+L m > A : 1
+L m > c : 1
+L m > d : 1
+L m > c : 1
+N 1
+---
+func m() { switch x { case .a(1): f(); case .b(y): f(); case .c(_): f(); case .d(.e): f(); case .g(z()): f(); case .h(y.z): f(); case .i("s"): f() } }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | 49d7b2228bdb
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > z : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+N 1
+---
+func m() { switch x { case .a(let y): f(); case .b(y, z): f(); case .c(x: 1): f(); case .d(): f(); case .e(-1): f(); case .g(1...2): f(); case .h(y == 1): f(); case A.b(1): f(); case b(1): f() } }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | 1a4107a025e5
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > b : 1
+L m > f : 1
+L m > b : 1
+L m > f : 1
+N 1
+---
+func m() { switch x { case (.a(1), .b(_)): f(); case .c(1), .d(y): f(); case .e(.f(1)): f(); case .g(y) where h(1): f(); case .i(.j(_), 2): f(); case .k(nil): f(); case .l(true): f(); case .m([1]): f() } }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | 76ac50097953
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > h : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+N 1
+---
+func m() { if case .a(1) = x { f() }; if case .b(_) = x, case .c(y) = z { f() }; guard case .d(.e) = x else { f() }; for case .g(1) in x { f() } ; if case .h = f(.i(1)) { } }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | 80761e4422f0
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > f : 1
+L m > i : 1
+N 1
+---
+func m() { do { f() } catch .a(1) { g() } catch A.b(_) { g() } }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | b86dee2d4700
+L m > f : 1
+L m > g : 1
+L m > g : 1
+N 1
+---
+func m() { x = .a(1); f(.b(2)); let y: T = .c(3); return .d(4) }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | 3bbca6dee311
+L m > a : 1
+L m > f : 1
+L m > b : 1
+L m > c : 1
+L m > d : 1
+N 1
+---
+func m() { a = Foo<Int>.Bar<T>(1); a = Foo<Int>?(1); a = [Foo<Int>](1); a = Foo<Int>!(1); [Int]().a(1); a = Foo<Int>(1).b(2); a = Foo<A>.B(1); a = foo<Int>(1) { x() }; Foo<Int>.init(1) }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | 5520544715ad
+L m > Bar : 1
+L m > a : 1
+L m > b : 1
+L m > Foo : 1
+L m > B : 1
+L m > foo : 1
+L m > x : 1
+L m > init : 1
+N 1
+---
+func m() { a = -Foo<Int>.b(1); a = 1 + Foo<Int>.b(1); a = c * Foo<Int>.b(1); a = Foo<Int>.b(1) + 2; if Foo<Int>.b(1) { }; a = Foo<A, B>.c.d(1); a = Foo<A>.c.d(1) }
+=>
+F m | - | 1-1 | - | - | - | - | - | - | dd48feae4b58
+L m > b : 1
+L m > b : 1
+L m > b : 1
+L m > b : 1
+L m > b : 1
+L m > d : 1
+L m > d : 1
+N 1
+---
+'let a = b + #c(d)
+let e = [#f(g), #h(i)]
+=>
+V a | b + #c(d) | 1
+V e | [#f(g), #h(i)] | 2
+N 2
+---
+let a = open(1)
+let b = 2
+let c = open(path)
+import D
+let e = x > open
+let f = y ? g : open
+let h = [open, final]
+print(final)
+class I {}
+=>
+C I | 9-9 | - | - | 35687391fd88
+I D | - | - | import | 4
+V a | open(1) | 1
+V b | 2 | 2
+V c | open(path) | 3
+V e | x > open | 5
+V f | y ? g : open | 6
+V h | [open, final] | 7
+L <module> > open : 1
+L <module> > open : 3
+L <module> > print : 8
+N 9
+---
+let u = open(path)
+func f() {}
+let v = some(path)
+class C {}
+=>
+F f | - | 2-2 | - | - | - | - | - | - | 73d166c9a554
+C C | 4-4 | - | - | a4127100c72e
+V u | open(path) | 1
+V v | some(path) | 3
+L <module> > open : 1
+L <module> > some : 3
+N 4
+---
+return open
+func g() {}
+=>
+F g | - | 2-2 | - | - | - | - | - | - | 9546d05b5d37
+N 2
+---
+class C {
+  private(set) var a = open(b)
+  nonisolated(unsafe) var c = 1
+  public private(set)
+  lazy var d = e()
+  unowned(safe) let f: G
+  open func h() {}
+  @objc open
+  class func i() {}
+}
+=>
+F h | C.h | 7-7 | - | - | - | - | - | - | fb1917040749
+F i | C.i | 8-9 | - | - | - | - | - | - | bf1734c719d1
+C C | 1-10 | - | - | 630a2b99b77d
+L <module> > open : 2
+L <module> > e : 5
+N 10
+---
+let a: [A<B>]
+open class C {}
+var d: E?
+final class F {}
+=>
+C C | 2-2 | - | - | 5ea08fb1c20b
+C F | 4-4 | - | - | 5aa132313929
+V a | - | 1
+V d | - | 3
+N 4

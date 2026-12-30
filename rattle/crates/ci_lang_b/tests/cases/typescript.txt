@@ -1,0 +1,211 @@
+function a<T extends B<C>>(x: T, y?: number, ...z: string[]): asserts x is T { q<T>(1); }
+----
+function over(a: string): void;
+function over(a: number): void;
+function over(a: any) { b(1) }
+export function over2(a: string): void
+export function over2(a: any) { b(1) }
+----
+declare function d(a: string): void; declare const x: number; declare class C { m(): void; p: string } declare module 'x' { export function f(): void; const y: () => void; } declare global { interface Window { a: string; m(): void } } declare namespace N { let q: number }
+----
+interface I<T> extends J, K<T> { a: string; b?(x: number): void; readonly c: () => void; (x: string): number; new (x: string): I<T>; [k: string]: any; get d(): string; set d(v: string); method<U>(u: U): U, e: { nested(a: number): string; f: string } }
+----
+type A = B; type C<T> = T extends (infer U)[] ? U : never; type D = { [K in keyof T as `x${K}`]?: T[K] }; type E = 'a' | 'b' | 1 | -1 | true | null | undefined; type F = (a: string, b?: number) => void; type G = new (...args: any[]) => object; type H = abstract new () => void; type I = typeof x.y; type J = import('m').K; type M = readonly string[]; type N = [a: string, b?: number, ...c: D[]]; type O = keyof typeof obj; type P = T[number]['a']; type Q = unique symbol; type R = `a${B}c`; type S = asserts;
+----
+type U =
+  | 'a'
+  | { kind: 'b'; f(): void }
+  & C
+type V = A
+type W = (A | B)[]
+let x = 1
+----
+enum E { A = 1, B = a(1), C = 'x'.length, D } const enum F { X } declare enum G { Y } export enum H { Z = b(2) }
+----
+namespace A.B { export const x = f(1); export function g() { h(2) } } module M { i(3) } export namespace Q { class R { s() { t(4) } } export const u = () => v(5); }
+----
+import type { A, B as C } from 'x';
+----
+import type D from 'y';
+----
+import { type E, type F as G, H } from 'z';
+----
+import type * as I from 'w';
+----
+import J = require('j');
+----
+import K = L.M;
+----
+export import N = O.P;
+----
+import type from 'q';
+----
+import { type } from 'r';
+----
+import { type as as } from 's';
+----
+import type Q = require('u');
+----
+const x: Array<Map<string, number>> = new Map<string, Array<number>>(a(1)); const y = <any>b(2); const z = c(3) as unknown as D<E>; let w = f!.g!(4)!.h; let v: typeof x = i<J>(5);
+----
+const q = a as const; const s = { a: 1 } satisfies B; foo(<T>(x: T) => y(1)); a < b || c > d(2); if (a < 1 && b > 2) c(3);
+----
+export default interface X { a(): void } export default abstract class Y { b() { c(1) } } export = z; export as namespace W; export type { T1 } from './t'; export type T2 = string; export declare const k: number; export abstract class AC { abstract m(): void }
+----
+function f(this: Window, cb: (err: Error | null, data?: Buffer) => void): (x: number) => string { return (y) => cb(null) }
+----
+let f: (a: string) => void = (a) => { b(1) }; let g: { (x: number): string; h(y: string): void }; var i: new () => X; const j: [string, number] = [k(1), 2]; let l: `a${string}`;
+----
+class A { x: string
+ y = 1
+ m(): void
+ m(a?: any): void { b(1) }
+ static #z?: number
+ private async n<T>(a: T): Promise<void> { c(2) } }
+----
+for (const [k, v] of Object.entries<string>(a)) { b(k as any, v!) } for (const x of <any[]>c(1)) {} for (let i: number = 0; i < d(2); i++) {}
+----
+try { } catch (e: unknown) { a(e as Error) } label: while (true) { break label }
+----
+type A = {
+  a: string
+  b(): void
+  readonly [x: string]: any
+  c?: () => void
+}
+----
+type X = { a: 1 }['a']; type Y = A extends B ? C extends D ? 1 : 2 : 3; type Z = (new () => A) | (() => B); type Q = Parameters<typeof f>[0];
+----
+const a = b ? (c) : d; const e = b ? (c: string) => d : f; const g = b ? (c): d => e : f; const h = b ? (x, y) : z;
+----
+let a = b as any as C[]; let c = d as { e: string }; g(h as I, j); let k = (l as any).m(1); (n as O).p = q(2); let r = s as (t: U) => V;
+----
+let u: undefined; let v: void; type T = (string | number)[]; let any = 1; any(2); let string = 3; string(4); number(5); declare(6); type(7); namespace(8); module(10); readonly(11); infer(1); is(2); keyof(3); asserts(4); 
+----
+export const enum E { A } export declare function f(): void; export async function g(): Promise<void> { await h(1) } export default async function <T>(a: T) { i(2) }
+----
+function f<const T extends readonly unknown[]>(x: T) {}
+----
+function k(a: number,) {}
+----
+const x = { m<T>(a: T): void { b(1) }, async *n(): AsyncIterable<X> { }, get o(): string { return c(2) }, p: <T>(q: T) => d(3), r: s as T };
+----
+let x = y! + z!; a![0]!.b(1); a!.b!.c(2)!; !a!; if (!a!.b) c(3); x = a! ? b : c; a!; b!
+c(4)
+----
+using x = a(1); await using y = b(2);
+----
+var x = a < b(1) > c; var y = f(a<b, c>d(2)); (a<b>(3)); a<b>>c(4); a >>> b(5); a >= b(6); a<b>=c(7);
+----
+interface A { <T>(x: T): T; "str"(): void; 42: string; [Symbol.iterator](): Iterator<X>; } interface B extends Omit<A, 'x'> {}
+----
+function assertIsString(val: any): asserts val {} function isX(this: A): this is B { return true } const p = (x): x is Y => q(1);
+----
+type A = B<C<D<E>>>; type F = G<H>['x']; let x: A<B>= c(1); let y: A<B<C>>= d(2);
+----
+type LongUnion = 'a' /* c1 */ | 'b' // c2
+// c3
+type T = () => void // x
+type T2 = {} /* y */;
+----
+/** d1 */ interface A { /** d2 */ m(): void; /** d3 */ p: string }
+/** d4 */ type B = 1; /** d5 */ class C { /** d6 */ @x() m() {} @x() /** d7 */ n() {} }
+/** d8 */ const f = () => {}; /** d9 */ export const g = () => {}; export /** d10 */ const h = () => {}; const /** d11 */ i = () => {};
+----
+import { type as as } from 's';
+----
+import { type as x, type y as z, type } from 't';
+----
+import type from 'q';
+----
+import type * as I from 'w';
+----
+import type Q = require('u'); import type { X } from './x';
+----
+infer(1); is(2); keyof(3); asserts(4); 
+----
+type S = asserts; type R = a.b<C>;
+----
+class A { private
+ m() {} readonly
+ [x]() {} public
+ *g() {} }
+----
+interface A { readonly
+ a: string
+ get
+ b(): string }
+----
+class A { static
+ [x]() {} static
+ *g() {} static
+ { a(1) } }
+----
+let x: A<B>= c(1); let y: A<B<C>>= d(2); const f = (x): A<B>=> g(3); a >= b(1); a<b>=c(7); a >>= b(2); a >>>= c(3); a>b>=c(4);
+----
+abstract class A{} // c
+foo()
+class B{} // d
+bar()
+export class C{} // e
+----
+function a(){} /** не к b */ 
+function b(){}
+f(1) /** и не к c */
+function c(){}
+f(1); /** к d */
+function d(){}
+----
+type
+A = B
+----
+export type
+A = B
+declare type
+C = keyof
+D
+interface
+E { x: F }
+----
+abstract class A { abstract
+m(): void; protected /* c
+ */ k(): T }
+----
+f(async
+<T>() => { a(1) }, { a: b
+as C })
+----
+const f = (x: T): x
+is A => { g(1) }
+----
+type A = { /* c */ [K in keyof T /* d */]?: /* e */ T[K] } // f
+let b = c(1) // g
+----
+export enum Color { Red, Green }
+const enum Mode { On = 1 }
+const fs = require("fs");
+class Box {
+  @Bind() area = (x: number): number => mul(x);
+  size: number = count();
+}
+----
+export function* plain(n: number): Generator<number> { yield one(n); }
+const assigned = function* (n: number) { two(n); };
+----
+class A { }
+class B extends Base<string> implements One, Two { }
+abstract class C implements One { }
+interface I { }
+export interface J extends I, One { }
+----
+const g = (x: number) => inShort(x);
+const h = function () { return inExpr(1); };
+async function m() { return await inAwait<string>(1); }
+async function n() { return await api.inMember<string>(1); }
+async function p() { return (await handler)(1); }
+----
+class A extends b.C.D! { m() { f(); } }
+class B extends b!.C! implements E { n() { f(); } }
+class C extends b![1]!.c<D>! implements E { o() { f(); } }
+class D extends b!<C> { p() { f(); } }
+class E extends b?.C!! {}

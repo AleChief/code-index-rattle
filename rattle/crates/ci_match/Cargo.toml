@@ -1,0 +1,8 @@
+[package]
+name = "ci_match"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ci_proved = { path = "../ci_proved" }

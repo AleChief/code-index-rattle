@@ -1,0 +1,30 @@
+-- Свойства страниц: страница и всё, что за ней, — тот же набор, что со смещения.
+from RattleGenerated.Prelude use List, ℕ, [], ◌++◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌
+from native.List use drop, drop-drop, drop_of_length-le, length, take, take-append-drop, take-nil
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use ap, refl, sym, ◌∙◌
+
+-- Со смещения `offset`: первые `count` записей и всё, что за ними.
+pub split_at : {A : Type 0} (rows : List A) (offset count : ℕ)
+    → drop offset rows ≡ take count (drop offset rows) ++ drop (offset + count) rows
+split_at rows offset count =
+    sym (take-append-drop count (drop offset rows))
+      ∙ ap (λ l. take count (drop offset rows) ++ l) (drop-drop count offset rows)
+
+-- Страница с места `from` до места `to` и всё, что за ней, дают набор со смещения `offset`: либо страница начинается
+-- на самом смещении, либо смещение за концом набора и страница пуста в конце.
+pub page_and_rest : {A : Type 0} (rows : List A) (offset from to : ℕ)
+    → ((from ≡ offset) × (offset ≤ to)) ⊎ ((length rows ≤ offset) × (from ≡ length rows) × (to ≡ length rows))
+    → drop offset rows ≡ take (to - from) (drop from rows) ++ drop to rows
+page_and_rest rows offset from to (inl (at_offset, before)) =
+    let ends : offset + (to - offset) ≡ to = omega in
+    split_at rows offset (to - offset)
+      ∙ ap (λ n. take (to - offset) (drop offset rows) ++ drop n rows) ends
+      ∙ ap (λ f. take (to - f) (drop f rows) ++ drop to rows) (sym at_offset)
+page_and_rest rows offset from to (inr (beyond, at_end, to_end)) =
+    let none_from : drop from rows ≡ [] = drop_of_length-le rows omega in
+    let none_to : drop to rows ≡ [] = drop_of_length-le rows omega in
+    drop_of_length-le rows beyond
+      ∙ sym (ap (λ l. take (to - from) l ++ drop to rows) none_from
+        ∙ ap (λ l. take (to - from) [] ++ l) none_to
+        ∙ ap (λ l. l ++ []) (take-nil (to - from)))

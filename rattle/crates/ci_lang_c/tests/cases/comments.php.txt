@@ -1,0 +1,69 @@
+F f | - | 33-33 | () | - | - | - | - | - | 50bb6922dc23
+F f | A::f | 103-105 | (/* v */ int $x /* w */ = 1) | int | - | - | - | - | 2762fabdc85f
+C A | 100-105 | extends # c\n B | - | 23895b6e3202
+I 'x' or die() | - | - | include | 54
+V $a | fn () => exit(1) | 2
+V $b | $x ?? exit(5) | 9
+V $b | $x ? exit(6) : die(7) | 10
+V $c | fn () => die(1) | 13
+V $c | fn () => print(1) | 14
+V $m | match(1) { 1 => exit(1), default => exit } | 15
+V $x | exit(3) | 19
+V $g | function () { exit(16); } | 34
+V $z[exit(26)] | 1 | 42
+V $c | fn () => Exit(29) | 45
+V $b | ($x or f(4)) | 50
+V $b | f($x or 2) | 51
+V $b | $x || f(4) | 52
+V $a->b | include 'x' or die() | 54
+V $b | $x ?: 1 | 55
+V $b | $c = $x | 56
+V $b | function () { $x = 1 or 2; } | 59
+V $x | ( // c\nstring) (clone $v)\n ->x() | 72
+V $x | (string /* d */ )\n(clone $v)->x() | 75
+V $x | ( int ) ($v)\n ->x() | 77
+V $x | (string)\n $v->x() | 79
+V $x | ! ($v)\n ->x() | 81
+V $x | (object)\n ['a'] | 83
+V $x | ( array /* f */ )\n ($v)->x() | 85
+V $x | (T)\n ($v)->x() | 87
+V $x | (T)($v) | 89
+V $x | (binary)\n ($v)->x() | 90
+V $x | (A::B)(1) | 92
+V $x | (A::$b)(1) | 93
+V $x | ($a->b)(1) | 94
+V $x | (A::b())(1) | 95
+V $x | [A::class, 'x'](1) | 96
+V $x | $a['x'](1)->y() | 97
+V $c | g(1) | 98
+L <module> > f : 11
+L <module> > f : 12
+L <module> > f : 35
+L <module> > f : 47
+L <module> > f : 48
+L <module> > f : 49
+L <module> > f : 50
+L <module> > f : 51
+L <module> > f : 52
+L <module> > b : 65
+L <module> > b : 65
+L <module> > B : 66
+L <module> > $b : 67
+L <module> > b : 69
+L <module> > x : 73
+L <module> > x : 76
+L <module> > x : 77
+L <module> > x : 80
+L <module> > x : 81
+L <module> > x : 86
+L <module> > x : 87
+L <module> > T : 87
+L <module> > T : 89
+L <module> > x : 91
+L <module> > b : 94
+L <module> > b : 95
+L <module> > b : 95
+L <module> > y : 97
+L <module> > g : 99
+L f > g : 104
+N 105

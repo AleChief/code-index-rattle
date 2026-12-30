@@ -1,0 +1,519 @@
+V a | b / c / d(1) | 1
+V r | /x\\/[/]y/g.test(s) | 1
+L <module> > d : 1
+L <module> > test : 1
+L <module> > exec : 1
+L <module> > f : 1
+N 1
+----
+L <module> > b : 1
+L <module> > b : 1
+L <module> > b : 1
+L <module> > b : 1
+N 1
+----
+F f | - | 1-1 | () | - | - | - | 224a68b61da1
+L <module> > test : 1
+L <module> > q : 1
+N 1
+----
+V o | {} | 1
+L <module> > test : 1
+L <module> > o : 1
+N 1
+----
+L <module> > b : 1
+L <module> > e : 1
+L <module> > tag : 1
+L <module> > y : 1
+L <module> > b : 1
+L <module> > z : 1
+N 1
+----
+F f | - | 1-1 | x | - | - | async | 2325639edcb6
+F h | - | 1-1 | (x) | - | - | async | c19656f89194
+F j | - | 1-1 | x | - | - | - | 7feb34b4aece
+L f > g : 1
+L h > k : 1
+L j > z : 1
+N 1
+----
+F f | - | 1-1 | async | - | - | async | 7c01cbe8074d
+F async1 | - | 1-1 | () | - | - | async | 5a25933dcf07
+L f > async : 1
+L <module> > async : 1
+L <module> > x : 1
+L async1 > q : 1
+N 1
+----
+L <module> > y : 1
+L <module> > z : 1
+N 1
+----
+L <module> > a : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > d : 1
+L <module> > e : 1
+L <module> > f : 1
+N 1
+----
+F static | A.static | 1-1 | () | - | - | - | 6b12dad932c9
+F get | A.get | 1-1 | () | - | - | - | 3863acf4a719
+F async | A.async | 1-1 | () | - | - | async | a4bb869ab835
+C A | 1-1 | - | - | d9192d071087
+N 1
+----
+F d | A.d | 5-5 | () | - | - | - | b8599105432d
+F e | A.e | 7-7 | () | - | - | - | 878249f36446
+F x | A.x | 8-8 | () | - | - | - | 9c8b2574b47f
+F gen | A.gen | 9-9 | () | - | - | - | a772e84fdd6c
+C A | 1-9 | - | - | 09f7ead82753
+L x > y : 8
+N 9
+----
+I m | a | - | import | 1
+I m | b | c | from | 1
+I m | default | d | from | 1
+I m2 | * | n | import | 1
+I side | - | - | import | 1
+I ./x.json | json | - | import | 1
+I q | 'str-name' | s | from | 1
+N 1
+----
+L <module> > a : 1
+N 1
+----
+F m | - | 1-1 | () | - | - | - | 287ceb547952
+L m > b : 1
+N 1
+----
+F m | X.m | 1-1 | () | - | - | - | 287ceb547952
+C X | 1-1 | - | - | 911365f23cf8
+I x | * | - | export | 1
+I z | * | y | export | 1
+L m > b : 1
+L <module> > q : 1
+N 1
+----
+F y | - | 1-1 | () | - | - | - | 905d011ab422
+F gen | - | 1-1 | () | - | - | - | 2806f00cf393
+F af | - | 1-1 | () | - | - | async | ed789fc37b9a
+V z | 1 | 1
+L <module> > foo : 1
+L gen > a : 1
+N 1
+----
+L <module> > b : 1
+L <module> > f : 1
+L <module> > c : 1
+L <module> > b : 1
+N 1
+----
+L <module> > b : 1
+L <module> > a : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > c : 1
+N 1
+----
+I x | - | - | import | 1
+L <module> > then : 1
+L <module> > import : 1
+L <module> > d : 1
+L <module> > f : 1
+N 1
+----
+F constructor | A.constructor | 1-1 | () | - | - | - | 338163340d16
+C A | 1-1 | extends B | - | 8e34edcb4fe2
+L <module> > x : 1
+L constructor > super : 1
+L constructor > m : 1
+N 1
+----
+F a | - | 1-1 | () | - | - | - | db3f7d98c292
+F d | - | 1-1 | () | - | - | - | f43b56c2568a
+L a > c : 1
+L d > e : 1
+L <module> > f : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+----
+L <module> > b : 1
+L <module> > d : 1
+L <module> > e : 1
+L <module> > a : 2
+L <module> > b : 2
+L <module> > c : 2
+L <module> > d : 2
+L <module> > e : 3
+N 3
+----
+L <module> > a : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > d : 1
+L <module> > e : 1
+N 1
+----
+L <module> > a : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > a : 1
+L <module> > d : 1
+N 1
+----
+L <module> > d : 3
+N 3
+----
+L <module> > b : 1
+N 2
+----
+L <module> > d : 1
+L <module> > c : 2
+N 2
+----
+L <module> > a : 2
+N 2
+----
+V s | "a\\\nb" | 1
+V t | 'it\\'s' | 2
+L <module> > f : 2
+L <module> > g : 2
+N 2
+----
+L <module> > a : 2
+L <module> > b : 4
+N 4
+----
+L <module> > a : 2
+N 2
+----
+L <module> > f : 1
+L <module> > g : 1
+L <module> > h : 1
+L <module> > i : 1
+L <module> > j : 1
+L <module> > k : 1
+L <module> > m : 1
+N 1
+----
+L <module> > b : 1
+L <module> > d : 1
+L <module> > e : 1
+L <module> > d : 1
+L <module> > d : 1
+L <module> > e : 1
+N 1
+----
+L <module> > b : 1
+L <module> > c : 1
+N 1
+----
+F g | - | 1-1 | () | - | - | - | a08d2ccdf351
+L g > a : 1
+L g > b : 1
+L g > c : 1
+N 1
+----
+L <module> > b : 1
+L <module> > c : 1
+L <module> > c : 1
+L <module> > d : 1
+L <module> > e : 1
+L <module> > f : 1
+L <module> > g : 1
+L <module> > h : 1
+N 1
+----
+L <module> > b : 1
+L <module> > c : 1
+L <module> > a : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > d : 1
+L <module> > f : 1
+L <module> > b : 1
+L <module> > c : 1
+N 1
+----
+F $ | - | 1-1 | _ | - | - | - | 886b7e19e030
+V ünï | 1 | 1
+L <module> > ünï : 1
+L <module> > 变量 : 1
+N 1
+----
+F a | - | 2-2 | () | - | /** doc a */ | - | d7150599238a
+F b | - | 4-4 | () | - | - | - | 94c991096c52
+F c | - | 6-6 | () | - | /** doc c */ | - | 06fe95797f79
+F d | - | 8-8 | () | - | - | - | fb341da06d73
+F m | E.m | 9-9 | () | - | /** doc m */ | - | 125c89ce45e5
+F n | E.n | 9-9 | () | - | - | - | 926eb0e5951b
+F f | - | 12-12 | () | - | - | - | 224a68b61da1
+C E | 9-9 | - | /** doc e */ | a16f26046b97
+N 12
+----
+F a | - | 1-1 | () | - | - | - | 12c183a6dab3
+F b | - | 1-1 | () | - | - | async | 60e960c7c45c
+F c | - | 1-1 | () | - | - | - | ba3c4a77780f
+F d | - | 1-1 | () | - | - | - | 40e4d0defbd3
+F e | - | 1-1 | () | - | - | async | dddb0fce791d
+F static | - | 1-1 | () | - | - | - | e0347f04dbfb
+V o | { a() { x(1) }, async b() {}, get c() { return y(2) }, *d() {}, async *e() {}, ['f' + g(3)]: h(4), 'i': j(5), k, l: function () { m(6) }, n: () => { o(7) }, ...p(8), 1: q(9), get: 1, set: 2, async: 3, | 1
+L a > x : 1
+L c > y : 1
+L <module> > g : 1
+L <module> > h : 1
+L <module> > j : 1
+L <module> > m : 1
+L <module> > o : 1
+L <module> > p : 1
+L <module> > q : 1
+N 1
+----
+L <module> > b : 1
+L <module> > c : 1
+L <module> > h : 1
+L <module> > i : 1
+N 1
+----
+L <module> > e : 1
+L <module> > f : 1
+N 1
+----
+F C | - | 1-1 | () | - | - | - | 429f99a5ae3a
+L C > go : 1
+L C > map : 1
+L C > fmt : 1
+N 1
+----
+L <module> > d : 1
+L <module> > e : 1
+N 1
+----
+V x | a\n/re/g.exec(b) | 1
+L <module> > exec : 2
+N 2
+----
+F x | - | 1-1 | y | - | - | - | 7a5f07b9109e
+F z | - | 1-1 | () | - | - | - | 9ea255e9ccc7
+L x > c : 1
+L x > b : 1
+L z > d : 1
+N 1
+----
+L <module> > a : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > a : 1
+N 1
+----
+F f | - | 2-2 | () | - | - | - | 52d53884c957
+L f > a : 2
+N 2
+----
+V get | 1 | 1
+V set | 2 | 1
+V of | 3 | 1
+V from | 4 | 1
+V as | 5 | 1
+V type | 6 | 1
+V static1 | 7 | 1
+L <module> > get : 1
+L <module> > of : 1
+L <module> > from : 1
+L <module> > type : 1
+N 1
+----
+L <module> > function : 1
+L <module> > class : 1
+L <module> > if : 1
+L <module> > b : 1
+N 1
+----
+L <module> > b : 1
+L <module> > b : 1
+N 1
+----
+V re | /[/\\]]+/.source.replace(/\\//g, 'x') | 1
+L <module> > replace : 1
+L <module> > x : 1
+N 1
+----
+F f | - | 1-1 | () | - | - | async | 8fd7edf1da78
+L f > y : 1
+L f > z : 1
+N 1
+----
+F c | - | 1-1 | () | - | - | - | c63fc14b7c5d
+F e | - | 1-1 | () | - | - | async | 2a37fcbbcb06
+V {a} | b(1) | 1
+V [g] | h(4) | 1
+L <module> > b : 1
+L c > d : 1
+L e > f : 1
+L <module> > h : 1
+N 1
+----
+F a | - | 1-1 | () | - | - | - | d6e20ed4a5ca
+F c | - | 1-1 | () | - | - | - | e5877bd1075c
+L a > test : 1
+L a > b : 1
+L c > d : 1
+L <module> > z : 1
+N 1
+----
+V a | b ? c : d\n/e/f(1) | 1
+L <module> > f : 2
+N 2
+----
+F constructor | A.constructor | 1-1 | () | - | - | - | cb3cb69b52c3
+C A | 1-1 | - | - | f81cb5730939
+L constructor > a : 1
+N 1
+----
+L <module> > a : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > d : 1
+L <module> > e : 1
+L <module> > b : 1
+N 1
+----
+V x | a /* c1 */ (/* c2 */ b(1) /* c3 */) | 1
+V y | 1 | 2
+L <module> > a : 1
+L <module> > b : 1
+N 2
+----
+F d | A.d | 2-2 | () | - | - | - | b8599105432d
+C A | 1-2 | - | - | ba34f8bb2101
+N 2
+----
+F e | A.e | 2-2 | () | - | - | - | 878249f36446
+C A | 1-2 | - | - | 9ddaf620fd2b
+N 2
+----
+F e | A.e | 2-2 | () | - | - | - | 878249f36446
+C A | 1-2 | - | - | 30758d490d01
+N 2
+----
+C A | 1-4 | - | - | 8ddad4c06ab3
+N 4
+----
+F c | A.c | 3-3 | () | - | - | - | 7fd6ed2f62f0
+C A | 1-3 | - | - | 81e8af17e244
+N 3
+----
+L <module> > a : 1
+L <module> > c : 3
+N 3
+----
+L <module> > a : 1
+L <module> > c : 2
+N 2
+----
+L <module> > b : 2
+L <module> > c : 2
+L <module> > d : 3
+N 3
+----
+L <module> > f : 1
+L <module> > g : 2
+N 2
+----
+F if | - | 1-1 | () | - | - | - | 5da0c5d3b2c4
+L if > a : 1
+N 1
+----
+F f | - | 1-1 | () | - | - | - | 02534f2970f3
+L f > a : 1
+N 1
+----
+F a | - | 3-3 | () | - | - | - | d7150599238a
+N 3
+----
+F b | - | 3-3 | () | - | - | - | 997997f5f75a
+F c | - | 4-4 | () | - | - | - | e5e75a63a957
+F d | - | 5-6 | () | - | - | async | 541ce1c77a3e
+C A | 1-1 | - | - | 833d5f159c10
+C B | 2-2 | - | - | d453ecdafd56
+L <module> > foo : 2
+L d > a : 6
+N 6
+----
+F a | - | 1-1 | () | - | - | - | 2c892809557f
+L a > b : 1
+N 1
+----
+C A | 1-1 | - | - | 5695b5266dc2
+N 2
+----
+F d | - | 3-3 | () | - | - | - | 1d43a98ff94f
+V a | function(){}\n<b>c | 1
+N 3
+----
+V a | 1 | 2
+N 2
+----
+F f | - | 3-3 | () | - | - | - | 737eae7e4250
+V y | async | 2
+L <module> > a : 2
+L f > a : 3
+N 3
+----
+F m | A.m | 1-2 | () | - | - | - | 7ca7b0ae4a09
+F n | A.n | 3-3 | () | - | - | - | 23d76bcf3662
+F k | A.k | 3-4 | () | - | - | async | 727debcc2c19
+C A | 1-4 | - | - | 10e9af771b84
+L m > a : 2
+L n > b : 3
+N 4
+----
+F area | Box.area | 5-5 | (x) | - | /** Площадь */ | - | 54b011017058
+F old | Box.old | 6-6 | (y) | - | - | - | 19060d4f8499
+C Box | 3-9 | - | - | bc030a8ffb2a
+I fs | - | - | require | 1
+V { readFile } | require('fs') | 1
+V own | require(name) | 2
+L <module> > require : 2
+L area > mul : 5
+L <module> > count : 7
+N 9
+----
+F run | A.run | 1-1 | (x) | - | - | - | 29c8fe95edf4
+F f | - | 2-2 | (list) | - | - | - | dd434caaf9a1
+F g | - | 3-3 | x | - | - | - | 2b6336972fa8
+F h | - | 4-4 | () | - | - | - | cd0d4636222a
+F b | - | 5-5 | (x) | - | - | - | 19f99796babe
+C A | 1-1 | - | - | e4900534a42a
+L run > inMethod : 1
+L f > map : 2
+L f > inArrow : 2
+L g > inShort : 3
+L h > inExpr : 4
+L b > inBlock : 5
+N 5
+----
+F plain | - | 1-1 | () | - | - | - | 5a27f09b6d21
+F exported | - | 2-2 | () | - | - | - | fe4bec4b9232
+F assigned | - | 3-3 | () | - | - | - | f86fa772c514
+F field | C.field | 4-4 | () | - | - | - | 2459c3aec096
+F method | C.method | 4-4 | () | - | - | - | 10c7b10a423d
+C C | 4-4 | - | - | 5ceb29a2e167
+L plain > one : 1
+L exported > two : 2
+L assigned > three : 3
+L field > four : 4
+L method > five : 4
+N 4
+----
+F render | - | 1-1 | () | - | - | - | 59cf7dbc1b1a
+F run | - | 2-2 | () | - | - | - | bb238f6b7c64
+F stop | - | 3-3 | () | - | - | - | d1285a759c8b
+V A | class { run() { inExpression(); } } | 2
+L render > inDefault : 1
+L run > inExpression : 2
+L stop > inExports : 3
+N 3

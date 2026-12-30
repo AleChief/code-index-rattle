@@ -1,0 +1,671 @@
+def f(u); (u&Umaskx).chr; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | cce36d712aaf
+L f > chr : 1
+N 1
+---
+def f(u); a = u&Umaskx; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 59c9442187f4
+N 1
+---
+def f(u); a = (u&b); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | eeda7c153ccc
+N 1
+---
+def f(u); a = (u&0xff); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 4316af26e225
+N 1
+---
+def f(u); a = (u&B)<<18 | (c&D); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 05f5679d830e
+N 1
+---
+def f(u); a = (u&B|c&D); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | ad0f8a3a6bc8
+N 1
+---
+def f(u); a = (u&B|c); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | ecdc551b01dd
+N 1
+---
+def f(u); g(u&B); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 272fce96e782
+L f > g : 1
+N 1
+---
+def f(u); g(1, u&b); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | db6fb920dbdb
+L f > g : 1
+N 1
+---
+def f(u); g u&b; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 57c18ef0655a
+L f > g : 1
+N 1
+---
+def f(u); return u&b; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 613267e540d8
+N 1
+---
+def f(u); if u&B != 0; end; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 02b6bb9d1e3a
+N 1
+---
+def f(u); if (u&B) != 0; end; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | c20b5fd2b0f4
+N 1
+---
+def f(u); u&B; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | d92c057fb2ed
+N 1
+---
+def f(u); a = (u&B.c); b = (u&B[1]); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 2961160b233b
+L f > c : 1
+N 1
+---
+def f(u); a = (u&B+1); b = (u&b+1); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | b27fae91e9ef
+N 1
+---
+def f(u); a = (u&(b)); b = (u&-1); c = (u&~B); d = (u&@b); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | c36f688751ba
+N 1
+---
+def f(u); a = (self&B); b = (nil&b); c = (true&b); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 2b60ac6422b4
+N 1
+---
+x = (u&B)
+=>
+V x | (u&B) | 1
+N 1
+---
+def f(u); (u&B); (u&b); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 33aa81aa1195
+N 1
+---
+def f(u); a += u&B; b << (u&B); "#{u&B}"; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | c97412a07fa7
+N 1
+---
+def f(u); a = b ? (u&B) : c; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 2b2a249188bb
+N 1
+---
+def f(u); a = v and u&B; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 11a2fc086f83
+N 1
+---
+def f(u); a = !u&B; b = -u&B; c = ~u&B; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | d84e766ca0a3
+N 1
+---
+def f(u); a = not u&B; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 43a91172d06c
+N 1
+---
+def f(u); a[u&B] = 1; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | cf4c8d9d560a
+N 1
+---
+def f(u); a[u&B]; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | dbc4782d6461
+N 1
+---
+def f(u); while u&B; end; case u&B; when u&C; end; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 65795191f76d
+N 1
+---
+def f(u); yield u&B; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | edfe8eca8a93
+N 1
+---
+def f(u); @a = @u&B; @a = $u&B; @@a = @@u&B; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 0b1e98460db5
+N 1
+---
+def f(u); a = b.map { |x| x&B }; a = b.map { |x| x&1 == 0 }; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 6ad9b1c4689a
+L f > map : 1
+L f > map : 1
+N 1
+---
+def f(u); a = v | (u&B) | c; a = c ^ u&B; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 8649aac6c656
+N 1
+---
+def f(u); a = (self&B); b = self &B; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | a07ea9d078b2
+L f > self : 1
+N 1
+---
+def f(u); a = (@u&b); a = (@u&1); a= @u&b; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 229453946581
+N 1
+---
+def f(u); a = (super&B); a = (yield&B); a = (__method__&B); end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 09eb9f7c57e8
+N 1
+---
+def f(u); a = u&B do |x| g(x) end; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | bd9e0505a714
+L f > B : 1
+L f > g : 1
+N 1
+---
+def f(u); a = u&b { |x| g(x) }; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | af3562ba6e79
+L f > b : 1
+L f > g : 1
+N 1
+---
+def &(o); a&o; end
+=>
+F & | - | 1-1 | (o) | - | - | - | - | - | 174675bcc071
+N 1
+---
+def f(u); a = (u&(1<<b)); a = (u&B) >> 1; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 8ba066e47908
+N 1
+---
+def f(u); [u&1, v&2].each { |x| g(x&3, x>>4&5) }; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | b22bb08f05bd
+L f > each : 1
+L f > g : 1
+N 1
+---
+puts u&B
+=>
+L <module> > puts : 1
+N 1
+---
+foo.bar u&B, 1
+=>
+L <module> > bar : 1
+N 1
+---
+foo.bar 1, u&B
+=>
+L <module> > bar : 1
+N 1
+---
+def f(u); a = u&B, 1; a = u&B rescue 1; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 3435fc4c4867
+N 1
+---
+def f(u); if (u&B)>0 && (v&C)>0; end; end
+=>
+F f | - | 1-1 | (u) | - | - | - | - | - | 32094726f541
+N 1
+---
+h = [1, i&15]
+=>
+V h | [1, i&15] | 1
+N 1
+---
+foo(1, i&15)
+=>
+L <module> > foo : 1
+N 1
+---
+foo 1, i&15
+=>
+L <module> > foo : 1
+N 1
+---
+def f; return 1, i&15; end
+=>
+F f | - | 1-1 | - | - | - | - | - | - | a930f8afd353
+N 1
+---
+h, l = i&15, 4
+=>
+V h, l | i&15, 4 | 1
+N 1
+---
+h, l = 1, i&15
+y = i&15
+=>
+V h, l | 1, i&15 | 1
+V y | i&15 | 2
+N 2
+---
+i = 1.. # c
+j = i&1
+=>
+V i | 1.. | 1
+V j | i&1 | 2
+N 2
+---
+class A
+=begin
+c
+=end
+  def f; end
+end
+class A
+# c
+  def f; end
+end
+class A
+
+=begin
+c
+=end
+  def f; end
+end
+class A < B
+=begin
+c
+=end
+  def f; end
+end
+module A
+=begin
+c
+=end
+  def f; end
+end
+if a
+=begin
+c
+=end
+  def f; end
+end
+if a
+# c
+  def f; end
+end
+if a
+
+=begin
+c
+=end
+  def f; end
+end
+if a then
+=begin
+c
+=end
+  def f; end
+end
+if a
+1
+else
+=begin
+c
+=end
+  def f; end
+end
+begin
+=begin
+c
+=end
+  def f; end
+end
+a do
+=begin
+c
+=end
+  def f; end
+end
+a do |x|
+=begin
+c
+=end
+  def f; end
+end
+a {
+=begin
+c
+=end
+  def f; end
+}
+def g
+=begin
+c
+=end
+  def f; end
+end
+def g(a)
+=begin
+c
+=end
+  def f; end
+end
+def g a
+=begin
+c
+=end
+  def f; end
+end
+=begin
+c
+=end
+def f; end
+x
+=begin
+c
+=end
+def f; end
+x # d
+=begin
+c
+=end
+# e
+def f; end
+class A # d
+=begin
+c
+=end
+# e
+def f; end
+end
+class A
+=begin
+c
+=end
+# e
+def f; end
+end
+class A # d
+# e
+def f; end
+end
+class A; # d
+# e
+def f; end
+end
+if a # d
+# e
+def f; end
+end
+if a # d
+=begin
+c
+=end
+# e
+def f; end
+end
+while a
+=begin
+c
+=end
+  def f; end
+end
+case a
+when 1
+=begin
+c
+=end
+  def f; end
+end
+class A
+=begin
+c
+=end
+  class B; end
+end
+class A
+=begin
+c
+=end
+  x = 1
+ def f; end
+end
+class A
+=begin
+c
+=end
+ private def f; end
+end
+def f = b [1]
+def f = puts [x]
+def f = puts(1)
+def f = a.puts [x]
+def f = a.b(1)[1]
+def f = a.b [1]
+def f = a.b
+def f = a.b.c
+def f = a.b(1).c
+def f = a(1)[2]
+def f = b + a(1)
+def f = a(1) + b
+def f = puts(1) if a(2)
+def f = (puts 1)
+def f() = g(1) { 2 }
+def f() = raise(A.b(1)) unless x
+def f = !g(1)
+def f = x && g(1)
+def f = g(1) && x
+def f = x = g(1)
+def f = super(1)
+def f = b[1].c
+def f = self.b
+def f = g &b
+def f = g do 1 end
+x
+# d
+class A
+end if b
+# d
+def f
+end unless c
+# d
+def f
+end; x
+# d
+class A
+end.new
+# e
+def f() = 1
+# g
+def f() = 1 if x
+# d
+private def f
+end
+(
+ x
+ # d
+ def f; end)
+# d
+def f; end and x
+x { 1
+ # d
+ def f; end }
+if x then y
+ # d
+ def f; end else z
+ # d
+ def g; end end
+# d
+def f(a); end rescue 1
+# d
+[class A; end]
+=>
+F f | A#f | 5-5 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | A#f | 9-9 | - | - | # c | - | - | - | 034d524503e5
+F f | A#f | 16-16 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | A#f | 22-22 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | A#f | 28-28 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 34-34 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 38-38 | - | - | # c | - | - | - | 034d524503e5
+F f | - | 45-45 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 51-51 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 59-59 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 65-65 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 71-71 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 77-77 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 83-83 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F g | - | 85-90 | - | - | - | - | - | - | 843cdddb3fd5
+F f | - | 89-89 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F g | - | 91-96 | (a) | - | - | - | - | - | 5129b9f9b8dc
+F f | - | 95-95 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F g | - | 97-102 | a | - | - | - | - | - | f64687284437
+F f | - | 101-101 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 106-106 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 111-111 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 117-117 | - | - | # d\n=begin\nc\n=end\n# e | - | - | - | 034d524503e5
+F f | A#f | 123-123 | - | - | =begin\nc\n=end\n# e | - | - | - | 034d524503e5
+F f | A#f | 130-130 | - | - | =begin\nc\n=end\n# e | - | - | - | 034d524503e5
+F f | A#f | 134-134 | - | - | # e | - | - | - | 034d524503e5
+F f | A#f | 138-138 | - | - | # d\n# e | - | - | - | 034d524503e5
+F f | - | 142-142 | - | - | # e | - | - | - | 034d524503e5
+F f | - | 149-149 | - | - | =begin\nc\n=end\n# e | - | - | - | 034d524503e5
+F f | - | 155-155 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 162-162 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | A#f | 175-175 | - | - | - | - | - | - | 034d524503e5
+F f | A#f | 181-181 | - | - | =begin\nc\n=end | - | - | - | 034d524503e5
+F f | - | 183-183 | - | - | - | - | - | - | 28a3ecb917ab
+F f | - | 184-184 | - | - | - | - | - | - | 3ee907bd7ffb
+F f | - | 185-185 | - | - | - | - | - | - | 067ef7375045
+F f | - | 186-186 | - | - | - | - | - | - | e04c4aaf79aa
+F f | - | 187-187 | - | - | - | - | - | - | a82629ed2433
+F f | - | 188-188 | - | - | - | - | - | - | c996099e4640
+F f | - | 189-189 | - | - | - | - | - | - | bb1a5ede1947
+F f | - | 190-190 | - | - | - | - | - | - | dcef3c146faf
+F f | - | 191-191 | - | - | - | - | - | - | 2a68167e8ace
+F f | - | 192-192 | - | - | - | - | - | - | 77211d06898b
+F f | - | 193-193 | - | - | - | - | - | - | 8a0042f982ef
+F f | - | 194-194 | - | - | - | - | - | - | 35d68c1311c2
+F f | - | 195-195 | - | - | - | - | - | - | 067ef7375045
+F f | - | 196-196 | - | - | - | - | - | - | 062f5881c1a4
+F f | - | 197-197 | () | - | - | - | - | - | c5b06126b157
+F f | - | 198-198 | () | - | - | - | - | - | f0a1468a54c0
+F f | - | 199-199 | - | - | - | - | - | - | 63d0981264c8
+F f | - | 200-200 | - | - | - | - | - | - | 99a01cd76d2e
+F f | - | 201-201 | - | - | - | - | - | - | 91e68e18dac9
+F f | - | 202-202 | - | - | - | - | - | - | 774856b0a4ae
+F f | - | 203-203 | - | - | - | - | - | - | b5a9690344b2
+F f | - | 204-204 | - | - | - | - | - | - | fd407e092f9c
+F f | - | 205-205 | - | - | - | - | - | - | f6ff487880af
+F f | - | 206-206 | - | - | - | - | - | - | a00694302028
+F f | - | 207-207 | - | - | - | - | - | - | d0784a597c1b
+F f | - | 213-214 | - | - | # d | - | - | - | 14c5deb13bae
+F f | - | 216-217 | - | - | # d | - | - | - | 14c5deb13bae
+F f | - | 222-222 | () | - | # e | - | - | - | 1d8ffc3ca53e
+F f | - | 224-224 | () | - | # g | - | - | - | 1d8ffc3ca53e
+F f | - | 226-227 | - | - | # d | - | - | - | 14c5deb13bae
+F f | - | 231-231 | - | - | # d | - | - | - | 034d524503e5
+F f | - | 233-233 | - | - | # d | - | - | - | 034d524503e5
+F f | - | 236-236 | - | - | # d | - | - | - | 034d524503e5
+F f | - | 239-239 | - | - | # d | - | - | - | 034d524503e5
+F g | - | 241-241 | - | - | # d | - | - | - | ea3b5688352b
+F f | - | 243-243 | (a) | - | # d | - | - | - | 00d3d737f554
+C A | 1-6 | - | - | 6f3dcb899171
+C A | 7-10 | - | - | 4f2a6f71e52e
+C A | 11-17 | - | - | b80eb3c3eb03
+C A | 18-23 | < B | - | 2c634902e31c
+C A | 24-29 | - | - | 598ad431ef9a
+C A | 118-124 | - | - | 61b76b8a43dc
+C A | 125-131 | - | - | f86afd4470be
+C A | 132-135 | - | - | dbd099d095ad
+C A | 136-139 | - | - | 959afb44934d
+C A | 164-169 | - | - | 3176fec5da6a
+C B | 168-168 | - | =begin\nc\n=end | 127709b5d18a
+C A | 170-176 | - | - | cbea86d492ec
+C A | 177-182 | - | - | 6f66d288ec9b
+C A | 210-211 | - | # d | 970886d9a3c4
+C A | 219-220 | - | # d | 970886d9a3c4
+C A | 245-245 | - | - | 5073185630da
+L <module> > a : 67
+L <module> > a : 73
+L <module> > a : 79
+L <module> > private : 181
+L f > puts : 186
+L f > b : 187
+L f > b : 188
+L f > b : 190
+L f > b : 191
+L f > a : 192
+L f > a : 193
+L f > a : 194
+L <module> > a : 195
+L f > puts : 196
+L f > b : 198
+L f > g : 199
+L f > g : 200
+L f > g : 201
+L f > g : 202
+L <module> > new : 219
+L <module> > private : 226
+L <module> > x : 234
+N 245
+---
+# doc
+class A
+  # first
+  def a; end
+  # second
+  private def b; end
+  class << self
+    # own
+    def c; end
+  end
+  x = 1 # x
+  def d; end
+end if e
+module M # :nodoc:
+  def f; end
+end
+=>
+F a | A#a | 4-4 | - | - | # first | - | - | - | 6d7caa878b76
+F b | A#b | 6-6 | - | - | # second | - | - | - | dc08f38dfb1f
+F c | A.c | 9-9 | - | - | # own | - | - | - | f25a655a8507
+F d | A#d | 12-12 | - | - | # x | - | - | - | f7fd65477528
+F f | M#f | 15-15 | - | - | - | - | - | - | 034d524503e5
+C A | 2-13 | - | # doc | 5997e11917c6
+C M | 14-16 | - | - | f643244fe9c9
+L <module> > private : 6
+N 16
+---
+def m(a, b)
+  x = a&B
+  y = (a&Mask)<<18
+  z(a&b)
+  a.b&c
+end
+=>
+F m | - | 1-6 | (a, b) | - | - | - | - | - | a79fb53cceb3
+L m > z : 4
+L m > b : 5
+N 6

@@ -1,0 +1,79 @@
+F a | - | 1-1 | (b: B, c?: C = d()) | Promise<D> | - | - | d71e30d8ee6f
+L a > d : 1
+L a > e : 1
+N 1
+----
+F a | - | 2-2 | ({b, c}: B) | React.Node | - | - | ee3402b7becc
+F e | - | 3-3 | (f: T) | T | - | - | 88ad97c22629
+F h | - | 4-4 | (i: T) | ?T | - | - | 5bbdfb123b5c
+F k | - | 5-5 | (l: ?L) | Promise<L> | - | async | 51b388e135c4
+L a > d : 2
+L e > g : 3
+L h > j : 4
+L k > m : 5
+N 5
+----
+F k | A.k | 8-8 | (l: L) | void | - | - | b3174a8cc2f0
+F n | A.n | 9-9 | (o: O) | p => void | - | - | 296b6ab5e565
+C A | 4-10 | extends D<T, U> implements E | /**\n * @noflow\n */ | c50a833db3e2
+L <module> > g : 5
+L k > m : 8
+L n > q : 9
+N 10
+----
+I ./l | L | - | from | 5
+I ./l | M | N | from | 5
+I ./o | O | - | import | 6
+I ./p | P | - | from | 7
+I ./p | Q | - | from | 7
+I ./p | r | - | from | 7
+I ./s | S | - | export | 8
+L <module> > t : 9
+N 9
+----
+L <module> > l : 7
+N 7
+----
+F j | - | 4-4 | (k: string, l: (string => void)) | (string => void) | - | - | 7160c355f3ff
+V a | (b: any) | 1
+V c | ((d(a): any): E).f() | 2
+V g | i() | 3
+L <module> > f : 2
+L <module> > d : 2
+L <module> > i : 3
+L j > m : 4
+N 4
+----
+F a | - | 1-1 | (b: mixed) | boolean %checks | - | - | 56953d9e4358
+F d | - | 2-2 | (e: mixed) | boolean %checks(typeof e === 'f') | - | - | 72b8a4dea68b
+L a > c : 1
+L d > g : 2
+N 2
+----
+F A | - | 2-2 | (b: B, 'c' as d: D, ...e: E) | - | - | - | ea3fcb0899a7
+F H | - | 3-3 | () | - | - | - | 9a6c7d54bc32
+F useJ | - | 4-4 | (k: K) | L | - | - | 89ad8d98302d
+F n | - | 5-5 | (o: component(...p: any)) | component(p: P) renders? Q | - | - | 297f4b88d106
+L A > g : 2
+L H > i : 3
+L useJ > m : 4
+L n > r : 5
+N 5
+----
+V a | b ? (c) : d => e() | 2
+V f | b ? (c: C): D => g() : h() | 3
+V i | <A<B> c={d()}>{e()}</A> | 4
+L <module> > e : 2
+L <module> > g : 3
+L <module> > h : 3
+L <module> > d : 4
+L <module> > e : 4
+L <module> > j : 5
+L <module> > m : 6
+L <module> > n : 6
+N 6
+----
+F a | - | 1-1 | (b) | - | - | - | 30e01758fdef
+L a > e : 1
+L <module> > g : 2
+N 2

@@ -1,0 +1,32 @@
+# Сервер MCP порта, только для этого компьютера. Для сети перед ним ставится прокси: ../proxy/README.md.
+[Unit]
+Description=code-index: сервер MCP по HTTP
+After=network.target bsl-indexer-daemon.service
+Wants=bsl-indexer-daemon.service
+
+[Service]
+Type=simple
+User=code-index
+Group=code-index
+Environment=CODE_INDEX_HOME=/var/lib/code-index
+# Индексы лежат здесь, а не рядом с исходниками: репозитории службе нужны только для чтения.
+Environment=CODE_INDEX_DATA_DIR=/var/lib/code-index/indexes
+ExecStart=/usr/local/bin/bsl-indexer serve --transport http --host 127.0.0.1 --port 9003 --config /var/lib/code-index/daemon.toml
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=10s
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+# Индексы пишет демон, но сервер без него ведёт индекс сам.
+StateDirectory=code-index
+
+[Install]
+WantedBy=multi-user.target

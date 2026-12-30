@@ -1,0 +1,128 @@
+fn a() { let s = r#"fn no() { x(1) }"#; let t = r##"quote "# still "##; let b = br"raw"; let c = b"\"x(2)"; let d = c"z"; real(s); }
+----
+fn a<'a, T: 'a + Clone>(x: &'a T, y: &'static str) -> &'a T where T: Fn(u8) -> u8 { 'outer: loop { if f(x) { break 'outer; } } let c = 'c'; let q = '\''; let n = '\u{1F600}'; let u = '"'; g(c) }
+----
+// строка с } и "
+/* блок /* вложенный } */ ещё */
+fn a() { /* x(1) */ y(2) // z(3)
+}
+----
+/// Документация
+/// вторая строка
+#[inline]
+#[must_use]
+pub(crate) const unsafe extern "C" fn many(a: u8, mut b: [u8; 4], (c, d): (i32, i32), _: impl Fn(&str) -> bool + 'static) -> Result<Vec<Option<u8>>, Box<dyn Error + Send>> { run(a) }
+----
+/// до атрибута
+#[derive(Debug)]
+struct A;
+/** блочная */
+struct B(u8, pub String);
+// обычный
+struct C<T> where T: Copy { a: T, f: fn(T) -> T }
+#[doc = "x"]
+enum D { X, Y { a: u8 } = 2, Z(u8) }
+union U { a: u8, b: [u8; size_of::<u8>()] }
+----
+impl<T: Clone> Iterator for Wrapper<'_, T> where T: Copy { type Item = T; const N: usize = f(1); fn next(&mut self) -> Option<T> { self.inner.next() } }
+impl fmt::Display for crate::x::Y<u8> { fn fmt(&self, f: &mut Formatter) -> fmt::Result { write!(f, "{}", g(1)) } }
+impl &'a str { fn z() {} }
+impl [u8] { fn w() {} }
+----
+trait T<U = Self>: Send + Sync + 'static { type A: B; const C: u8 = 1; fn a(&self); fn b(&self) -> u8 { c() } async fn d(); }
+unsafe trait Q {}
+----
+use a::b::{self, c as d, e::*, f::{g, h as _}};
+use ::std::io;
+pub use super::x::*;
+use {a, b::c};
+use crate::{y as z};
+extern crate alloc as heap;
+----
+mod a { mod b { fn c() { d() } } const E: u8 = f(1); static G: &str = "h"; }
+pub mod i;
+extern "C" { fn j(x: u8) -> u8; static K: u8; }
+----
+fn a() { x.b().c::<u8>(1).d?.e().await?; F::<T>::g(2); <H as I>::j(3); (self.k)(4); m[0](5); n!(o(6)); vec![p(7)]; Q { r: s(8), ..t(9) }; Self::u(10); super::v(11); |w| x(w); move || y(12); }
+----
+fn a() { if let Some(b) = c(1) && d(2) { e(3) } else if f(4) { } else { g(5) } match h(6) { X { y, .. } if i(7) => j(8), 1..=5 | 7 => { k(9) } _ => return l(10), } while let Some(m) = n(11) {} for o in p(12)..q(13) { r(14); } }
+----
+fn a() { let Some(x) = b(1) else { return c(2) }; let y: Vec<_> = d(3); let z = if e(4) { f(5) } else { g(6) }; let w = unsafe { h(7) }; let v = async move { i(8).await }; let _ = &mut j(9); *k(10) = -l(11); }
+----
+fn a() { b < c && d > e(1); (b as usize) < c(2); b as u8 as char; x << y(3) >> z(4); a <= b(5); let c = d::<Vec<Vec<u8>>>(6); 1.0.f(7); 1..g(8); 0xffu8.h(9); 1e10.i(10); 1_000.j(11); t.0.1.k(12); }
+----
+macro_rules! m { ($a:expr) => { f($a) }; }
+m! { fn inner() {} }
+m!(x(1));
+fn a() { m! { y(2) } z(3); m![w(4)].b(5); println!("{}", v(6)) }
+----
+fn a() { fn b() { c() } struct D; impl D { fn e() { g() } } const H: u8 = 1; static I: u8 = 2; use j::k; d() }
+----
+fn a() { break (b, c); loop { break d(1); continue } return; return (e)(2); 'x: { break 'x f(3); } }
+----
+const A: [u8; 3] = [f(1), 2, 3];
+const _: () = assert!(g(2));
+static mut B: Option<Box<dyn Fn() -> u8>> = None;
+pub(in crate::x) const C: &str = "длинное значение, которое не помещается в двести символов: ааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа";
+type D<T> = Vec<T>;
+----
+async fn a() -> impl Future<Output = u8> { b(1).await; tokio::spawn(async { c(2).await }); }
+fn d(self: Box<Self>, #[attr] x: u8, y: ...) {}
+fn e() -> ! { panic!() }
+----
+fn r#match(r#type: u8) { r#fn(1); self::b(2); x.r#async(3) }
+fn имя() { вызов(1) }
+----
+#![allow(dead_code)]
+//! Модуль
+#[cfg(test)]
+mod tests { use super::*; #[test] fn t() { assert_eq!(a(1), b(2)); check(c(3)); } }
+----
+fn structs(x: X) {
+    for super::Listed { name, way, .. } in one() { two(name); }
+    for Some(L { a }) | L { a } in x { three(a); }
+    for &mut L { a: M { b }, .. } in four(x) { while let L { c } = five() { six(c); } }
+    seven();
+}
+----
+static A: L = L::new(|| inStatic());
+const B: usize = inConst();
+fn m() {
+    assert_eq!(inAssert(), 1);
+    println!("{}", self.obj.inPrint(vec![inNested(1)]));
+    assert!(!inNegated(x) && Config::default() == y);
+    assert!(a.union(b) == rng.gen());
+}
+----
+#[cfg(any(all(test), not(unix)))]
+fn m() {
+    matches!(v, Some(x) | Kind::Other(y));
+    outer!(inner!(1), nested![2]);
+    each! { for x in (0..3) { if (x) { return (x); } } match (x) { _ => {} } }
+    quote!(#func(#arg));
+    define! {
+        #[cfg(any(feature))]
+        fn declared(x: u8) {}
+        macro_rules! generated (() => {});
+    }
+}
+----
+macro_rules! make {
+    ($name:ident, $($x:expr),*) => {
+        $fn made() { helper($x); $name(1); }
+        $( push($x); )*
+        fn $name() { inner(vec![deep(2)]) }
+    };
+    () => ( other() );
+}
+
+const LIMIT: usize = { let a = inBlock(); a + max!(first(1), 2) };
+
+#[doc = links!(accept(2))]
+fn m<'a>(x: &'a str) {
+    check!(&'a (dyn T), u32(1), char(x), f /* c */ (3), "s"(4), 'c', x.y.z(5), a::b::<T>(6), r#try(7));
+    // комментарий
+    path::each! { # name(8); #[skip(9)] #![skip(10)] !neg(11) }
+    let v: Vec![inType(12)] = select! { a = b(13) => c(14) }.go(15);
+    thread_local!(static A: T = make(16));
+}

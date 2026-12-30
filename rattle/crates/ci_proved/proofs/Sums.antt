@@ -1,0 +1,231 @@
+-- Сумма страницы: каждый шаг обратим, поэтому правка внутри одного слова меняет сумму.
+from Rattle.ci_proved.specs use byte_at, checksum, fold, run, scramble, stir, tail_value, word_at
+from Prim.Native.Nat use suc, zero
+from native.List use get_elem?, get_or
+from RattleGenerated.Prelude use
+    List, Option, Some, [], ◌∷◌, bit_xor, length, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌⊎◌, inl, inr
+from native.Bits use bit_xor-div-two-pow, bit_xor-lt-two-pow, bit_xor-zero, bit_xor_cancel_left, bit_xor_cancel_right
+from native.Nat use eq-or-lt_of_le, pow-le-pow_right, pow-succ'
+from std.Path use ap, refl, sym, ◌∙◌
+
+-- Умножение на 11400714819323198485 обращает умножение на 17428512612931826493: их произведение даёт 1 по модулю 2^64.
+pub scramble_back : (x : ℕ) → x < 18446744073709551616 → scramble x * 17428512612931826493 % 18446744073709551616 ≡ x
+scramble_back x h = omega
+
+pub scramble_lt : (x : ℕ) → scramble x < 18446744073709551616
+scramble_lt x = omega
+
+pub scramble_inj : (a b : ℕ) → a < 18446744073709551616 → b < 18446744073709551616 → scramble a ≡ scramble b → a ≡ b
+scramble_inj a b ha hb e =
+    sym (scramble_back a ha) ∙ ap (λ y. y * 17428512612931826493 % 18446744073709551616) e ∙ scramble_back b hb
+
+-- Свёртка не трогает старшую половину, поэтому вторая свёртка возвращает число.
+pub fold_high : (x : ℕ) → x < 18446744073709551616 → fold x / 4294967296 ≡ x / 4294967296
+fold_high x h =
+    let p : 2 ^ 32 ≡ 4294967296 = refl in
+    let split : fold x / 2 ^ 32 ≡ bit_xor (x / 2 ^ 32) (x / 4294967296 / 2 ^ 32) = bit_xor-div-two-pow 32 x (x / 4294967296) in
+    let none : x / 4294967296 / 4294967296 ≡ 0 = omega in
+    sym (ap (λ m. fold x / m) p) ∙ split ∙ ap (λ m. bit_xor (x / m) (x / 4294967296 / m)) p
+      ∙ ap (λ m. bit_xor (x / 4294967296) m) none ∙ bit_xor-zero (x / 4294967296)
+
+pub fold_back : (x : ℕ) → x < 18446744073709551616 → fold (fold x) ≡ x
+fold_back x h =
+    ap (λ m. bit_xor (fold x) m) (fold_high x h) ∙ bit_xor_cancel_right x (x / 4294967296)
+
+pub fold_lt : (x : ℕ) → x < 18446744073709551616 → fold x < 18446744073709551616
+fold_lt x h = bit_xor-lt-two-pow 64 x (x / 4294967296) h omega
+
+pub fold_inj : (a b : ℕ) → a < 18446744073709551616 → b < 18446744073709551616 → fold a ≡ fold b → a ≡ b
+fold_inj a b ha hb e = sym (fold_back a ha) ∙ ap fold e ∙ fold_back b hb
+
+-- Прочитанный байт — тот же, что `byte_at` на этом месте.
+pub byte_is : (l : List ℕ) (k k' v : ℕ) → k ≡ k' → get_elem? l k ≡ Some v → byte_at l k' ≡ v
+byte_is l k k' v same found = got l k' v (ap (λ m. get_elem? l m) (sym same) ∙ found)
+  where
+    got : (l : List ℕ) (k v : ℕ) → get_elem? l k ≡ Some v → get_or l k 0 ≡ v
+    got [] k v found = absurd (grind (found))
+    got (x ∷ xs) zero v found = grind (found)
+    got (x ∷ xs) (suc k) v found = got xs k v found
+
+-- ---- Шаг суммы обратим и по сумме, и по слову
+
+pub stir_lt : (s w : ℕ) → stir s w < 18446744073709551616
+stir_lt s w = fold_lt (scramble (bit_xor s w)) (scramble_lt (bit_xor s w))
+
+pub stir_left : (a b w : ℕ) → a < 18446744073709551616 → b < 18446744073709551616 → w < 18446744073709551616
+    → stir a w ≡ stir b w → a ≡ b
+stir_left a b w ha hb hw e =
+    let xa = bit_xor-lt-two-pow 64 a w ha hw in
+    let xb = bit_xor-lt-two-pow 64 b w hb hw in
+    let mixed : bit_xor a w ≡ bit_xor b w =
+        scramble_inj _ _ xa xb (fold_inj _ _ (scramble_lt (bit_xor a w)) (scramble_lt (bit_xor b w)) e) in
+    sym (bit_xor_cancel_right a w) ∙ ap (λ m. bit_xor m w) mixed ∙ bit_xor_cancel_right b w
+
+pub stir_right : (s a b : ℕ) → s < 18446744073709551616 → a < 18446744073709551616 → b < 18446744073709551616
+    → stir s a ≡ stir s b → a ≡ b
+stir_right s a b hs ha hb e =
+    let xa = bit_xor-lt-two-pow 64 s a hs ha in
+    let xb = bit_xor-lt-two-pow 64 s b hs hb in
+    let mixed : bit_xor s a ≡ bit_xor s b =
+        scramble_inj _ _ xa xb (fold_inj _ _ (scramble_lt (bit_xor s a)) (scramble_lt (bit_xor s b)) e) in
+    sym (bit_xor_cancel_left s a) ∙ ap (λ m. bit_xor s m) mixed ∙ bit_xor_cancel_left s b
+
+-- ---- Сумма слов
+
+pub run_lt : (s : ℕ) (f : ℕ → ℕ) (n : ℕ) → s < 18446744073709551616 → run s f n < 18446744073709551616
+unfolding run
+run_lt s f zero h = h
+run_lt s f (suc n) h = stir_lt (run s f n) (f n)
+
+pub run_same : (s : ℕ) (f g : ℕ → ℕ) (n : ℕ) → ((j : ℕ) → j < n → f j ≡ g j) → run s f n ≡ run s g n
+unfolding run
+run_same s f g zero same = refl
+run_same s f g (suc n) same =
+    let before = run_same s f g n (λ j below. same j omega) in
+    rw (before, same n omega) refl
+
+-- Слова совпадают везде, кроме места `q`, а там различаются: суммы после `n > q` слов различаются.
+pub run_differ : (s : ℕ) (f g : ℕ → ℕ) (q n : ℕ) → s < 18446744073709551616
+    → ((j : ℕ) → f j < 18446744073709551616) → ((j : ℕ) → g j < 18446744073709551616)
+    → ((j : ℕ) → j ≢ q → f j ≡ g j) → q < n → f q ≢ g q → run s f n ≢ run s g n
+unfolding run
+run_differ s f g q zero hs hf hg same below differ = absurd omega
+run_differ s f g q (suc n) hs hf hg same below differ =
+    elim (eq-or-lt_of_le {n = q} {m = n} omega) [
+      | inl at ↦ λ e.
+          let before : run s f n ≡ run s g n = run_same s f g n (λ j lower. same j omega) in
+          differ (rw at (stir_right (run s g n) (f n) (g n) (run_lt s g n hs) (hf n) (hg n)
+            (ap (λ x. stir x (f n)) (sym before) ∙ e)))
+      | inr earlier ↦ λ e.
+          let word : f n ≡ g n = same n omega in
+          run_differ s f g q n hs hf hg same earlier differ
+            (stir_left (run s f n) (run s g n) (f n) (run_lt s f n hs) (run_lt s g n hs) (hf n)
+              (e ∙ ap (λ w. stir (run s g n) w) (sym word)))
+    ]
+
+-- ---- Слова и хвост из байтов
+
+abbrev Bytes : List ℕ → Type 0
+Bytes l = (k : ℕ) → byte_at l k < 256
+
+pub word_lt : (l : List ℕ) (i : ℕ) → Bytes l → word_at l i < 18446744073709551616
+word_lt l i ba = omega (ba (8 * i), ba (8 * i + 1), ba (8 * i + 2), ba (8 * i + 3), ba (8 * i + 4), ba (8 * i + 5), ba (8 * i + 6), ba (8 * i + 7))
+
+pub word_same : (a b : List ℕ) (i q : ℕ) → ((k : ℕ) → k / 8 ≢ q → byte_at a k ≡ byte_at b k) → i ≢ q
+    → word_at a i ≡ word_at b i
+word_same a b i q same other =
+    let at = λ (j : ℕ). λ (small : j < 8). same (8 * i + j) (λ e. other (omega (e, small))) in
+    omega (at 0 omega, at 1 omega, at 2 omega, at 3 omega, at 4 omega, at 5 omega, at 6 omega, at 7 omega)
+
+-- Одинаковые слова из байтов — одинаковые байты.
+digit : (a b : List ℕ) (i r : ℕ) → r < 8 → Bytes a → Bytes b → word_at a i ≡ word_at b i
+    → byte_at a (8 * i + r) ≡ byte_at b (8 * i + r)
+digit a b i zero below ba bb e =
+    let p : 8 * i + zero ≡ 8 * i = omega in
+    rw p (omega (e, ba (8 * i), ba (8 * i + 1), ba (8 * i + 2), ba (8 * i + 3), ba (8 * i + 4), ba (8 * i + 5), ba (8 * i + 6), ba (8 * i + 7), bb (8 * i), bb (8 * i + 1), bb (8 * i + 2), bb (8 * i + 3), bb (8 * i + 4), bb (8 * i + 5), bb (8 * i + 6), bb (8 * i + 7)))
+digit a b i (suc zero) below ba bb e =
+    let p : 8 * i + (suc zero) ≡ 8 * i + 1 = omega in
+    rw p (omega (e, ba (8 * i), ba (8 * i + 1), ba (8 * i + 2), ba (8 * i + 3), ba (8 * i + 4), ba (8 * i + 5), ba (8 * i + 6), ba (8 * i + 7), bb (8 * i), bb (8 * i + 1), bb (8 * i + 2), bb (8 * i + 3), bb (8 * i + 4), bb (8 * i + 5), bb (8 * i + 6), bb (8 * i + 7)))
+digit a b i (suc (suc zero)) below ba bb e =
+    let p : 8 * i + (suc (suc zero)) ≡ 8 * i + 2 = omega in
+    rw p (omega (e, ba (8 * i), ba (8 * i + 1), ba (8 * i + 2), ba (8 * i + 3), ba (8 * i + 4), ba (8 * i + 5), ba (8 * i + 6), ba (8 * i + 7), bb (8 * i), bb (8 * i + 1), bb (8 * i + 2), bb (8 * i + 3), bb (8 * i + 4), bb (8 * i + 5), bb (8 * i + 6), bb (8 * i + 7)))
+digit a b i (suc (suc (suc zero))) below ba bb e =
+    let p : 8 * i + (suc (suc (suc zero))) ≡ 8 * i + 3 = omega in
+    rw p (omega (e, ba (8 * i), ba (8 * i + 1), ba (8 * i + 2), ba (8 * i + 3), ba (8 * i + 4), ba (8 * i + 5), ba (8 * i + 6), ba (8 * i + 7), bb (8 * i), bb (8 * i + 1), bb (8 * i + 2), bb (8 * i + 3), bb (8 * i + 4), bb (8 * i + 5), bb (8 * i + 6), bb (8 * i + 7)))
+digit a b i (suc (suc (suc (suc zero)))) below ba bb e =
+    let p : 8 * i + (suc (suc (suc (suc zero)))) ≡ 8 * i + 4 = omega in
+    rw p (omega (e, ba (8 * i), ba (8 * i + 1), ba (8 * i + 2), ba (8 * i + 3), ba (8 * i + 4), ba (8 * i + 5), ba (8 * i + 6), ba (8 * i + 7), bb (8 * i), bb (8 * i + 1), bb (8 * i + 2), bb (8 * i + 3), bb (8 * i + 4), bb (8 * i + 5), bb (8 * i + 6), bb (8 * i + 7)))
+digit a b i (suc (suc (suc (suc (suc zero))))) below ba bb e =
+    let p : 8 * i + (suc (suc (suc (suc (suc zero))))) ≡ 8 * i + 5 = omega in
+    rw p (omega (e, ba (8 * i), ba (8 * i + 1), ba (8 * i + 2), ba (8 * i + 3), ba (8 * i + 4), ba (8 * i + 5), ba (8 * i + 6), ba (8 * i + 7), bb (8 * i), bb (8 * i + 1), bb (8 * i + 2), bb (8 * i + 3), bb (8 * i + 4), bb (8 * i + 5), bb (8 * i + 6), bb (8 * i + 7)))
+digit a b i (suc (suc (suc (suc (suc (suc zero)))))) below ba bb e =
+    let p : 8 * i + (suc (suc (suc (suc (suc (suc zero)))))) ≡ 8 * i + 6 = omega in
+    rw p (omega (e, ba (8 * i), ba (8 * i + 1), ba (8 * i + 2), ba (8 * i + 3), ba (8 * i + 4), ba (8 * i + 5), ba (8 * i + 6), ba (8 * i + 7), bb (8 * i), bb (8 * i + 1), bb (8 * i + 2), bb (8 * i + 3), bb (8 * i + 4), bb (8 * i + 5), bb (8 * i + 6), bb (8 * i + 7)))
+digit a b i (suc (suc (suc (suc (suc (suc (suc zero))))))) below ba bb e =
+    let p : 8 * i + (suc (suc (suc (suc (suc (suc (suc zero))))))) ≡ 8 * i + 7 = omega in
+    rw p (omega (e, ba (8 * i), ba (8 * i + 1), ba (8 * i + 2), ba (8 * i + 3), ba (8 * i + 4), ba (8 * i + 5), ba (8 * i + 6), ba (8 * i + 7), bb (8 * i), bb (8 * i + 1), bb (8 * i + 2), bb (8 * i + 3), bb (8 * i + 4), bb (8 * i + 5), bb (8 * i + 6), bb (8 * i + 7)))
+digit a b i (suc (suc (suc (suc (suc (suc (suc (suc r)))))))) below ba bb e = absurd omega
+
+pub word_differ : (a b : List ℕ) (i k : ℕ) → Bytes a → Bytes b → k / 8 ≡ i → byte_at a k ≢ byte_at b k
+    → word_at a i ≢ word_at b i
+word_differ a b i k ba bb block differ = λ e.
+    let place : k ≡ 8 * i + k % 8 = omega (block) in
+    differ (rw place (digit a b i (k % 8) omega ba bb e))
+
+pub tail_lt : (l : List ℕ) (from c : ℕ) → Bytes l → tail_value l from c < 256 ^ c
+unfolding tail_value
+tail_lt l from zero ba = let p : 256 ^ zero ≡ 1 = refl in omega (p)
+tail_lt l from (suc c) ba = omega (tail_lt l from c ba, ba (from + c), pow-succ' 256 c)
+
+pub tail_small : (l : List ℕ) (from c : ℕ) → Bytes l → c < 8 → tail_value l from c < 18446744073709551616
+tail_small l from c ba short =
+    let most : 256 ^ c ≤ 256 ^ 7 = pow-le-pow_right {n = 256} omega {i = c} {j = 7} omega in
+    let p : 256 ^ 7 ≡ 72057594037927936 = refl in
+    omega (tail_lt l from c ba, most, p)
+
+pub tail_same : (a b : List ℕ) (from c : ℕ) → ((k : ℕ) → from ≤ k → k < from + c → byte_at a k ≡ byte_at b k)
+    → tail_value a from c ≡ tail_value b from c
+unfolding tail_value
+tail_same a b from zero same = refl
+tail_same a b from (suc c) same =
+    rw (tail_same a b from c (λ k low high. same k low omega), same (from + c) omega omega) refl
+
+-- Одинаковые хвосты из байтов — одинаковые байты хвоста.
+pub tail_bytes : (a b : List ℕ) (from c : ℕ) → Bytes a → Bytes b → tail_value a from c ≡ tail_value b from c
+    → (k : ℕ) → from ≤ k → k < from + c → byte_at a k ≡ byte_at b k
+unfolding tail_value
+tail_bytes a b from zero ba bb e k low high = absurd omega
+tail_bytes a b from (suc c) ba bb e k low high =
+    let va = ba (from + c) in
+    let vb = bb (from + c) in
+    let last : byte_at a (from + c) ≡ byte_at b (from + c) = omega (e, va, vb) in
+    let rest : tail_value a from c ≡ tail_value b from c = omega (e, va, vb) in
+    elim (eq-or-lt_of_le {n = k} {m = from + c} omega) [
+      | inl at ↦ rw at last
+      | inr earlier ↦ tail_bytes a b from c ba bb rest k low earlier
+    ]
+
+-- ---- Правка внутри одного слова меняет сумму
+
+pub checksum_is : (l : List ℕ) (seed : ℕ) → checksum l seed
+    ≡ stir (run (scramble (bit_xor seed (length l))) (word_at l) (length l / 8)) (tail_value l (8 * (length l / 8)) (length l % 8))
+checksum_is l seed = refl
+
+pub detects : (a b : List ℕ) (seed k : ℕ) → Bytes a → Bytes b → length a ≡ length b
+    → ((j : ℕ) → j / 8 ≢ k / 8 → byte_at a j ≡ byte_at b j) → k < length a → byte_at a k ≢ byte_at b k
+    → checksum a seed ≢ checksum b seed
+detects a b seed k ba bb len same inside differ =
+    let n = length a in
+    let m = n / 8 in
+    let s = scramble (bit_xor seed n) in
+    let hs = scramble_lt (bit_xor seed n) in
+    let ra = run s (word_at a) m in
+    let rb = run s (word_at b) m in
+    let ta = tail_value a (8 * m) (n % 8) in
+    let tb = tail_value b (8 * m) (n % 8) in
+    let ca : checksum a seed ≡ stir ra ta = checksum_is a seed in
+    let cb : checksum b seed ≡ stir rb tb = checksum_is b seed ∙ rw len refl in
+    let hra = run_lt s (word_at a) m hs in
+    let hrb = run_lt s (word_at b) m hs in
+    let hta = tail_small a (8 * m) (n % 8) ba omega in
+    let htb = tail_small b (8 * m) (n % 8) bb omega in
+    elim (eq-or-lt_of_le {n = k / 8} {m = m} omega) [
+      | inl last ↦ λ e.
+          let words : ra ≡ rb = run_same s (word_at a) (word_at b) m
+              (λ j lower. word_same a b j (k / 8) same (λ at. omega (at, lower, last))) in
+          let tails : ta ≡ tb = stir_right rb ta tb hrb hta htb (ap (λ r. stir r ta) (sym words) ∙ sym ca ∙ e ∙ cb) in
+          differ (tail_bytes a b (8 * m) (n % 8) ba bb tails k omega omega)
+      | inr earlier ↦ λ e.
+          let tails : ta ≡ tb = tail_same a b (8 * m) (n % 8)
+              (λ j low high. same j (λ at. omega (at, low, high, earlier))) in
+          run_differ s (word_at a) (word_at b) (k / 8) m hs (λ j. word_lt a j ba) (λ j. word_lt b j bb)
+            (λ j other. word_same a b j (k / 8) same other) earlier
+            (word_differ a b (k / 8) k ba bb refl differ)
+            (stir_left ra rb ta hra hrb hta (sym ca ∙ e ∙ cb ∙ ap (λ t. stir rb t) (sym tails)))
+    ]
+
+-- Числа среза `u8` — байты.
+pub byte_bound : (l : List ℕ) (j : ℕ) → ((i v : ℕ) → get_elem? l i ≡ Some v → v < 2 ^ 8) → byte_at l j < 256
+byte_bound [] j h = grind
+byte_bound (x ∷ xs) zero h = grind (h zero x refl)
+byte_bound (x ∷ xs) (suc j) h = byte_bound xs j (λ i v found. h (suc i) v found)

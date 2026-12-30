@@ -1,0 +1,77 @@
+-- Ряды маски: что даёт шаг по звёздочке и по знаку, который забирает один знак текста, и с чего ряды начинаются.
+from Rattle.ci_proved.specs use fit, glob, glob_at, upto
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use Bool, List, Option, Some, [], eqb, false, true, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌, ◌||◌, ◌&&◌, ◌++◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next
+from native.List use drop, drop_of_length-le, get_elem?, length, replicate
+from std.Path use ap, refl, sym, ◌∙◌
+
+-- Знак `i` маски — звёздочка: что от него и дальше она совпадает с текстом от места `x`, значит, совпадает остаток маски
+-- с того же места или звёздочка забирает ещё один знак.
+pub star_step : (stars : List Bool) (rows : List (List Bool)) (n i x : ℕ) → get_elem? stars i ≡ Some true → x < n
+    → glob_at stars rows n i x ≡ (glob_at stars rows n (suc i) x || glob_at stars rows n i (suc x))
+unfolding glob upto
+star_step stars rows n i x found below =
+    let next : i + 1 ≡ suc i = omega in
+    let split : drop i stars ≡ true ∷ drop (suc i) stars = drop_next stars i found ∙ ap (λ m. true ∷ drop m stars) next in
+    let k : n - x ≡ suc (n - suc x) = omega in
+    ap (λ s. glob s rows n i (n - x)) split
+      ∙ ap (λ m. glob (true ∷ drop (suc i) stars) rows n i m) k
+      ∙ sym (ap (λ m. glob (drop (suc i) stars) rows n (suc i) m || glob (drop i stars) rows n i (n - suc x)) k
+        ∙ ap (λ s. glob (drop (suc i) stars) rows n (suc i) (suc (n - suc x)) || glob s rows n i (n - suc x)) split)
+
+-- У конца текста звёздочке нечего забрать.
+pub star_last : (stars : List Bool) (rows : List (List Bool)) (n i : ℕ) → get_elem? stars i ≡ Some true
+    → glob_at stars rows n i n ≡ glob_at stars rows n (suc i) n
+unfolding glob upto
+star_last stars rows n i found =
+    let next : i + 1 ≡ suc i = omega in
+    let split : drop i stars ≡ true ∷ drop (suc i) stars = drop_next stars i found ∙ ap (λ m. true ∷ drop m stars) next in
+    let z : n - n ≡ 0 = omega in
+    ap (λ s. glob s rows n i (n - n)) split
+      ∙ ap (λ m. glob (true ∷ drop (suc i) stars) rows n i m) z
+      ∙ sym (ap (λ m. glob (drop (suc i) stars) rows n (suc i) m) z)
+
+-- Знак `i` забирает один знак текста: тот должен ему подходить, и дальше совпадает остаток маски.
+pub one_step : (stars : List Bool) (rows : List (List Bool)) (n i x : ℕ) → get_elem? stars i ≡ Some false → x < n
+    → glob_at stars rows n i x ≡ (fit rows i x && glob_at stars rows n (suc i) (suc x))
+unfolding glob
+one_step stars rows n i x found below =
+    let next : i + 1 ≡ suc i = omega in
+    let split : drop i stars ≡ false ∷ drop (suc i) stars = drop_next stars i found ∙ ap (λ m. false ∷ drop m stars) next in
+    let k : n - x ≡ suc (n - suc x) = omega in
+    let back : n - suc (n - suc x) ≡ x = omega in
+    ap (λ s. glob s rows n i (n - x)) split
+      ∙ ap (λ m. glob (false ∷ drop (suc i) stars) rows n i m) k
+      ∙ ap (λ y. fit rows i y && glob (drop (suc i) stars) rows n (suc i) (n - suc x)) back
+
+-- У конца текста такому знаку нечего забрать.
+pub one_last : (stars : List Bool) (rows : List (List Bool)) (n i : ℕ) → get_elem? stars i ≡ Some false
+    → glob_at stars rows n i n ≡ false
+unfolding glob
+one_last stars rows n i found =
+    let next : i + 1 ≡ suc i = omega in
+    let split : drop i stars ≡ false ∷ drop (suc i) stars = drop_next stars i found ∙ ap (λ m. false ∷ drop m stars) next in
+    let z : n - n ≡ 0 = omega in
+    ap (λ s. glob s rows n i (n - n)) split ∙ ap (λ m. glob (false ∷ drop (suc i) stars) rows n i m) z
+
+-- Пустая маска совпадает только с концом текста.
+pub glob_end : (stars : List Bool) (rows : List (List Bool)) (n x : ℕ)
+    → glob_at stars rows n (length stars) x ≡ eqb (n - x) 0
+unfolding glob
+glob_end stars rows n x =
+    ap (λ s. glob s rows n (length stars) (n - x)) (drop_of_length-le stars (omega))
+
+-- Первый ряд: на месте `x` до конца текста — ложь, в конце — истина.
+pub first_row : (n x : ℕ) → x ≤ n → get_elem? (replicate n false ++ [ true ]) x ≡ Some (eqb (n - x) 0)
+unfolding replicate
+first_row zero zero _ = refl
+first_row zero (suc x) le = absurd (omega le)
+first_row (suc n) zero _ = grind
+first_row (suc n) (suc x) le = grind (first_row n x (omega le))
+
+-- Ещё одно ложное место в конце.
+pub rep_snoc : (k : ℕ) → replicate k false ++ [ false ] ≡ replicate (suc k) false
+unfolding replicate
+rep_snoc zero = refl
+rep_snoc (suc k) = ap (λ l. false ∷ l) (rep_snoc k)

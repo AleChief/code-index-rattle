@@ -1,0 +1,11 @@
+[package]
+name = "gen"
+version = "0.0.0"
+edition = "2024"
+default-run = "gen"
+[workspace]
+[dependencies]
+regex-syntax = "=0.8.11"
+regex-automata = "=0.4.18"
+regex = "=1.13.1"
+unicode-normalization = "=0.1.26"

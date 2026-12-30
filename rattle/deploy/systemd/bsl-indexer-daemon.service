@@ -1,0 +1,31 @@
+# Демон порта. Порядок установки - в README.md рядом.
+[Unit]
+Description=code-index: демон, который держит индексы готовыми
+After=network.target
+
+[Service]
+Type=simple
+User=code-index
+Group=code-index
+Environment=CODE_INDEX_HOME=/var/lib/code-index
+# Индексы лежат здесь, а не рядом с исходниками: репозитории службе нужны только для чтения.
+Environment=CODE_INDEX_DATA_DIR=/var/lib/code-index/indexes
+ExecStart=/usr/local/bin/bsl-indexer daemon run
+Restart=on-failure
+RestartSec=5s
+# Файлы индекса заменяются целиком, поэтому SIGTERM посреди записи им не вредит, и ждать нечего.
+TimeoutStopSec=10s
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+StateDirectory=code-index
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,77 @@
+== judge: пропущенная обязательная строка берётся по умолчанию
+        if kind == 0 {
+            return 4;
+        }
+        return 1;
+    }
+    if got == 1 {
+->
+        return 1;
+    }
+    if got == 1 {
+== judge: null в обязательной строке принимается
+        if kind == 0 || kind == 5 {
+            return 2;
+        }
+->
+        if kind == 5 {
+            return 2;
+        }
+== judge: значение не того вида берётся по умолчанию
+    if got != declared(kind) {
+        return 2;
+    }
+->
+    if got != declared(kind) {
+        return 1;
+    }
+== judge: отрицательное число принимается
+    if kind == 2 && negative {
+        return 3;
+    }
+->
+    if kind == 3 && negative {
+        return 3;
+    }
+== judge: дробное число принимается вместо целого
+    if got != declared(kind) {
+->
+    if got != declared(kind) && !(got == 4 && kind == 3) {
+== judge: целое ждут вместо строки
+    if kind <= 1 {
+        5
+->
+    if kind <= 1 {
+        3
+== judge: верное значение отклоняется
+    if kind == 2 && negative {
+->
+    if kind == 2 && !negative {
+== listed: находит место раньше нужного
+        if allowed[at] == value {
+            return Some(at);
+        }
+->
+        if allowed[at] == value {
+            return Some(0);
+        }
+== listed: не смотрит последнее место
+    while at < allowed.len() {
+->
+    while at + 1 < allowed.len() {
+== listed: принимает первое значение без сравнения
+        if allowed[at] == value {
+->
+        if allowed[at] == value || at == 0 {
+== listed: ищет только с первого места
+        at += 1;
+    }
+    None
+->
+        at += 2;
+    }
+    None
+== listed: не находит то, что есть
+            return Some(at);
+->
+            return None;

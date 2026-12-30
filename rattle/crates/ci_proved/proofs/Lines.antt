@@ -1,0 +1,131 @@
+-- Свойства начал строк.
+from Rattle.ci_proved.specs use line, newlines, starts, starts_in
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌<◌, ◌≤◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use take_next
+from RattleGenerated.Prelude use Option, Some
+from native.Bool use eqb
+from native.List use get_elem?, length, length-take_of_le, take
+from std.Bool use Bool, cond, false, true
+from std.List use List, [], append-nil, ◌++◌, ◌∷◌
+from std.Logic use ◌≢◌
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+
+-- Ещё один прочитанный байт добавляет к началам строк не больше одного.
+one_more : (before : ℕ) (bytes : List ℕ) (byte : ℕ)
+    → starts_in before (bytes ++ [ byte ])
+      ≡ starts_in before bytes ++ cond (eqb byte 10) [ suc (before + length bytes) ] []
+unfolding starts_in
+one_more before [] byte = by_test (eqb byte 10)
+  where
+    by_test : (b : Bool) → cond b [ suc before ] [] ≡ cond b [ suc (before + 0) ] []
+    by_test true = ap (λ n. [ n ]) omega
+    by_test false = refl
+one_more before (x ∷ bytes) byte =
+    let place : suc (suc before + length bytes) ≡ suc (before + suc (length bytes)) = omega in
+    let later = one_more (suc before) bytes byte
+        ∙ ap (λ n. starts_in (suc before) bytes ++ cond (eqb byte 10) [ n ] []) place in
+    by_test (eqb x 10) later
+  where
+    by_test : (b : Bool) {long short added : List ℕ} → long ≡ short ++ added
+        → cond b (suc before ∷ long) long ≡ cond b (suc before ∷ short) short ++ added
+    by_test true e = ap (λ l. suc before ∷ l) e
+    by_test false e = e
+
+starts_next : (source : List ℕ) (at byte : ℕ) → get_elem? source at ≡ Some byte → at < length source
+    → starts (take (at + 1) source) ≡ starts (take at source) ++ cond (eqb byte 10) [ at + 1 ] []
+starts_next source at byte is inside =
+    let one = one_more 0 (take at source) byte in
+    let place : suc (0 + length (take at source)) ≡ at + 1 = omega (length-take_of_le at source omega) in
+    ap starts (take_next source at is) ∙ ap (λ l. 0 ∷ l) one
+      ∙ ap (λ n. starts (take at source) ++ cond (eqb byte 10) [ n ] []) place
+
+pub starts_none : starts [] ≡ [ 0 ]
+unfolding starts_in
+starts_none = refl
+
+pub starts_found : (source : List ℕ) (at byte : ℕ) → get_elem? source at ≡ Some byte → at < length source
+    → byte ≡ 10 → starts (take (at + 1) source) ≡ starts (take at source) ++ [ at + 1 ]
+starts_found source at byte is inside same =
+    let test : eqb byte 10 ≡ true = grind in
+    starts_next source at byte is inside
+      ∙ ap (λ b. starts (take at source) ++ cond b [ at + 1 ] []) test
+
+pub starts_same : (source : List ℕ) (at byte : ℕ) → get_elem? source at ≡ Some byte → at < length source
+    → byte ≢ 10 → starts (take (at + 1) source) ≡ starts (take at source)
+starts_same source at byte is inside other =
+    let test : eqb byte 10 ≡ false = grind in
+    starts_next source at byte is inside
+      ∙ ap (λ b. starts (take at source) ++ cond b [ at + 1 ] []) test ∙ append-nil (starts (take at source))
+
+-- Начал строк после нулевого столько же, сколько переводов строки.
+as_many : (before : ℕ) (bytes : List ℕ) → length (starts_in before bytes) ≡ newlines bytes
+unfolding starts_in newlines
+as_many before [] = refl
+as_many before (byte ∷ bytes) = by_test (eqb byte 10) (as_many (suc before) bytes)
+  where
+    by_test : (b : Bool) {first : ℕ} {later : List ℕ} {count : ℕ} → length later ≡ count
+        → length (cond b (first ∷ later) later) ≡ cond b (suc count) count
+    by_test true e = ap suc e
+    by_test false e = e
+
+fewer : (offset : ℕ) (bytes : List ℕ) → newlines (take offset bytes) ≤ newlines bytes
+unfolding newlines
+fewer zero bytes = omega
+fewer (suc offset) [] = omega
+fewer (suc offset) (byte ∷ bytes) = by_test (eqb byte 10) (fewer offset bytes)
+  where
+    by_test : (b : Bool) {n m : ℕ} → n ≤ m → cond b (suc n) n ≤ cond b (suc m) m
+    by_test true e = omega
+    by_test false e = e
+
+pub line_inside : (source : List ℕ) (offset : ℕ) → line source offset ≤ length (starts source)
+line_inside source offset = omega (as_many 0 source, fewer offset source)
+
+-- Каждое начало строки дальше того места, с которого искали.
+start_after : (before : ℕ) (bytes : List ℕ) (i x : ℕ) → get_elem? (starts_in before bytes) i ≡ Some x → before < x
+unfolding starts_in
+start_after before [] i x is = absurd grind
+start_after before (byte ∷ bytes) i x is =
+    by_test (eqb byte 10) (λ j there. start_after (suc before) bytes j x there) i is
+  where
+    by_test : (b : Bool) → ((j : ℕ) → get_elem? (starts_in (suc before) bytes) j ≡ Some x → suc before < x)
+        → (i : ℕ)
+        → get_elem? (cond b (suc before ∷ starts_in (suc before) bytes) (starts_in (suc before) bytes)) i ≡ Some x
+        → before < x
+    by_test true _ zero is = let same : suc before ≡ x = grind in omega
+    by_test true later (suc i) is = omega (later i is)
+    by_test false later i is = omega (later i is)
+
+-- Начало строки номер `i` не дальше `offset`, если и только если переводов строки до `offset` больше `i`.
+start_test : (before offset : ℕ) (bytes : List ℕ) (i x : ℕ)
+    → get_elem? (starts_in before bytes) i ≡ Some x
+    → (x ≤ before + offset → suc i ≤ newlines (take offset bytes))
+      × (before + offset < x → newlines (take offset bytes) ≤ i)
+unfolding starts_in newlines
+start_test before offset [] i x is = absurd grind
+start_test before zero (byte ∷ bytes) i x is =
+    let after = start_after before (byte ∷ bytes) i x is in ((λ near. absurd omega), λ _. omega)
+start_test before (suc offset) (byte ∷ bytes) i x is =
+    by_test (eqb byte 10) (λ j there. start_test (suc before) offset bytes j x there) i is
+  where
+    by_test : (b : Bool)
+        → ((j : ℕ) → get_elem? (starts_in (suc before) bytes) j ≡ Some x
+          → (x ≤ suc before + offset → suc j ≤ newlines (take offset bytes))
+            × (suc before + offset < x → newlines (take offset bytes) ≤ j))
+        → (i : ℕ)
+        → get_elem? (cond b (suc before ∷ starts_in (suc before) bytes) (starts_in (suc before) bytes)) i ≡ Some x
+        → (x ≤ before + suc offset
+            → suc i ≤ cond b (suc (newlines (take offset bytes))) (newlines (take offset bytes)))
+          × (before + suc offset < x
+            → cond b (suc (newlines (take offset bytes))) (newlines (take offset bytes)) ≤ i)
+    by_test true _ zero is = let same : suc before ≡ x = grind in ((λ _. omega), λ far. absurd omega)
+    by_test true later (suc i) is =
+        ((λ near. omega ((later i is).0 omega)), λ far. omega ((later i is).1 omega))
+    by_test false later i is = ((λ near. (later i is).0 omega), λ far. (later i is).1 omega)
+
+pub line_test : (source : List ℕ) (offset i x : ℕ) → get_elem? (starts source) i ≡ Some x
+    → (x ≤ offset → suc i ≤ line source offset) × (offset < x → line source offset ≤ i)
+line_test source offset zero x is = let same : 0 ≡ x = grind in ((λ _. omega), λ far. absurd omega)
+line_test source offset (suc i) x is =
+    let later = start_test 0 offset source i x is in
+    ((λ near. omega (later.0 omega)), λ far. omega (later.1 omega))

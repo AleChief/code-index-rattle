@@ -1,0 +1,10 @@
+[package]
+name = "load"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[dependencies]
+ci_http = { path = "../../crates/ci_http" }
+[profile.release]
+overflow-checks = true
+panic = "abort"

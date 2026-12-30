@@ -1,0 +1,63 @@
+F init | Foo.init | 21-21 | (a: Int, _ b: String, c d: Int...) | - | /** doc multi */ | - | - | - | 979d421d8c42
+F init | Foo.init | 23-23 | - | - | - | - | - | - | b665559814f3
+F deinit | Foo.deinit | 24-24 | - | - | - | - | - | - | 1945413d9b62
+F bar | Foo.bar | 28-28 | (_ x: U, y: Int) | [String: Int]? | /// f doc\n/// f doc2 | - | - | - | 00925b31ab58
+F cf | Foo.cf | 29-29 | - | - | - | - | - | - | 5b354186b87b
+F == | Foo.== | 30-30 | (l: Foo, r: Foo) | Bool | - | - | - | - | 0432f61c2815
+F m | E.m | 32-32 | - | - | - | - | - | - | 6ba7bce721c2
+F nested | Foo.nested | 34-34 | - | - | - | - | - | - | 5ebb7ad55049
+F inner | Foo.inner | 34-34 | - | - | - | - | - | - | 30e6dce31862
+F lf | L.lf | 34-34 | - | - | - | - | - | - | 45831c4f0462
+F attr | Foo.attr | 35-35 | - | some View | - | - | - | - | 36335ae3319f
+F tup | Foo.tup | 36-36 | - | (Int, String) | - | - | - | - | d82c92d84aa5
+F clo | Foo.clo | 37-37 | - | (Int) -> Void | - | - | - | - | 78017ef7d2ef
+F pf | Pr.pf | 39-39 | (a: Int) | Int | - | - | - | - | f705d21ca017
+F init | Pr.init | 39-39 | (x: Int) | - | - | - | - | - | 9e8d115d7593
+F sf | Pr.sf | 39-39 | - | - | - | - | - | - | ffbf1f94e99e
+F ext | Foo.Bar.ext | 40-40 | - | - | - | - | - | - | 9f977ecd0854
+F af | Act.af | 42-42 | - | - | - | - | - | - | e2f3aaf8e55e
+F top | - | 44-44 | (_ a: Int) | - | - | - | - | - | afde0df91914
+C Foo | 10-38 | Base<T>, P1, Sendable | /// Doc b | b11640abf6e9
+C E | 32-32 | String, Codable | - | 4972f9356fd1
+C S | 33-33 | - | - | fd9cc7b4376f
+C L | 34-34 | - | - | 168936c16e2c
+C Pr | 39-39 | A, B | - | 7f4d298c8af8
+C Foo.Bar | 40-40 | Q | - | 0b841fd576a9
+C Array | 41-41 | - | - | a3370ad468a6
+C Act | 42-42 | - | - | 34cb828c1af4
+C I | 43-43 | - | - | 15c82d7fa2ea
+C St | 53-53 | - | - | 3c1babcb7d27
+I Foundation | - | - | import | 2
+I Foundation.URL | - | - | import | 3
+I A.B | - | - | import | 4
+I C | - | - | import | 5
+V x | 5 | 45
+V y | k(15) | 46
+V (p, q) | k(16) | 47
+V z | - | 48
+V cl | { (a: Int) in k(18) } | 49
+V str | "a \\(k(19)) b" | 50
+V w | 1 | 51
+L <module> > k : 13
+L <module> > k : 14
+L <module> > k : 14
+L <module> > Foo : 15
+L <module> > k : 16
+L <module> > k : 17
+L <module> > k : 18
+L <module> > k : 18
+L <module> > k : 19
+L init > init : 21
+L init > k : 21
+L init > init : 23
+L deinit > k : 24
+L bar > k : 28
+L <module> > k : 31
+L inner > k : 34
+L attr > V : 35
+L <module> > k : 46
+L <module> > k : 47
+L <module> > k : 48
+L <module> > k : 49
+L <module> > k : 50
+N 53

@@ -1,0 +1,3 @@
+build --incompatible_strict_action_env
+build --keep_going
+try-import %workspace%/user.bazelrc

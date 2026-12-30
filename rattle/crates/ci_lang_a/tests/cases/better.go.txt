@@ -1,0 +1,255 @@
+// Пакет.
+package main
+
+import "fmt"
+
+import (
+	_ "embed"
+	. "math"
+	js "encoding/json" // хвост
+)
+
+// Глобальная константа.
+const One, Two = 1, 2
+const (
+	A = iota
+	B
+)
+
+var Out = make(map[string]int)
+var typed int = conv(1)
+var (
+	grouped = call(1)
+)
+
+// Generic — обобщённый тип.
+type Generic[K comparable, V any] struct {
+	Embedded
+	field map[K]func(V) error `json:"f"`
+}
+
+type (
+	// Alias — псевдоним.
+	Alias = Generic[int, string]
+	Num   interface{ ~int | ~float64 }
+	Fn    func(a, b int) (err error)
+)
+
+/* Блочный. */
+func (g *Generic[K, V]) Put(k K, vs ...V) (n int, err error) {
+	defer func() { recover() }()
+	go worker(k, func(x int) int { return x + inner(x) })
+	switch v := any(k).(type) {
+	case int, []string:
+		use(v)
+	default:
+		panic("x")
+	}
+	for i, x := range list(1) {
+		g.m().n(i)(x)
+	}
+	if v, ok := get(1); ok && v.done() {
+		return len(vs), nil
+	}
+	select {
+	case x := <-recv(1):
+		_ = x
+	case out <- send(2):
+	}
+	var local = local(1)
+	arr := [...]int{f(1), 2}
+	m := map[string]T{"a": {g1(1)}, "b": T{g2(2)}}
+	_ = Max[int, string](1, 2)
+	_ = Max[int](1, 2)
+	_ = Conv[int](1)
+	_ = []byte("x")
+	_ = (*T)(nil)
+	_ = (func())(nil)
+	s := `raw "(call(1)`
+	r := '('
+label:
+	for {
+		break label
+	}
+	return
+}
+
+func (Value) NoName() {}
+func Plain[T any](t T) T { return struct{ a T }{t}.a }
+func Multi(
+	a int,
+) (
+	b int,
+) {
+	return id(a)
+}
+----
+package main
+
+import "C"
+import . "fmt"
+import (
+	_ "a/b" // c
+	x `r/s`
+)
+
+// d1
+
+/* d2 */
+// d3
+func F[T any](a, b int) (c string, err error) {
+	x := foo(1)
+	y = bar[int](2)
+	z = bar[int, string](3)
+	w = bar[0](4)
+	w = bar[i](4)
+	w = p.bar[i](4)
+	w = p.bar[p.T](4)
+	w = p.bar[*T](4)
+	w = p.bar[[]T](4)
+	w = bar[i].foo(4)
+	w = T[int]{a: 1}.foo(4)
+	(*T)(5)
+	(T)(6)
+	(p.T)(6)
+	[]byte(f(7))
+	func(a int) int { return g(8) }(9)
+	x.(T)(10)
+	x.(T).f(11)
+	new(T).f(12)
+	make([]int, h(13)).f(14)
+	if x := q(15); q(16) { q(17) }
+	switch v := q(18).(type) { case int, *T: q(19) }
+	for i, x := range q(20) { x() }
+	var t [q(21)]int
+	return q(22)
+}
+----
+package main
+
+func F() {
+	bar[int]()
+	bar[int](2, 3)
+	bar[i]()
+	bar[0]()
+	bar[i](2, 3)
+	bar[i+1](2, 3)
+	bar[i+1]()
+	bar[int, T]()
+	bar[int, T](2, 3)
+	p.bar[int]()
+	p.bar[i](2, 3)
+	p.bar[*T](2, 3)
+	p.bar[a.b](2, 3)
+	p.bar[a.b.c](2, 3)
+	p.bar[f(1)](2, 3)
+	p.q.bar[int](2)
+	p.q.bar[int](2, 3)
+	p.q.bar[int]()
+	p.q.bar[i]()
+	bar[int](xs...)
+	bar[int](x, )
+	bar[int](func() { g(1) })
+	f(1)[i](2)
+	f(1)[i]()
+	f(1).g[i]()
+	bar[i][j]()
+	bar[i][j](1)
+	bar["a"]()
+	bar[(i)]()
+	bar[[]int]()
+	bar[map[string]int](1, 2)
+	bar[func(int) string](1, 2)
+	bar[T[int]](1, 2)
+	bar[a[0]](1, 2)
+	bar[a[i]](1, 2)
+	bar[&a](1, 2)
+	bar[-1](1, 2)
+	bar[i](T{1})
+	bar[struct{}](1,2)
+	bar[interface{}](1,2)
+}
+----
+package a
+func a() {
+( /* c */ f1)(1)
+(f2 /* c */ )(1)
+( /* c */ a.f3)(1)
+( /*c*/ (f4))(1)
+f5 /*c*/ (1)
+a. /*c*/ f6(1)
+a /*c*/ .f7(1)
+T[ /*c*/ int](1)
+T /*c*/ [int](2)
+T2[int, /*c*/ int](1)
+T3[int](1, /*c*/ )
+T4[int]( /*c*/ )
+( /*c*/ *T5)(1)
+f8(1 /*c*/ ...)
+}
+----
+package a
+func f()
+func (Server[T]) g()
+func (s *Server[T]) h() {}
+func (s Server[T]) i() {}
+func (s *pkg.T) j() {}
+----
+package main
+
+var top = inVar()
+
+var (
+	grouped = inGroup()
+	a, b = first(), second(third())
+)
+
+const size = len("abc")
+
+var handler = func(x int) int {
+	y := inLiteral(x)
+	return y
+}
+
+func main() {
+	x := inShort()
+	if err := inIf(); err != nil {
+		_ = x
+	}
+	if v, ok := m[key(1)]; ok && check(v) {
+	}
+	for i, j := start(), stop(); i < j; i++ {
+	}
+	switch t := kind(x).(type) {
+	case int:
+		z := t
+		_ = z
+	}
+	list := []Item{{Name: name(1)}, build(2)}
+	ch <- <-source()
+	f := func() {
+		var inner = inClosure()
+		_ = inner
+	}
+	f()
+}
+----
+package main
+
+var top = inVar()
+
+var (
+	grouped = inGroup()
+)
+
+func main() {
+	x := inShort()
+	if err := inIf(); err != nil {
+		_ = x
+	}
+	f := func() {
+		var inner = inClosure()
+		_ = inner
+	}
+	f()
+}

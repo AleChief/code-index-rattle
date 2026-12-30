@@ -1,0 +1,215 @@
+using
+#region x
+System.A
+#endregion
+;
+using A.B
+#region y
+;
+class A { }
+=>
+C A | 9-9 | - | - | 866b7ef8374c
+I System.A | - | - | using | 1
+I A.B | - | - | using | 6
+N 9
+---
+class A {
+    int F(object a) {
+        switch (k) {
+            case 1:
+#if HAVE_OFFSET
+                if (a is D d) {
+#else
+                    D d = (D)a;
+#endif
+                    return G(d);
+#if HAVE_OFFSET // так же
+                }
+                else {
+                    return H(d);
+                }
+#endif
+            default:
+                return 0;
+        }
+    }
+    int M() { return N(); }
+}
+=>
+F F | A.F | 2-20 | (object a) | int | - | - | - | - | 7b2815be075b
+F M | A.M | 21-21 | () | int | - | - | - | - | a71eb864c74c
+C A | 1-22 | - | - | 1061da868a38
+L F > G : 10
+L F > H : 14
+L M > N : 21
+N 22
+---
+class A { void f() { var a = b?.or(1) + (A)c?.or(2); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | 1c5b7002b4d8
+C A | 1-1 | - | - | 9d37b6985b12
+L f > or : 1
+L f > or : 1
+N 1
+---
+class A { void f() { var a = b?.or ?? c?.d(2); } }
+=>
+F f | A.f | 1-1 | () | void | - | - | - | - | d7020c013609
+C A | 1-1 | - | - | cd01d6919931
+L f > d : 1
+N 1
+---
+class A {
+  void f() {
+    a?.b();
+    a?.b(1).c(2);
+    a?.b?[1]?.c?.d<int>(1);
+    x = a ??
+      b?.c();
+    f<int>(1);
+    a.f<A<B, C[]>, D?>();
+    N.G<int>.h<T>(new G<int>(2), new N.H<T>());
+    f(a < b, c > d);
+    if (a < b && c > (d)) { }
+  }
+}
+=>
+F f | A.f | 2-13 | () | void | - | - | - | - | 4b7eae31ae91
+C A | 1-14 | - | - | ee2b96342615
+L f > b : 3
+L f > c : 4
+L f > b : 4
+L f > d : 5
+L f > c : 7
+L f > f : 8
+L f > f : 9
+L f > h : 10
+L f > f : 11
+N 14
+---
+class A : B {
+  A() : base(k(1)) { }
+  A(int a) : this(b.k(2), () => k<int>()) => k(3);
+}
+class C(int x) : D(k(x)), E { }
+=>
+F A | A.A | 2-2 | () | - | - | - | - | - | 369dc6837e06
+F A | A.A | 3-3 | (int a) | - | - | - | - | - | 44e31f4f5d0b
+C A | 1-4 | : B | - | 59b2f43b319f
+C C | 5-5 | : D(k(x)), E | - | e54eb29cdcc0
+L A > k : 2
+L A > k : 3
+L A > k : 3
+L A > k : 3
+L <module> > k : 5
+N 5
+---
+class A {
+  bool f() => x is Foo<int>(var a, var b) || x is not Foo(1, _);
+  void g() {
+    switch (x) { case P(1, var z): a(); break; case P<int>(var q) when b?.c(): break; }
+    y = x switch { P<int>(a, b) => 1, P(1) or Q(2) => k<int>() };
+  }
+  [Foo<int>(1)] T h<T>(int a) where T : new() { T loc<U>(int b) => k<U>(b); return loc<int>(1); }
+}
+=>
+F f | A.f | 2-2 | () | bool | - | - | - | - | 4a7c8165beab
+F g | A.g | 3-6 | () | void | - | - | - | - | 6532b4704bbf
+F h | A.h | 7-7 | (int a) | T | - | - | - | - | 87d7d20e75e6
+F loc | A.loc | 7-7 | (int b) | T | - | - | - | - | 72e34a7937b7
+C A | 1-8 | - | - | 86ae736881c0
+L g > a : 4
+L g > c : 4
+L g > k : 5
+L loc > k : 7
+L h > loc : 7
+N 8
+---
+class A {
+    void f() {
+        x = a.B()
+            ?? b.C()
+            ?.D().E();
+        x = a
+            + b
+            * c?.D().E();
+        x = a is B b
+            && !b.C()
+            ?.D().E();
+        x = await
+            b.C()
+            ?.D().E();
+        x = a.B()
+            ?? b.C()?[1].E();
+        x ??=
+            b?.D().E();
+        x = a? // question
+            .B().C();
+        return a
+            || b?.D().E();
+    }
+}
+=>
+F f | A.f | 2-23 | () | void | - | - | - | - | 0fc9201fdab0
+C A | 1-24 | - | - | 8d51857d526b
+L f > B : 3
+L f > E : 4
+L f > D : 4
+L f > C : 4
+L f > E : 8
+L f > D : 8
+L f > E : 10
+L f > D : 10
+L f > C : 10
+L f > E : 13
+L f > D : 13
+L f > C : 13
+L f > B : 15
+L f > E : 16
+L f > C : 16
+L f > E : 18
+L f > D : 18
+L f > C : 19
+L f > B : 19
+L f > E : 22
+L f > D : 22
+N 24
+---
+class A {
+  int f(object x) => x switch {
+    P(1) => 1,
+    P(1) or Q(2) => 2,
+    _ when g(x) => 3,
+    _ when !h(1) => k(4)
+  };
+}
+=>
+F f | A.f | 2-7 | (object x) | int | - | - | - | - | 1e631fc41ea2
+C A | 1-8 | - | - | 3c0747fbb5d4
+L f > g : 5
+L f > h : 6
+L f > k : 6
+N 8
+---
+class A {
+    void M() {
+        switch (a) { case nameof(B.C): f(); break; case nameof(D) or nameof(E): g(); break; }
+        var x = a switch { nameof(B) => 1, nameof(C) or nameof(D) => 2, not nameof(E) => 3 };
+        if (a is nameof(B) || a is { F: nameof(B) }) { }
+    }
+}
+=>
+F M | A.M | 2-6 | () | void | - | - | - | - | 8d3ac7c423e4
+C A | 1-7 | - | - | 32101daf889e
+L M > nameof : 3
+L M > f : 3
+L M > nameof : 3
+L M > nameof : 3
+L M > g : 3
+L M > nameof : 4
+L M > nameof : 4
+L M > nameof : 4
+L M > nameof : 4
+L M > nameof : 5
+L M > nameof : 5
+N 7

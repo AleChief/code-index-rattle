@@ -1,0 +1,45 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary", "rattle_library")
+
+rattle_library(
+    name = "ci_guard",
+    const_eval = True,
+    srcs = glob(
+        ["src/**"],
+        exclude = ["src/main.rs"],
+    ),
+    visibility = ["//visibility:public"],
+    deps = [
+        "//crates/ci_base",
+        "//crates/ci_index",
+        "//crates/ci_json",
+        "//crates/ci_toml",
+        "@rattle//library/std",
+    ],
+)
+
+# Имя крейта в Rattle — идентификатор, дефисов в нём быть не может. При установке
+# файл переименовывают в code-index-guard: так он называется у оригинала.
+rattle_binary(
+    name = "code_index_guard",
+    const_eval = True,
+    srcs = ["src/main.rs"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":ci_guard",
+        "@rattle//library/std",
+    ],
+)
+
+# Выпускная сборка: та же программа, все крейты оптимизируются вместе.
+rattle_binary(
+    name = "code_index_guard.o3",
+    const_eval = True,
+    srcs = ["src/main.rs"],
+    o3 = True,
+    visibility = ["//visibility:public"],
+    whole_program = True,
+    deps = [
+        ":ci_guard",
+        "@rattle//library/std",
+    ],
+)

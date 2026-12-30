@@ -1,0 +1,128 @@
+== cut: обрезанный список без отметки
+    if keep < len {
+        (keep, true)
+    } else {
+        (len, false)
+    }
+}
+
+/// Список из `len` записей укорачивают вдвое
+->
+    if keep < len {
+        (keep, false)
+    } else {
+        (len, false)
+    }
+}
+
+/// Список из `len` записей укорачивают вдвое
+== cut: отметка на полном списке
+    if keep < len {
+        (keep, true)
+    } else {
+        (len, false)
+    }
+}
+
+/// Список из `len` записей укорачивают вдвое
+->
+    if keep < len {
+        (keep, true)
+    } else {
+        (len, true)
+    }
+}
+
+/// Список из `len` записей укорачивают вдвое
+== cut: на границе список полный, а отметка стоит
+pub fn cut(len: usize, keep: usize) -> (usize, bool)
+    ensures exact { result ≡ (min keep len, ltb keep len) }
+    ensures marked { (result.1 ≡ true → result.0 < len) × (result.1 ≡ false → result.0 ≡ len) }
+{
+    if keep < len {
+->
+pub fn cut(len: usize, keep: usize) -> (usize, bool)
+    ensures exact { result ≡ (min keep len, ltb keep len) }
+    ensures marked { (result.1 ≡ true → result.0 < len) × (result.1 ≡ false → result.0 ≡ len) }
+{
+    if keep <= len {
+== cut: оставляет на запись меньше
+    if keep < len {
+        (keep, true)
+    } else {
+        (len, false)
+    }
+}
+
+/// Список из `len` записей укорачивают вдвое
+->
+    if keep < len {
+        (keep / 2, true)
+    } else {
+        (len, false)
+    }
+}
+
+/// Список из `len` записей укорачивают вдвое
+== cut: оставляет больше, чем было
+    if keep < len {
+        (keep, true)
+    } else {
+        (len, false)
+    }
+}
+
+/// Список из `len` записей укорачивают вдвое
+->
+    if keep < len {
+        (keep, true)
+    } else {
+        (keep, false)
+    }
+}
+
+/// Список из `len` записей укорачивают вдвое
+== halve: укороченный список без отметки
+    let keep = if half < floor { floor } else { half };
+    if keep < len {
+        (keep, true)
+->
+    let keep = if half < floor { floor } else { half };
+    if keep < len {
+        (keep, false)
+== halve: нижний предел не держится
+    let keep = if half < floor { floor } else { half };
+->
+    let keep = half;
+== halve: укорачивает сверх половины
+    let half = len / 2;
+->
+    let half = len / 3;
+== halve: полный список с отметкой
+    let keep = if half < floor { floor } else { half };
+    if keep < len {
+        (keep, true)
+    } else {
+        (len, false)
+    }
+->
+    let keep = if half < floor { floor } else { half };
+    if keep < len {
+        (keep, true)
+    } else {
+        (len, true)
+    }
+== halve: предел больше списка оставляет лишние записи
+    let keep = if half < floor { floor } else { half };
+    if keep < len {
+        (keep, true)
+    } else {
+        (len, false)
+    }
+->
+    let keep = if half < floor { floor } else { half };
+    if keep < len {
+        (keep, true)
+    } else {
+        (keep, false)
+    }

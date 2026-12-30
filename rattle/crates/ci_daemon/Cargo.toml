@@ -1,0 +1,18 @@
+[package]
+name = "ci_daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ci_base = { path = "../ci_base" }
+ci_json = { path = "../ci_json" }
+ci_config = { path = "../ci_config" }
+ci_http = { path = "../ci_http" }
+ci_memory = { path = "../ci_memory" }
+ci_index = { path = "../ci_index" }
+ci_tools = { path = "../ci_tools" }
+ci_bsl = { path = "../ci_bsl" }
+ci_bsl_base = { path = "../ci_bsl_base" }
+ci_bsl_graph = { path = "../ci_bsl_graph" }
+ci_bsl_tools = { path = "../ci_bsl_tools" }

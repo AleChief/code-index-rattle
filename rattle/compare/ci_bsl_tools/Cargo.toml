@@ -1,0 +1,18 @@
+[package]
+name = "ci_bsl_tools_reference"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[[bin]]
+name = "port"
+path = "src/main.rs"
+[dependencies]
+ci_base = { path = "../../crates/ci_base" }
+ci_bsl_base = { path = "../../crates/ci_bsl_base" }
+ci_bsl_graph = { path = "../../crates/ci_bsl_graph" }
+ci_bsl_store = { path = "../../crates/ci_bsl_store" }
+ci_bsl_tools = { path = "../../crates/ci_bsl_tools" }
+ci_json = { path = "../../crates/ci_json" }
+ci_tools = { path = "../../crates/ci_tools" }
+[profile.release]
+debug = 1

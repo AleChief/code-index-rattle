@@ -1,0 +1,23 @@
+<?php exit (h(1)); exit /* c */ (1); if ($a) exit(1); else die(2); fn() => exit(1); return exit(3); throw exit(4); @exit(1); !die(2); $a ?? exit(1); $a ? die(1) : exit(2); print exit(1); echo exit(2); Exit($b)->c(1); new exit(1); $exit(1); a\exit(1); 'exit'(1); exit(...); exit(1)(2);
+=>
+L <module> > h : 1
+L <module> > c : 1
+L <module> > $exit : 1
+L <module> > exit : 1
+N 1
+---
+<?php
+namespace\foo();
+\Foo\bar(1);
+namespace\baz(2);
+Foo\bar(3);
+function f() { return \count(namespace\g(1)) + \Exit(2); }
+=>
+F f | - | 6-6 | () | - | - | - | - | - | 0b86222d2f4d
+L <module> > foo : 2
+L <module> > bar : 3
+L <module> > baz : 4
+L <module> > bar : 5
+L f > count : 6
+L f > g : 6
+N 6

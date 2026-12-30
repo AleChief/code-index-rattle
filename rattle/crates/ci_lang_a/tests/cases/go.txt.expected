@@ -1,0 +1,114 @@
+F Put | Generic.Put | 36-72 | (k K, vs ...V) | (n int, err error) | /* Блочный. */ | - | d74a09f79c3e
+F NoName | Value.NoName | 74-74 | () | - | - | - | 4d1701701228
+F Plain | - | 75-75 | (t T) | T | - | - | 8e53c58c3486
+F Multi | - | 76-82 | (\n\ta int,\n) | (\n\tb int,\n) | - | - | 4f72cdfd4f71
+C Generic | 23-26 | - | // Generic — обобщённый тип. | b6b71be1d8cc
+C Num | 31-31 | interface | - | 9a1cad7cc0bb
+I - | fmt | - | import | 4
+I - | embed | _ | import | 7
+I - | math | . | import | 8
+I encoding | json | js | import | 9
+V One | 1 | 13
+V A | iota | 15
+V B | - | 16
+V Out | make(map[string]int) | 19
+V typed | conv(1) | 20
+L <module> > make : 19
+L <module> > conv : 20
+L Put > recover : 37
+L Put > worker : 38
+L Put > inner : 38
+L Put > any : 39
+L Put > use : 41
+L Put > panic : 43
+L Put > list : 45
+L Put > n : 46
+L Put > m : 46
+L Put > get : 48
+L Put > done : 48
+L Put > len : 49
+L Put > recv : 52
+L Put > send : 54
+L Put > local : 56
+L Put > f : 57
+L Put > g1 : 58
+L Put > g2 : 58
+L Put > Max : 59
+L Put > Max : 60
+L Put > Conv : 61
+L Multi > id : 81
+N 82
+----
+F A | - | 3-3 | () | - | // c1 | - | b6bf845ced4e
+F B | - | 5-5 | () | - | // c2 | - | ef9a569dfb39
+F C | - | 7-7 | () | - | // c3 | - | 908f54266ebc
+F D | - | 9-9 | () | - | // c4 | - | ab6a96c4c000
+F E | - | 11-11 | () | - | // c5 | - | 4bed2c4bf06e
+F F | - | 13-13 | () | - | // c6 | - | 9dc333cfae21
+F G | - | 15-15 | () | - | // c7 | - | 00caa6e3c42e
+F H | - | 17-17 | () | - | // c8 | - | 5d09e6021ac5
+F I | - | 18-18 | () | - | - | - | a2d632c70ee3
+F J | - | 19-19 | () | - | // c9 | - | 866dc669d3d3
+F K | - | 21-21 | () | - | // c10 | - | dd9286c74ca8
+F L | - | 23-23 | () | - | // c11 | - | 35f7479cf6ca
+F M | - | 25-25 | () | - | // c12 | - | 9e7d02121aff
+F N | - | 27-27 | () | - | // c13 | - | da005c4ec770
+F O | - | 29-29 | () | - | // c14 | - | b183d2e4c0f1
+F P | - | 31-31 | () | - | // c15 | - | 310d60adbadf
+F Q | - | 33-33 | () | - | // c16 | - | 9e49a3694e8b
+F R | - | 35-35 | () | - | // c17 | - | 45d1076efb9b
+F S | - | 37-37 | () | - | // c18 | - | 88341a5ac420
+F Tt | - | 39-39 | () | - | // c19 | - | a667646ba20d
+F Uu | - | 43-43 | () | - | // c20 | - | 2105631794a1
+F V | - | 44-44 | () | - | - | - | 9cdab141ea1c
+F W | - | 45-45 | () | - | // c21 | - | 313cd9b477ff
+F X | - | 47-47 | () | - | // c22 | - | 2f122826c44d
+C T | 12-12 | - | - | 0e26d6ec9995
+I - | x | - | import | 30
+V a | - | 2
+V b | f() | 4
+V c | 1 | 6
+V d | x | 8
+V e | "s" | 10
+V g | T{} | 16
+V k | 1 | 20
+V l | a.b | 22
+V m | func() {} | 24
+V n | - | 26
+V o | - | 28
+V q | nil | 32
+V r | x + 1.5 | 34
+V s | - | 36
+V t | 'c' | 38
+V x | 1 | 41
+L <module> > f : 4
+N 47
+----
+F f | - | 4-4 | () | - | // хвост | - | 73d166c9a554
+F g | - | 9-9 | () | - | // док\n// ещё | - | 9546d05b5d37
+V x | 1 | 3
+N 9
+----
+F f | - | 4-6 | () | - | // Док.\r | - | d6c568d45635
+L f > g : 5
+N 6
+----
+F f | - | 1-1 | () | - | - | - | 2dcbaa35c0ba
+L f > a : 1
+L f > b : 1
+L f > c : 1
+L f > d : 1
+L f > e : 1
+L f > f : 1
+L f > g : 1
+N 1
+----
+F f | - | 3-9 | () | - | - | - | 4139795b7d31
+L f > len : 4
+L f > f : 5
+L f > g : 6
+L f > h : 7
+L f > a : 8
+L f > b : 8
+L f > c : 8
+N 9

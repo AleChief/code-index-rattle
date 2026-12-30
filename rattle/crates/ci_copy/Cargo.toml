@@ -1,0 +1,17 @@
+[package]
+name = "ci_copy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ci_base = { path = "../ci_base" }
+ci_daemon = { path = "../ci_daemon" }
+ci_git = { path = "../ci_git" }
+ci_index = { path = "../ci_index" }
+ci_json = { path = "../ci_json" }
+ci_signal = { path = "../ci_signal" }
+ci_toml = { path = "../ci_toml" }
+
+[dev-dependencies]
+ci_config = { path = "../ci_config" }

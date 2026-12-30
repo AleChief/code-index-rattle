@@ -1,0 +1,17 @@
+[package]
+name = "ci_git"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ci_base = { path = "../ci_base" }
+ci_bsl_base = { path = "../ci_bsl_base" }
+ci_index = { path = "../ci_index" }
+ci_json = { path = "../ci_json" }
+ci_proved = { path = "../ci_proved" }
+ci_lang_a = { path = "../ci_lang_a" }
+ci_lang_b = { path = "../ci_lang_b" }
+ci_lang_c = { path = "../ci_lang_c" }
+ci_match = { path = "../ci_match" }
+ci_tools = { path = "../ci_tools" }

@@ -1,0 +1,185 @@
+F outer | - | 22-33 | (a, b: int = 1, *args, **kw) | Dict[str, int] | """Документация.""" | - | 68dc4e2215ce
+F inner | - | 25-25 | () | - | - | - | c813549c3ceb
+F method | Local.method | 29-29 | (self) | - | - | - | d1bbc5e98ae5
+F prop | Child.prop | 46-51 | (self) | - | 'док' 'склейка' | async | 35d6be5b7d76
+F one | Child.one | 54-54 | () | - | - | - | 29529313584c
+F conditional | Child.conditional | 56-56 | (self) | - | - | - | 5c8caa3af5a5
+F conditional | Child.conditional | 58-58 | (self) | - | - | - | 3f20e54cb5ee
+F match_it | - | 61-86 | (command) | - | - | - | 83336e80ee66
+F one_line | - | 87-87 | () | - | - | - | e7f512065ce2
+F tabs | - | 88-91 | () | - | - | - | 919bfebe6a13
+C Local | 27-29 | (Base) | r'''Локальный.''' | 5389c9d27810
+C Empty | 38-38 | - | - | 3137b47010bd
+C Child | 41-58 | (Base, metaclass=Meta, *mixins) | "Одинарные кавычки" | 6975314754ce
+I __future__ | annotations | - | from | 2
+I os | - | - | import | 3
+I sys | - | system | import | 3
+I os.path | - | p | import | 4
+I a.b | - | - | import | 4
+I . | x | - | from | 5
+I ..pkg.mod | a | - | from | 6
+I ..pkg.mod | b | c | from | 6
+I ..pkg.mod | d | - | from | 6
+I m | * | - | from | 8
+V LIMIT | 3 | 10
+V name | str | 11
+V a | b = make(1) | 12
+V (first, second) | pair() | 13
+V obj.attr | 1 | 15
+V items[0] | 2 | 15
+V TEXT | """много\nстрок""" | 16
+L <module> > make : 12
+L <module> > pair : 13
+L <module> > decorate : 20
+L <module> > arg : 20
+L inner > deep : 25
+L method > call : 29
+L outer > f : 30
+L outer > g : 30
+L outer > print : 31
+L outer > fmt : 31
+L outer > width : 31
+L outer > other : 31
+L outer > lam : 32
+L <module> > value : 43
+L prop > c : 48
+L prop > b : 48
+L prop > open : 49
+L prop > lock : 49
+L prop > read : 50
+L conditional > cond : 56
+L conditional > cond : 58
+L match_it > split : 62
+L match_it > check : 63
+L match_it > match : 64
+L match_it > type : 66
+L match_it > done : 67
+L match_it > match : 69
+L match_it > call : 71
+L match_it > exec : 72
+L match_it > parens : 74
+L match_it > b : 74
+L match_it > c : 74
+L match_it > join : 74
+L match_it > append : 74
+L match_it > get : 74
+L match_it > real : 74
+L match_it > cont : 76
+L match_it > fmt : 77
+L match_it > walrus : 78
+L match_it > one : 78
+L match_it > two : 79
+L match_it > three : 80
+L match_it > t : 81
+L match_it > E : 82
+L match_it > t : 82
+L match_it > t : 83
+L match_it > ok : 84
+L match_it > msg : 84
+L match_it > key : 85
+L match_it > Err : 86
+L match_it > cause : 86
+L tabs > b : 90
+N 91
+----
+V x | int | 1
+V y | 3 | 2
+V a | b = c(1) | 3
+V a, b | 1, 2 | 4
+V x | 1 | 24
+V y | f(1) | 24
+V x | (yield) | 25
+L <module> > c : 3
+L <module> > f : 6
+L <module> > print : 7
+L <module> > print : 8
+L <module> > print : 9
+L <module> > y : 10
+L <module> > b : 11
+L <module> > x : 13
+L <module> > match : 14
+L <module> > g : 16
+L <module> > h : 18
+L <module> > f : 19
+L <module> > a : 20
+L <module> > b : 21
+L <module> > a : 22
+L <module> > f : 24
+N 25
+----
+F h | - | 26-26 | () | - | - | async | fb0a0ba24659
+V x | async(3) | 3
+V x | await(f(4)) | 4
+V x | await.b(5) | 5
+V async | 7 | 7
+V await | 8 | 8
+V async, b | 9, 10 | 9
+V await | 3 | 10
+V async[0] | 1 | 11
+V print | 5 | 13
+V exec | 6 | 14
+V match | 1 | 17
+V match.a | 2 | 18
+V match[1] | 3 | 19
+V type | 4 | 20
+V type.x | 5 | 21
+V match, a | 1, 2 | 22
+V case | 5 | 23
+V type | 3 | 25
+V x | [async for x in y] | 27
+V x | (await (f(1))).g() | 28
+L <module> > async : 1
+L <module> > a : 2
+L <module> > async : 3
+L <module> > f : 4
+L <module> > b : 5
+L <module> > f : 6
+L <module> > exec : 15
+L <module> > a : 16
+L <module> > case : 24
+L h > x : 26
+L <module> > g : 28
+L <module> > f : 28
+N 28
+----
+V a | 1 | 1
+V b | 2 | 3
+V c | 3 | 5
+V d | 4 | 7
+V e | ( # c\n 5) | 9
+V f | 6 | 11
+N 12
+----
+F f | - | 1-3 | (a) | - | '''doc''' | - | 1029de708561
+V x | 1 | 5
+L f > g : 3
+N 5
+----
+F a | - | 2-2 | () | - | - | - | 10fe1206857e
+F c | - | 3-3 | () | - | - | - | 14e6d643ff44
+L a > b : 2
+L c > d : 3
+N 3
+----
+F f | - | 1-2 | () | - | - | - | 8795b1c438f5
+N 2
+----
+F f | A.f | 2-3 | (self) | - | - | - | 5334268fe441
+C A | 1-4 | - | - | 5e1553de9f2c
+V x | 1 | 7
+N 7
+----
+F f | - | 1-2 | () | - | f"{a(1)}" "док" | - | 2b2d63337962
+F g | - | 3-4 | () | - | b"doc" | - | 56e82bd6b756
+F h | - | 5-6 | () | - | - | - | d25373d1746f
+F i | - | 7-8 | () | - | "a" | - | e98abe3e3463
+F k | - | 9-10 | () | - | - | - | 68bb5be3d719
+L f > a : 2
+N 10
+----
+C Класс | 2-2 | (Основа) | - | cf008d559034
+V имя | функция(1) | 1
+L <module> > функция : 1
+N 2
+----
+N 0

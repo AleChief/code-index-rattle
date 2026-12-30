@@ -1,0 +1,430 @@
+F a | - | 1-1 | (x: T, y?: number, ...z: string[]) | asserts x is T | - | - | e9c6702388a7
+L a > q : 1
+N 1
+----
+F over | - | 3-3 | (a: any) | - | - | - | 13f492accdc7
+F over2 | - | 5-5 | (a: any) | - | - | - | af7019c7aaa4
+L over > b : 3
+L over2 > b : 5
+N 5
+----
+F m | C.m | 1-1 | () | void | - | - | b822d9c1ce6e
+F m | Window.m | 1-1 | () | void | - | - | b822d9c1ce6e
+C C | 1-1 | - | - | b77e7b69d957
+C Window | 1-1 | interface | - | eac164364e67
+N 1
+----
+F b | I.b | 1-1 | (x: number) | void | - | - | def2d10a05e3
+F d | I.d | 1-1 | () | string | - | - | 8d3c91b2a914
+F d | I.d | 1-1 | (v: string) | - | - | - | b3b0936f7c22
+F method | I.method | 1-1 | (u: U) | U | - | - | 925e5b942e9c
+F nested | I.nested | 1-1 | (a: number) | string | - | - | ad1b8ee758f4
+C I | 1-1 | interface extends J, K<T> | - | bdf7cd9a828c
+N 1
+----
+C A | 1-1 | B | - | ff506d0ff9c6
+C C | 1-1 | T extends (infer U)[] ? U : never | - | 14a4a83f42b3
+C D | 1-1 | { [K in keyof T as `x${K}`]?: T[K] } | - | 592576c1b50e
+C E | 1-1 | 'a' | 'b' | 1 | -1 | true | null | undefined | - | bd99c15489ae
+C F | 1-1 | (a: string, b?: number) => void | - | 92300a578003
+C G | 1-1 | new (...args: any[]) => object | - | 420be618b979
+C H | 1-1 | abstract new () => void | - | 3c0e4a7802a1
+C I | 1-1 | typeof x.y | - | 65cf9503db5f
+C J | 1-1 | import('m').K | - | 9d024192c40a
+C M | 1-1 | readonly string[] | - | e7d71d12bcc4
+C N | 1-1 | [a: string, b?: number, ...c: D[]] | - | 6026a81f3b1f
+C O | 1-1 | keyof typeof obj | - | ac043f054e6b
+C P | 1-1 | T[number]['a'] | - | f084687779a8
+C Q | 1-1 | unique symbol | - | f0eda6097bfd
+C R | 1-1 | `a${B}c` | - | 5705f0935e71
+C S | 1-1 | asserts | - | 7ecd844ab7d7
+N 1
+----
+C U | 1-4 | | 'a'\n  | { kind: 'b'; f(): void }\n  & C | - | ddb9e2d8d133
+C V | 5-5 | A | - | d0dc9c9e702d
+C W | 6-6 | (A | B)[] | - | 6638e07163dc
+V x | 1 | 7
+N 7
+----
+C E | 1-1 | enum | - | bdbda9825ce7
+C F | 1-1 | enum | - | 03658df854d6
+C G | 1-1 | enum | - | 8f56b6b2e16e
+C H | 1-1 | enum | - | 2b9568a7d43b
+L <module> > a : 1
+L <module> > b : 1
+N 1
+----
+F g | - | 1-1 | () | - | - | - | 7cda8743389b
+F s | R.s | 1-1 | () | - | - | - | 78109298748e
+F u | - | 1-1 | () | - | - | - | 96a2beeb7e09
+C R | 1-1 | - | - | 0498899c4ced
+V x | f(1) | 1
+L <module> > f : 1
+L g > h : 1
+L <module> > i : 1
+L s > t : 1
+L u > v : 1
+N 1
+----
+I x | A | - | from | 1
+I x | B | C | from | 1
+N 1
+----
+I y | D | - | import | 1
+N 1
+----
+I z | E | - | from | 1
+I z | F | G | from | 1
+I z | H | - | from | 1
+N 1
+----
+I w | * | I | import | 1
+N 1
+----
+I j | J | - | import | 1
+N 1
+----
+I L.M | - | K | import | 1
+N 1
+----
+I O.P | - | N | import | 1
+N 1
+----
+I q | type | - | import | 1
+N 1
+----
+I r | type | - | from | 1
+N 1
+----
+I s | type | as | from | 1
+N 1
+----
+I u | Q | - | import | 1
+N 1
+----
+V x | new Map<string, Array<number>>(a(1)) | 1
+V y | <any>b(2) | 1
+V z | c(3) as unknown as D<E> | 1
+V w | f!.g!(4)!.h | 1
+V v | i<J>(5) | 1
+L <module> > a : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > g : 1
+L <module> > i : 1
+N 1
+----
+V q | a as const | 1
+V s | { a: 1 } satisfies B | 1
+L <module> > foo : 1
+L <module> > y : 1
+L <module> > d : 1
+L <module> > c : 1
+N 1
+----
+F a | X.a | 1-1 | () | void | - | - | 0f4a2c19fc63
+F b | Y.b | 1-1 | () | - | - | - | 9b71c1ff9f7a
+C X | 1-1 | interface | - | 9b2bff8e60f9
+C Y | 1-1 | - | - | ecfc08bd08bc
+C T2 | 1-1 | string | - | f1f3c18d95a1
+C AC | 1-1 | - | - | dd9a524f2eed
+I ./t | T1 | - | export | 1
+L b > c : 1
+N 1
+----
+F f | - | 1-1 | (this: Window, cb: (err: Error | null, data?: Buffer) => void) | (x: number) => string | - | - | 83366c8bee70
+L f > cb : 1
+N 1
+----
+F f | - | 1-1 | (a) | - | - | - | 2eed3e652e33
+V j | [k(1), 2] | 1
+L f > b : 1
+L <module> > k : 1
+N 1
+----
+F m | A.m | 3-3 | () | void | - | - | b822d9c1ce6e
+F m | A.m | 4-4 | (a?: any) | void | - | - | 1c3722f4597c
+F n | A.n | 6-6 | (a: T) | Promise<void> | - | async | e103c4b5ac24
+C A | 1-6 | - | - | 86c23b4f8ec1
+L m > b : 4
+L n > c : 6
+N 6
+----
+L <module> > entries : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > d : 1
+N 1
+----
+L <module> > a : 1
+N 1
+----
+C A | 1-6 | {\n  a: string\n  b(): void\n  readonly [x: string]: any\n  c?: () => void\n} | - | d8265172cb69
+N 6
+----
+C X | 1-1 | { a: 1 }['a'] | - | 86e3ef9c7985
+C Y | 1-1 | A extends B ? C extends D ? 1 : 2 : 3 | - | 352b229e74f7
+C Z | 1-1 | (new () => A) | (() => B) | - | 16cbac93ab50
+C Q | 1-1 | Parameters<typeof f>[0] | - | 50974235a7ae
+N 1
+----
+V a | b ? (c) : d | 1
+V e | b ? (c: string) => d : f | 1
+V g | b ? (c): d => e : f | 1
+V h | b ? (x, y) : z | 1
+N 1
+----
+V a | b as any as C[] | 1
+V c | d as { e: string } | 1
+V k | (l as any).m(1) | 1
+V r | s as (t: U) => V | 1
+L <module> > g : 1
+L <module> > m : 1
+L <module> > q : 1
+N 1
+----
+C T | 1-1 | (string | number)[] | - | 297ad336900b
+V any | 1 | 1
+V string | 3 | 1
+L <module> > any : 1
+L <module> > string : 1
+L <module> > number : 1
+L <module> > declare : 1
+L <module> > type : 1
+L <module> > namespace : 1
+L <module> > module : 1
+L <module> > readonly : 1
+L <module> > infer : 1
+L <module> > is : 1
+L <module> > keyof : 1
+L <module> > asserts : 1
+N 1
+----
+F g | - | 1-1 | () | Promise<void> | - | async | e504283c6334
+C E | 1-1 | enum | - | 90983b2a4331
+L g > h : 1
+L <module> > i : 1
+N 1
+----
+F f | - | 1-1 | (x: T) | - | - | - | 6f71c04627b8
+N 1
+----
+F k | - | 1-1 | (a: number,) | - | - | - | 0c4175fad2a6
+N 1
+----
+F m | - | 1-1 | (a: T) | void | - | - | 1ef6ddaaf9a0
+F n | - | 1-1 | () | AsyncIterable<X> | - | async | fb6c1b459da0
+F o | - | 1-1 | () | string | - | - | 5faaeb1f5ec8
+V x | { m<T>(a: T): void { b(1) }, async *n(): AsyncIterable<X> { }, get o(): string { return c(2) }, p: <T>(q: T) => d(3), r: s as T } | 1
+L m > b : 1
+L o > c : 1
+L <module> > d : 1
+N 1
+----
+V x | y! + z! | 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > c : 1
+L <module> > c : 2
+N 2
+----
+L <module> > a : 1
+L <module> > b : 1
+N 1
+----
+V x | a < b(1) > c | 1
+V y | f(a<b, c>d(2)) | 1
+L <module> > b : 1
+L <module> > f : 1
+L <module> > d : 1
+L <module> > a : 1
+L <module> > c : 1
+L <module> > b : 1
+L <module> > b : 1
+L <module> > c : 1
+N 1
+----
+F "str" | A."str" | 1-1 | () | void | - | - | c3f0d83f7e37
+F [Symbol.iterator] | A.[Symbol.iterator] | 1-1 | () | Iterator<X> | - | - | ca33248d5db6
+C A | 1-1 | interface | - | b885d83abb8d
+C B | 1-1 | interface extends Omit<A, 'x'> | - | 8e1e285c540f
+N 1
+----
+F assertIsString | - | 1-1 | (val: any) | asserts val | - | - | a4e53e2b0624
+F isX | - | 1-1 | (this: A) | this is B | - | - | 0ba883b26596
+F p | - | 1-1 | (x) | x is Y | - | - | 25f01efc042f
+L p > q : 1
+N 1
+----
+C A | 1-1 | B<C<D<E>>> | - | 8beeb4230e92
+C F | 1-1 | G<H>['x'] | - | 79cdf314f2fa
+V x | c(1) | 1
+V y | d(2) | 1
+L <module> > c : 1
+L <module> > d : 1
+N 1
+----
+C LongUnion | 1-1 | 'a' /* c1 */ | 'b' | - | 9c39037d3272
+C T | 3-3 | () => void | - | de6c8c576476
+C T2 | 4-4 | {} | - | 14a78fee1e23
+N 4
+----
+F m | A.m | 1-1 | () | void | /** d2 */ | - | b822d9c1ce6e
+F m | C.m | 2-2 | () | - | - | - | 125c89ce45e5
+F n | C.n | 2-2 | () | - | /** d7 */ | - | 926eb0e5951b
+F f | - | 3-3 | () | - | - | - | e655456ca32e
+F g | - | 3-3 | () | - | - | - | f23e870c1aeb
+F h | - | 3-3 | () | - | - | - | 4dafcb979132
+F i | - | 3-3 | () | - | - | - | e6b3a40f1364
+C A | 1-1 | interface | /** d1 */ | 00435e76e7dd
+C B | 2-2 | 1 | - | a38fe5ae8b9b
+C C | 2-2 | - | /** d5 */ | 1969fd203134
+L <module> > x : 2
+L <module> > x : 2
+N 3
+----
+I s | type | as | from | 1
+N 1
+----
+I t | type | x | from | 1
+I t | y | z | from | 1
+I t | type | - | from | 1
+N 1
+----
+I q | type | - | import | 1
+N 1
+----
+I w | * | I | import | 1
+N 1
+----
+I u | Q | - | import | 1
+I ./x | X | - | from | 1
+N 1
+----
+L <module> > infer : 1
+L <module> > is : 1
+L <module> > keyof : 1
+L <module> > asserts : 1
+N 1
+----
+C S | 1-1 | asserts | - | 7ecd844ab7d7
+C R | 1-1 | a.b<C> | - | 38da44e639a0
+N 1
+----
+F m | A.m | 2-2 | () | - | - | - | 125c89ce45e5
+F [x] | A.[x] | 3-3 | () | - | - | - | 9d6ca3fb5f33
+F g | A.g | 3-4 | () | - | - | - | c62ab4e47c79
+C A | 1-4 | - | - | e79b86ae7b9c
+N 4
+----
+F b | A.b | 4-4 | () | string | - | - | 728c74ddcb94
+C A | 1-4 | interface | - | 8992feafd2c1
+N 4
+----
+F [x] | A.[x] | 2-2 | () | - | - | - | 9d6ca3fb5f33
+F g | A.g | 2-3 | () | - | - | - | b64b34377213
+C A | 1-4 | - | - | b88f3a956e3f
+L <module> > a : 4
+N 4
+----
+F f | - | 1-1 | (x) | A<B> | - | - | a2e574bb582a
+V x | c(1) | 1
+V y | d(2) | 1
+L <module> > c : 1
+L <module> > d : 1
+L f > g : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > b : 1
+L <module> > c : 1
+L <module> > c : 1
+N 1
+----
+C A | 1-1 | - | - | e4a561665646
+C B | 3-3 | - | - | 1b49241168b4
+C C | 5-5 | - | - | e7f35260fd32
+L <module> > foo : 2
+L <module> > bar : 4
+N 5
+----
+F a | - | 1-1 | () | - | - | - | 8f01a50ccef6
+F b | - | 2-2 | () | - | - | - | bd855022e0ef
+F c | - | 4-4 | () | - | - | - | e5e75a63a957
+F d | - | 6-6 | () | - | /** к d */ | - | 403cf48bb294
+L <module> > f : 3
+L <module> > f : 5
+N 6
+----
+N 2
+----
+C A | 1-2 | B | - | 8055e34f4794
+C C | 3-5 | keyof\nD | - | 71335d072a61
+C E | 6-7 | interface | - | 305081d1edc5
+N 7
+----
+F k | A.k | 2-3 | () | T | - | - | 2cbdcc3e31be
+C A | 1-3 | - | - | 28a3172296ff
+N 3
+----
+L <module> > f : 1
+L <module> > a : 2
+N 3
+----
+F f | - | 1-2 | (x: T) | x\nis A | - | - | 16410141bd04
+L f > g : 2
+N 2
+----
+C A | 1-1 | { /* c */ [K in keyof T /* d */]?: /* e */ T[K] } | - | 12716c7ae402
+V b | c(1) | 2
+L <module> > c : 2
+N 2
+----
+F area | Box.area | 5-5 | (x: number) | number | - | - | 4de065a76a0e
+C Color | 1-1 | enum | - | 858eadd8e5a0
+C Mode | 2-2 | enum | - | d3820466641c
+C Box | 4-7 | - | - | 0601d977b9ee
+I fs | - | - | require | 3
+V fs | require("fs") | 3
+L <module> > Bind : 5
+L area > mul : 5
+L <module> > count : 6
+N 7
+----
+F plain | - | 1-1 | (n: number) | Generator<number> | - | - | 8ddfa050749a
+F assigned | - | 2-2 | (n: number) | - | - | - | 25a5a3674911
+L plain > one : 1
+L assigned > two : 2
+N 2
+----
+C A | 1-1 | - | - | 866b7ef8374c
+C B | 2-2 | extends Base<string> implements One, Two | - | 32918df16f26
+C C | 3-3 | implements One | - | e80f01e48fbd
+C I | 4-4 | interface | - | 53a51498de7e
+C J | 5-5 | interface extends I, One | - | 039e6d1d5b3c
+N 5
+----
+F g | - | 1-1 | (x: number) | - | - | - | 8af79e4958ac
+F h | - | 2-2 | () | - | - | - | cd0d4636222a
+F m | - | 3-3 | () | - | - | async | 993cd86195cf
+F n | - | 4-4 | () | - | - | async | ea2a773bc845
+F p | - | 5-5 | () | - | - | async | a5a1cc9852b2
+L g > inShort : 1
+L h > inExpr : 2
+L m > inAwait : 3
+L n > inMember : 4
+N 5
+----
+F m | A.m | 1-1 | () | - | - | - | 97f52b7543a4
+F n | B.n | 2-2 | () | - | - | - | ab2b47a4a70f
+F o | C.o | 3-3 | () | - | - | - | 1c97ef3cdcd1
+F p | D.p | 4-4 | () | - | - | - | 365dffbd36a9
+C A | 1-1 | extends b.C.D! | - | 6c9cb79365ff
+C B | 2-2 | extends b!.C! implements E | - | daad2d4a2366
+C C | 3-3 | extends b![1]!.c<D>! implements E | - | 0fd012bf5eb7
+C D | 4-4 | extends b!<C> | - | 0e99302f0c0f
+C E | 5-5 | extends b?.C!! | - | ee364c087570
+L m > f : 1
+L n > f : 2
+L o > f : 3
+L p > f : 4
+N 5

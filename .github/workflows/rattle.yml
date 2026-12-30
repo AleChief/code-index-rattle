@@ -1,0 +1,224 @@
+name: Rattle
+
+# Проверки порта из rattle/. Вся логика лежит в rattle/scripts, чтобы каждую
+# задачу можно было повторить у себя той же командой.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'rattle/**'
+      # Порт сверяется с оригиналом из того же коммита, поэтому правка оригинала — тоже повод.
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'tests/mcp_full_acceptance.py'
+      - 'deploy/**'
+      - '.github/workflows/rattle*.yml'
+  pull_request:
+    paths:
+      - 'rattle/**'
+      # Порт сверяется с оригиналом из того же коммита, поэтому правка оригинала — тоже повод.
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'tests/mcp_full_acceptance.py'
+      - 'deploy/**'
+      - '.github/workflows/rattle*.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rattle-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Быстрая проверка поведения обычным rustc: порт написан на общем подмножестве
+  # Rust и Rattle. О доказательствах эта задача ничего не говорит.
+  rust:
+    name: Rules, format, Clippy, tests (rustc)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Rust 1.97.0
+        uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rattle
+
+      - name: Check the port
+        run: rattle/scripts/check.sh
+
+  # Программы оригинала из этого же коммита: с ними сверяется каждая сборка порта.
+  original:
+    name: Build the original
+    needs:
+      - rust
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Rust 1.97.0
+        uses: dtolnay/rust-toolchain@1.97.0
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build the server, the hook and the copy tool
+        run: |
+          cargo build --release --locked -p bsl-indexer --features enrichment
+          cargo build --release --locked -p code-index-guard -p code-index-copy
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-programs
+          path: |
+            target/release/bsl-indexer
+            target/release/code-index-guard
+            target/release/code-index-copy
+          if-no-files-found: error
+
+  rustc-build:
+    name: Build the port (rustc)
+    needs:
+      - rust
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Rust 1.97.0
+        uses: dtolnay/rust-toolchain@1.97.0
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rattle
+
+      - name: Build the server, the hook and the copy tool
+        run: cargo build --release --locked --manifest-path rattle/Cargo.toml -p ci_mcp -p ci_guard -p ci_copy
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rustc-programs
+          path: |
+            rattle/target/release/ci_mcp
+            rattle/target/release/code-index-guard
+            rattle/target/release/ci_copy
+          if-no-files-found: error
+
+  rustc-check:
+    name: Port against the original (rustc)
+    needs:
+      - original
+      - rustc-build
+    uses: ./.github/workflows/rattle-programs.yml
+    with:
+      programs: rustc-programs
+
+  # Те же программы, собранные компилятором Rattle. Доказательств здесь нет, зато хватает минут
+  # и обычной машины. Компилятор собирается 4-6 часов на 12 ядрах, поэтому берётся готовым:
+  # переменные репозитория RATTLE_COMPILER_URL и RATTLE_COMPILER_SHA256, см. rattle/README.md, «Компилятор».
+  rattle-build:
+    name: Build the port (Rattle, no proofs)
+    needs:
+      - rust
+    if: vars.RATTLE_COMPILER_URL != ''
+    runs-on: ubuntu-24.04
+    env:
+      RATTLE_COMPILER_URL: ${{ vars.RATTLE_COMPILER_URL }}
+      RATTLE_COMPILER_SHA256: ${{ vars.RATTLE_COMPILER_SHA256 }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Get the Rattle compiler
+        run: rattle/scripts/fetch-compiler.sh "$GITHUB_WORKSPACE/../rattle-lang"
+
+      - name: Build the server, the hook and the copy tool
+        run: |
+          mkdir programs
+          for program in ci_mcp code_index_guard ci_copy; do
+            rattle/scripts/build.sh ../rattle-lang/rattle "$program" "programs/$program" -O3
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rattle-programs
+          path: programs
+          if-no-files-found: error
+
+  rattle-check:
+    name: Port against the original (Rattle, no proofs)
+    needs:
+      - original
+      - rattle-build
+    uses: ./.github/workflows/rattle-programs.yml
+    with:
+      programs: rattle-programs
+
+  # Доказательства каждого крейта и трёх программ целиком.
+  proofs:
+    name: Proofs (Rattle)
+    needs:
+      - rattle-build
+    # Стандартной машине может не хватить памяти: свою указывает RATTLE_RUNNER.
+    runs-on: ${{ vars.RATTLE_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 350
+    env:
+      RATTLE: ${{ github.workspace }}/../rattle-lang/rattle
+      RATTLE_COMPILER_URL: ${{ vars.RATTLE_COMPILER_URL }}
+      RATTLE_COMPILER_SHA256: ${{ vars.RATTLE_COMPILER_SHA256 }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Get the Rattle compiler
+        run: rattle/scripts/fetch-compiler.sh "$GITHUB_WORKSPACE/../rattle-lang"
+
+      - name: Prove every crate
+        run: rattle/scripts/prove.sh --jobs=2
+
+      - name: Collect the proved programs
+        run: |
+          mkdir programs
+          cp rattle/bazel-bin/crates/ci_mcp/ci_mcp.o3 programs/ci_mcp
+          cp rattle/bazel-bin/crates/ci_guard/code_index_guard.o3 programs/code_index_guard
+          cp rattle/bazel-bin/crates/ci_copy/ci_copy.o3 programs/ci_copy
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proved-programs
+          path: programs
+          if-no-files-found: error
+
+  proved-check:
+    name: Port against the original (proved)
+    needs:
+      - original
+      - proofs
+    uses: ./.github/workflows/rattle-programs.yml
+    with:
+      programs: proved-programs
+
+  # Без компилятора задачи выше пропускаются. Пропуск не должен читаться как «доказано».
+  proofs-status:
+    name: Proofs were checked
+    needs:
+      - proofs
+      - proved-check
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Report
+        run: |
+          case "${{ needs.proofs.result }} ${{ needs.proved-check.result }}" in
+            "success success") echo "Доказательства проверены, доказанные программы сверены с оригиналом." ;;
+            "skipped "*) echo "::warning::Доказательства НЕ проверялись: не задана RATTLE_COMPILER_URL или не прошла задача до них." ;;
+            *) echo "::error::Доказательства или сверка доказанных программ с оригиналом не прошли."; exit 1 ;;
+          esac

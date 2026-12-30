@@ -1,0 +1,50 @@
+F f | - | 18-18 | () | - | - | - | - | - | 5be4b016a198
+F at | - | 35-35 | () | - | - | - | - | - | 4c5d58b43ac2
+F x | AA::x | 39-39 | () | - | - | - | - | - | 27849158efe6
+F q | - | 40-40 | () | - | /** d */ | - | - | - | 7bb74bbd71c9
+C A | 19-19 | - | - | 5ac0cee9cf13
+C AA | 39-39 | - | - | 3b956bd43c82
+I 'a.php' | - | - | include | 34
+V $x | new Foo | 17
+V $z | new class { use T1; function f() { $g = function () use ($q) { }; } } | 18
+V $arr[] | [1] | 23
+V A::$b | 1 | 24
+V $p | 1 | 33
+V $q | 1 | 34
+V $r | 2 | 34
+V $s | include 'a.php' | 34
+V $a | <<<"X"\n a {$b->c(1)} $d->e(1) ${f}\n X . k(7) | 42
+V $q | "a" . 'b\\\\' . "\\"" . "{$a['x']->y()}" | 45
+V $s | `ls {$a->b()}` | 46
+L <module> > getName : 2
+L <module> > getName : 2
+L <module> > rel : 3
+L <module> > camel : 4
+L <module> > camel : 4
+L <module> > f : 6
+L <module> > f : 7
+L <module> > first : 8
+L <module> > first : 8
+L <module> > defer : 8
+L <module> > bindTo : 9
+L <module> > bindTo : 9
+L <module> > $q : 11
+L <module> > failed : 12
+L <module> > failed : 12
+L <module> > b : 13
+L <module> > handle : 14
+L <module> > handle : 15
+L <module> > k : 15
+L <module> > bar : 16
+L <module> > k : 20
+L <module> > k : 36
+L <module> > k : 37
+L <module> > k : 38
+L <module> > function_exists : 40
+L q > array_map : 40
+L q > z : 40
+L <module> > c : 43
+L <module> > k : 44
+L <module> > y : 45
+L <module> > b : 46
+N 46

@@ -1,0 +1,12 @@
+[package]
+name = "ci_bsl_graph_reference"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[dependencies]
+ci_base = { path = "../../crates/ci_base" }
+ci_bsl_base = { path = "../../crates/ci_bsl_base" }
+ci_bsl_graph = { path = "../../crates/ci_bsl_graph" }
+ci_json = { path = "../../crates/ci_json" }
+[profile.release]
+debug = 1

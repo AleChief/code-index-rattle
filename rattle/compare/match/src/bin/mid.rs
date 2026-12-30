@@ -1,0 +1,1 @@
+fn main() { for (p, t, at) in [("", "жж", 1), ("ж", "жж", 1), (r"\b", "жж", 1), (".", "жж", 1), ("^", "ж", 1), ("(а|)", "жа", 1)] { let r = regex::Regex::new(p).unwrap(); println!("{p:?} {t:?} {at}: {:?} {:?}", r.find_at(t, at).map(|m| (m.start(), m.end())), ci_match::Regex::new(p).unwrap().find_at(t, at)); } }

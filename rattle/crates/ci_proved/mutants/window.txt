@@ -1,0 +1,30 @@
+== window: продолжение есть и на последней странице
+    (from, to, to < total)
+->
+    (from, to, to <= total)
+== window: страница начинается на запись позже смещения
+    let from = if offset < total { offset } else { total };
+->
+    let from = if offset < total { offset + 1 } else { total };
+== window: смещение за концом даёт весь набор заново
+    let from = if offset < total { offset } else { total };
+->
+    let from = if offset < total { offset } else { 0 };
+== window: конец страницы не прижат к концу набора
+    let to = if want < total - from {
+->
+    let to = if want < total {
+== window: страница на одну запись длиннее
+        from + want
+    } else {
+->
+        from + want + 1
+    } else {
+== window: пустая просьба не даёт продолжения
+    (from, to, to < total)
+->
+    (from, to, to < total && want > 0)
+== window: продолжение считается от начала страницы
+    (from, to, to < total)
+->
+    (from, to, from < total)

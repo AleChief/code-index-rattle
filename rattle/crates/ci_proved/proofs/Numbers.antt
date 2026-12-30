@@ -1,0 +1,171 @@
+-- Свойства записи чисел по семь бит.
+from Rattle.ci_proved.specs use Place, Reads, encoded, encoded_in
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌+◌, ◌*◌, ◌/◌, ◌<◌, ◌≤◌, ◌^◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next
+from RattleGenerated.Prelude use Option, Some
+from native.Bool use ltb
+from native.List use drop, drop_of_length-le, get_elem?, length, length-append, lengths
+from native.Nat use mod-add-div, mul-le-mul_right, pow-succ', one-le-pow
+from std.Bool use Bool, cond, false, true
+from std.List use List, [], append_assoc, ◌++◌, ◌∷◌
+from std.Logic use inl, inr, ◌⊎◌, ◌≢◌
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+
+-- Запас шагов на запись не влияет, если его хватает.
+steps_enough : (s t v : ℕ) → v < s → v < t → encoded_in s v ≡ encoded_in t v
+unfolding encoded_in
+steps_enough zero _ _ h _ = absurd omega
+steps_enough (suc _) zero _ _ h = absurd omega
+steps_enough (suc s) (suc t) v h k =
+    steps_by_size s t v (ltb v 128) refl
+      (λ large. steps_enough s t (v / 128) (omega (large, h)) (omega (large, k)))
+  where
+    steps_by_size : (s t v : ℕ) (b : Bool) → ltb v 128 ≡ b
+        → (128 ≤ v → encoded_in s (v / 128) ≡ encoded_in t (v / 128))
+        → cond (ltb v 128) [ v ] ((v % 128 + 128) ∷ encoded_in s (v / 128))
+          ≡ cond (ltb v 128) [ v ] ((v % 128 + 128) ∷ encoded_in t (v / 128))
+    steps_by_size s t v true e _ = rw e refl
+    steps_by_size s t v false e later = rw e (ap (λ l. (v % 128 + 128) ∷ l) (later grind))
+
+pub encoded_small : (v : ℕ) → v < 128 → encoded v ≡ [ v ]
+unfolding encoded encoded_in
+encoded_small v h = let e : ltb v 128 ≡ true = grind in rw e refl
+
+pub encoded_large : (v : ℕ) → 128 ≤ v → encoded v ≡ (v % 128 + 128) ∷ encoded (v / 128)
+unfolding encoded encoded_in
+encoded_large v h =
+    let e : ltb v 128 ≡ false = grind in
+    rw e (ap (λ l. (v % 128 + 128) ∷ l) (steps_enough v (suc (v / 128)) (v / 128) omega omega))
+
+-- ---- Запись
+
+pub wrote_digit : (out new whole : List ℕ) (rest next : ℕ) → new ≡ out ++ [ rest % 128 + 128 ]
+    → next ≡ rest / 128 → 128 ≤ rest → out ++ encoded rest ≡ whole → new ++ encoded next ≡ whole
+wrote_digit out new whole rest next pushed halved large before =
+    rw (pushed, halved)
+      (append_assoc out [ rest % 128 + 128 ] (encoded (rest / 128))
+        ∙ ap (λ l. out ++ l) (sym (encoded_large rest large)) ∙ before)
+
+-- ---- Чтение
+
+-- Что значит очередной байт: последний разряд или разряд, за которым есть ещё.
+abbrev pub Digit : (tail : List ℕ) (byte word : ℕ) (rest : List ℕ) → Type 0
+Digit tail byte word rest =
+    ((byte < 128) × (word ≡ byte) × (tail ≡ rest))
+    ⊎ ((128 ≤ byte) × (128 ≤ word) × (byte ≡ word % 128 + 128) × (tail ≡ encoded (word / 128) ++ rest))
+
+pub digit_is : (bytes : List ℕ) (at byte word : ℕ) (rest : List ℕ) → get_elem? bytes at ≡ Some byte
+    → drop at bytes ≡ encoded word ++ rest → Digit (drop (at + 1) bytes) byte word rest
+digit_is bytes at byte word rest is there =
+    digit_by_size (drop (at + 1) bytes) byte word rest (sym (drop_next bytes at is) ∙ there) (ltb word 128) refl
+  where
+    digit_by_size : (tail : List ℕ) (byte word : ℕ) (rest : List ℕ) → byte ∷ tail ≡ encoded word ++ rest
+        → (b : Bool) → ltb word 128 ≡ b → Digit tail byte word rest
+    digit_by_size tail byte word rest e true size =
+        let small : word < 128 = grind in
+        let same : byte ∷ tail ≡ word ∷ rest = e ∙ ap (λ l. l ++ rest) (encoded_small word small) in
+        let first : byte ≡ word = cc in
+        inl (omega, sym first, cc)
+    digit_by_size tail byte word rest e false size =
+        let large : 128 ≤ word = grind in
+        let same : byte ∷ tail ≡ (word % 128 + 128) ∷ (encoded (word / 128) ++ rest) =
+          e ∙ ap (λ l. l ++ rest) (encoded_large word large) in
+        let first : byte ≡ word % 128 + 128 = cc in
+        inr (omega, large, first, cc)
+
+-- Конец данных: записи числа там быть не может.
+pub nothing_left : (bytes : List ℕ) (at word : ℕ) (rest : List ℕ) → length bytes ≤ at
+    → drop at bytes ≢ encoded word ++ rest
+nothing_left bytes at word rest over there =
+    never (ltb word 128) refl (sym (drop_of_length-le bytes over) ∙ there)
+  where
+    never : (b : Bool) → ltb word 128 ≡ b → [] ≢ encoded word ++ rest
+    never true size e =
+        let same : [] ≡ word ∷ rest = e ∙ ap (λ l. l ++ rest) (encoded_small word grind) in cc
+    never false size e =
+        let same : [] ≡ (word % 128 + 128) ∷ (encoded (word / 128) ++ rest) =
+          e ∙ ap (λ l. l ++ rest) (encoded_large word grind) in cc
+
+-- ---- Места разрядов
+
+pub next_place : (place : ℕ) → Place place → place ≢ 9223372036854775808
+    → Place (place * 128) × (place * 128 ≤ 9223372036854775808)
+next_place place (zero , e) other = absurd (other (omega e))
+next_place place (suc left , e) _ =
+    let same : place * 128 * 128 ^ left ≡ 9223372036854775808 = omega (e, pow-succ' 128 left) in
+    ((left, same), omega (same, mul-le-mul_right (place * 128) (one-le-pow left 128 omega)))
+
+-- Новое значение меньше следующего места.
+pub value_fits : (value place digit : ℕ) → value < place → digit < 128 → value + digit * place < place * 128
+value_fits value place digit v d =
+    let most : (digit + 1) * place ≤ 128 * place = mul-le-mul_right place omega in omega (most, v)
+
+pub sum_fits : (value place digit : ℕ) → value < place → digit < 128 → Place place
+    → (place ≢ 9223372036854775808) ⊎ ((place ≡ 9223372036854775808) × (digit ≤ 1))
+    → value + digit * place < 18446744073709551616
+sum_fits value place digit v d known (inl other) =
+    omega (value_fits value place digit v d, (next_place place known other).1)
+sum_fits value place digit v d _ (inr (last , one)) =
+    let most : digit * place ≤ 1 * place = mul-le-mul_right place one in omega (most, v, last)
+
+-- ---- Шаги чтения
+
+mod _ (bytes : List ℕ) (start at byte value place digit : ℕ)
+    (reads : Reads bytes start at value place) (is : get_elem? bytes at ≡ Some byte)
+    (digit-is : digit ≡ byte % 128) where
+
+  pub reads_on : 128 ≤ byte → Reads bytes start (at + 1) (value + digit * place) (place * 128)
+  reads_on more whole rest small there =
+      let known = reads whole rest small there in
+      by_digit known.0 known.2 known.3 (digit_is bytes at byte known.0 rest is known.1)
+    where
+      by_digit : (word : ℕ) → whole ≡ value + place * word
+          → at + length (encoded word) ≡ start + length (encoded whole)
+          → Digit (drop (at + 1) bytes) byte word rest
+          → (word : ℕ) × (drop (at + 1) bytes ≡ encoded word ++ rest)
+            × (whole ≡ value + digit * place + place * 128 * word)
+            × (at + 1 + length (encoded word) ≡ start + length (encoded whole))
+      by_digit word _ _ (inl (last , _ , _)) = absurd omega
+      by_digit word total long (inr (_ , large , first , tail)) =
+          let split : place * (word % 128 + 128 * (word / 128)) ≡ place * word =
+            ap (λ w. place * w) (mod-add-div word 128) in
+          let low : digit ≡ word % 128 = omega (digit-is, first) in
+          let same : digit * place ≡ word % 128 * place = ap (λ d. d * place) low in
+          let longer : length (encoded word) ≡ suc (length (encoded (word / 128))) =
+            ap length (encoded_large word large) in
+          (word / 128, tail, omega (split, same, total), omega (longer, long))
+
+  pub reads_last : byte < 128 → (whole : ℕ) (rest : List ℕ) → whole < 18446744073709551616
+      → drop start bytes ≡ encoded whole ++ rest
+      → (value + digit * place ≡ whole) × (at + 1 ≡ start + length (encoded whole))
+  reads_last last whole rest small there =
+      let known = reads whole rest small there in
+      by_digit known.0 known.2 known.3 (digit_is bytes at byte known.0 rest is known.1)
+    where
+      by_digit : (word : ℕ) → whole ≡ value + place * word
+          → at + length (encoded word) ≡ start + length (encoded whole)
+          → Digit (drop (at + 1) bytes) byte word rest
+          → (value + digit * place ≡ whole) × (at + 1 ≡ start + length (encoded whole))
+      by_digit word total long (inl (_ , same , _)) =
+          let low : digit * place ≡ word * place = ap (λ d. d * place) (omega (digit-is, same, last)) in
+          let one : length (encoded word) ≡ 1 = ap length (encoded_small word omega) in
+          (omega (low, total), omega (one, long))
+      by_digit word _ _ (inr (more , _ , _ , _)) = absurd omega
+
+  -- Последнее место — 2^63: там помещается только 0 или 1.
+  pub too_large : place ≡ 9223372036854775808 → (128 ≤ byte) ⊎ (1 < digit)
+      → (whole : ℕ) (rest : List ℕ) → whole < 18446744073709551616
+      → drop start bytes ≢ encoded whole ++ rest
+  too_large last why whole rest small there =
+      let known = reads whole rest small there in
+      by_digit known.0 known.2 why (digit_is bytes at byte known.0 rest is known.1)
+    where
+      high : (word : ℕ) → whole ≡ value + place * word → 2 ≤ word → ⊥
+      high word total two =
+          let same : place * word ≡ 9223372036854775808 * word = ap (λ p. p * word) last in
+          absurd (omega (same, total, two, small))
+      by_digit : (word : ℕ) → whole ≡ value + place * word → (128 ≤ byte) ⊎ (1 < digit)
+          → Digit (drop (at + 1) bytes) byte word rest → ⊥
+      by_digit word total (inl more) (inl (less , _ , _)) = absurd omega
+      by_digit word total (inr two) (inl (less , same , _)) = high word total (omega (two, digit-is, same, less))
+      by_digit word total _ (inr (_ , large , _ , _)) = high word total omega

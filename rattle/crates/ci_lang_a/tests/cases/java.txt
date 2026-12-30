@@ -1,0 +1,202 @@
+package a.b;
+import x.Y;
+class A<T extends B & C<D>> extends E<F> implements G, H<I> {
+  private /* not final */ int a = 1;
+  private static /* c */ int /* d */ b /* e */ = /* f */ 2 /* g */;
+  public Map/*<K>*/get(/* z */) /* y */ { return /*q*/ f/*r*/(1)/*s*/./*t*/g(2); }
+  /** doc */ /* not doc */ void h() {}
+  /** doc */
+  // tail
+  void i() {}
+  /** doc */ @Ann(x = f(1)) @B public static <T> T[] @N [] j(int... a)[] throws X, Y { return new T[g(1)][] ; }
+  A() { super(2); } A(int z) { this(z(1)); super.k(3); this.m(4); A.this.n(5); A.super.o(6); }
+  static { p(1); }
+  { q(1); }
+  abstract int r();
+  native void s() throws Z;
+  int t = u(1), v = 2;
+  static final int w = x(1), y[] = {1, 2}, z = a < b ? c(1, 2) : d;
+  static final Map<A, B> aa = new HashMap<A, B>() {{ put(1, 2); }}, bb = Foo.<A, B>bar(1), cc = null;
+  static final Supplier<A> dd = Foo<A, B>::new, ee = (a, b) -> f(a);
+  Runnable ff = () -> { gg(1); class Local { void lm() { ln(1); } } };
+  void hh() {
+    Runnable r = () -> { ii(1); };
+    r.run();
+    foo(x -> jj(x), y -> { return kk(y); }, Foo::ll);
+    class Local2 extends A { int a = mm(1); void nn() { oo(1); } { pp(1); } }
+    qq(new B(rr(1)) { int c = ss(1); void tt() { uu(1); } { vv(2); } }).ww(1);
+    switch (xx(1)) { case 1: yy(1); break; case 2: zz(1); default: ab(1); }
+    int k = switch (x) { case A -> ac(1); case B, C -> { yield ad(1); } default -> throw ae(1); };
+    if (o instanceof P(int x, Q(var y)) && af(1)) { ag(1); }
+    switch (o) { case P(int x) when ah(x) -> ai(1); case R r when r.aj() -> ak(1); case null, default -> al(1); }
+    for (int i = am(1); an(i); ao(i)) ap(i);
+    try (var z = aq(1); y) { ar(1); } catch (E | F e) { as(1); } finally { at(1); }
+    synchronized (au(1)) { av(1); }
+    assert aw(1) : ax(1);
+    int[] arr = { ay(1), az(2) }; arr[ba(1)] = bb(1);
+    ((Foo) bc(1)).bd(2); (Foo) be(1); ((Foo) x).bf(1); a.new B(bg(1)).bh(1);
+    String s = """
+      text "quoted" \""" call(1)
+      """.formatted(1);
+    label: while (true) { bi(1); continue label; }
+    do { bj(1); } while (bk(1));
+    List<String> l = new ArrayList<>(bl(1)); a < bm(1); b > bn(1);
+    var x = bo(1)[0].bp(1); Outer.Inner<T>.X y = null; int.class.getName(); int[].class.getName();
+    return;
+  }
+  interface I2 extends J, K<L> { int C = bq(1); void br(); default void bs() { bt(1); } Runnable R = () -> bu(1); static void bv() {} }
+  enum E2 implements M { X, Y(bw(1)) { void bx() { by(1); } }, Z { }; private static final int q = 1; E2() {} void bz() { ca(1); } }
+  enum E3 { A, B, }
+  enum E4 { ; void cb() {} }
+  record R2<T>(int a, @N String b) implements S { static int z = 1; R2 { cc(1); } R2(int a) { this(a, cd(1)); } void ce() { cf(1); } }
+  @interface An { int value() default 1; String[] names() default {}; int C = cg(1); class In { void ch() {} } }
+  sealed interface S1 permits T1, T2 {} non-sealed class T1 implements S1 {} final class T2 implements S1 {}
+  int record = 1; void record() { record(1); record.x(1); int record = 2; }
+  char c = '\'', d = '"'; String e = "\"f(1)";
+}
+----
+package a.b;
+import static java.lang.Math.*;
+/** doc */
+class A<T extends B<C>> extends D<E> implements F, G<H> {
+  /** f */
+  static final int X = f(1), Y;
+  int z = g(2);
+  { h(3); }
+  static { i(4); }
+  A() { this(f(1)); super.foo(); }
+  /** m */ // x
+  <T> @N T m(final int a, String... b) throws E, F { return a < b ? f(1) : g(2); }
+  int n()[] { yield (x); yield(x); yield x(1); int yield = 1; }
+  abstract void o();
+  enum P implements Q { R(f(1)) { void s() {} }, S, ; void t() { u(); } }
+  record U(int a) { U { v(1); } int w() { return x(1); } }
+  @interface V { int value() default 1; int C = f(1); class W {} }
+  interface X2 extends Y, Z { int C = f(1), D = new A(){ void q() { r(1); } }.s(); default void t() { u(1); } }
+  void v() {
+    (Foo) (x).bar(); (T) y.z(1); ((T) y).z(1); (y)(1);
+    new A<B>(f(1)) { int q() { return 1; } static int R = f(1); }.g();
+    outer.new Inner(f(2)).h(1);
+    x.<T>foo(1); this.<T>foo(2); X::foo; f(X::new);
+    int[] a = new int[f(1)], b = {f(2), g(3)}; new int[]{f(1)}.length.x();
+    switch (f(1)) { case A, B -> g(2); case Point(int x, var y) when (f(3)) -> { h(4); } case Foo q when q.r(1) -> s(); default -> t(); }
+    if (x instanceof Point(int a, B(c d)) && f(1)) g(2);
+    @SuppressWarnings("x") final class L { void m() { n(1); } int k = f(1); int j() { return 1; } }
+    synchronized (f(1)) { g(2); }
+    Runnable r = () -> { f(1); }; foo((a, b) -> g(a), c -> { h(c); });
+    for (int i = f(0); i < g(1); h(2)) i(3); for (A x : f(1)) g(2);
+    try (A x = f(1); y) { } catch (A | B e) { g(e); } finally { h(); }
+    label: while (f(1)) { break label; }
+    int x = switch (y) { case 1: yield f(1); default: yield 2; };
+    A.super.foo(1); super.foo(2); A.this.foo(3); String[].class.foo(); int.class.foo();
+    foo(1)[2].bar(3); "a".b("c" + d(1)); """
+      x " y """.formatted(z(1)); record(1); record.x(2); var record = 1; assert f(1) : g(2);
+    ((A) b).c(((D) e).f()); f(a < b, c > d); List<A<B>> q = f(1); a >> f(1); 
+  }
+}
+void top() { x(1); }
+int y = f(1);
+----
+void main() { println("x"); }
+int x = f(1);
+static final int Y = g(2);
+String name() { return "a"; }
+h(3);
+if (a(1)) { b(2); }
+class A { int B; ; }
+;
+interface C {}
+----
+class A {
+  void a() {
+    yield(1);
+    yield (f(2));
+    yield (3) + 4;
+    yield (5).b();
+    yield((6));
+    yield();
+    yield(7, 8);
+    x.yield(9);
+    int y = yield(10);
+    yield = 3;
+    yield.a(11);
+    yield[0] = 1;
+    yield::b;
+    yield -1;
+    yield ++x;
+    yield !x;
+    yield new B(12);
+    yield "a".c(13);
+    yield switch (x) { default -> d(14); };
+    yield (a) -> e(15);
+    yield (int) f(16);
+    if (z) yield(17);
+    if (z) yield (18) + 1; else yield(19);
+    return yield(20);
+  }
+}
+----
+class A {
+  void a() {
+    foo.<A>many(1);
+    this.<A, B>many(3);
+    super.<A>many(4);
+    a.b.<C<D>>many(5).<E[]>more(6);
+    new <T>A<U>(7).<V>x(8);
+    A.<T>b(9)[0].<T>c(10);
+    x = a < b > many(12);
+    A::<T>b;
+    A.super.<T>x(14);
+    a.<@N T>b(15);
+    a.<int[]>b(16); a.<? extends T>c(17);
+  }
+}
+----
+/** Док. */
+class A {
+  /** Метод. */
+  void f() {
+    g(1);
+  }
+}
+
+----
+class A { int f(){return 1;} }
+----
+class Имя { void метод() { вызов(1); } String s = "\"}"; char c = '}'; }
+----
+/** Точка. */
+public record Point<T extends Number>(int x, @NotNull int y) implements Shape, Comparable<Point<T>> {
+    static final int ZERO = zero();
+    /** Краткий конструктор. */
+    public Point {
+        check(x);
+        Runnable r = () -> inLambda(x);
+    }
+    Point(int x) { this(x, 0); init(x); }
+    int sum() { return add(x, y); }
+    record Inner(String s) {
+        Inner { trim(s); }
+    }
+    enum Kind implements Named { A(make()) { void f() { g(); } }, B; Kind() { } }
+}
+----
+class A { }
+class B extends Base { }
+class C extends Base<T> implements One, Two { }
+sealed interface Shape extends One, Two<X> permits Circle, Square { void draw(); }
+sealed class D extends Base permits E { }
+interface Empty { int N = count(); }
+@interface Mark { String value() default ""; }
+----
+record Point(int x, int y) implements Shape {
+    Point { check(x); }
+    int sum() { return add(x, y); }
+}
+----
+class A { }
+class B extends Base { }
+class C extends Base implements One, Two { }
+class D implements One { }
+interface I { }
+interface J extends One, Two { }

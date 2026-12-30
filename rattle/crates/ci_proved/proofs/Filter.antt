@@ -1,0 +1,58 @@
+-- Свойства отбора: в местах — только прошедшие записи, и ни одна прошедшая не пропала.
+from Rattle.ci_proved.specs use chosen
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use Bool, List, Option, Some, [], cond, false, true, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next
+from native.List use drop, get_elem?
+from std.Path use ap, refl, sym, ◌∙◌
+
+-- Следующая запись: место `at` берётся, если она прошла.
+pub chosen_next : (at : ℕ) (passed : List Bool) (pass : Bool) → get_elem? passed at ≡ Some pass
+    → chosen at (drop at passed) ≡ cond pass (at ∷ chosen (at + 1) (drop (at + 1) passed)) (chosen (at + 1) (drop (at + 1) passed))
+unfolding chosen
+chosen_next at passed pass found =
+    let next : suc at ≡ at + 1 = omega in
+    ap (chosen at) (drop_next passed at found)
+      ∙ ap (λ n. cond pass (at ∷ chosen n (drop (at + 1) passed)) (chosen n (drop (at + 1) passed))) next
+
+-- Каждое место отбора — место прошедшей записи.
+pub chosen_only : (from : ℕ) (passed : List Bool) (k i : ℕ) → get_elem? (chosen from passed) k ≡ Some i
+    → (from ≤ i) × (get_elem? passed (i - from) ≡ Some true)
+unfolding chosen
+chosen_only from [] k i found = absurd (grind found)
+chosen_only from (true ∷ rest) zero i found =
+    let same : from ≡ i = grind found in
+    let zero_at : i - from ≡ 0 = omega in
+    (omega, ap (get_elem? (true ∷ rest)) zero_at)
+chosen_only from (true ∷ rest) (suc k) i found = onward (chosen_only (suc from) rest k i found)
+  where
+    onward : (suc from ≤ i) × (get_elem? rest (i - suc from) ≡ Some true)
+        → (from ≤ i) × (get_elem? (true ∷ rest) (i - from) ≡ Some true)
+    onward (above, there) =
+        let step : i - from ≡ suc (i - suc from) = omega in
+        (omega, ap (get_elem? (true ∷ rest)) step ∙ there)
+chosen_only from (false ∷ rest) k i found = onward (chosen_only (suc from) rest k i found)
+  where
+    onward : (suc from ≤ i) × (get_elem? rest (i - suc from) ≡ Some true)
+        → (from ≤ i) × (get_elem? (false ∷ rest) (i - from) ≡ Some true)
+    onward (above, there) =
+        let step : i - from ≡ suc (i - suc from) = omega in
+        (omega, ap (get_elem? (false ∷ rest)) step ∙ there)
+
+-- Каждая прошедшая запись есть среди мест отбора.
+pub chosen_every : (from : ℕ) (passed : List Bool) (j : ℕ) → get_elem? passed j ≡ Some true
+    → (k : ℕ) × (get_elem? (chosen from passed) k ≡ Some (from + j))
+unfolding chosen
+chosen_every from [] j found = absurd (grind found)
+chosen_every from (true ∷ rest) zero found = (zero, ap Some omega)
+chosen_every from (false ∷ rest) zero found = absurd (grind found)
+chosen_every from (true ∷ rest) (suc j) found = onward (chosen_every (suc from) rest j found)
+  where
+    onward : ((k : ℕ) × (get_elem? (chosen (suc from) rest) k ≡ Some (suc from + j)))
+        → (k : ℕ) × (get_elem? (from ∷ chosen (suc from) rest) k ≡ Some (from + suc j))
+    onward (k, there) = (suc k, there ∙ ap Some omega)
+chosen_every from (false ∷ rest) (suc j) found = onward (chosen_every (suc from) rest j found)
+  where
+    onward : ((k : ℕ) × (get_elem? (chosen (suc from) rest) k ≡ Some (suc from + j)))
+        → (k : ℕ) × (get_elem? (chosen (suc from) rest) k ≡ Some (from + suc j))
+    onward (k, there) = (k, there ∙ ap Some omega)

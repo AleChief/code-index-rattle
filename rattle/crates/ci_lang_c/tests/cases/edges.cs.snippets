@@ -1,0 +1,29 @@
+class A { void M() { var s = $"abc{F()}def{G(1)}"; var t = $"x\"y{H()}"; K(); } }
+=>
+F M | A.M | 1-1 | () | void | - | - | - | - | a7f8dc49ff28
+C A | 1-1 | - | - | 6f2e23404d7b
+L M > F : 1
+L M > G : 1
+L M > H : 1
+L M > K : 1
+N 1
+---
+class A { void M() { var s = $@"a""b\{F()}
+c{G()}"; var t = $"{{H()}}{K()}"; L(); } }
+=>
+F M | A.M | 1-2 | () | void | - | - | - | - | 9c7812f6bf03
+C A | 1-2 | - | - | 08616204aba1
+L M > F : 1
+L M > G : 2
+L M > K : 2
+L M > L : 2
+N 2
+---
+class A { void M() { var s = $"""a "b" {F()} c""" + $$"""{G()} {{H()}}"""; K(); } }
+=>
+F M | A.M | 1-1 | () | void | - | - | - | - | f4e79371833c
+C A | 1-1 | - | - | c43ec2ceaf01
+L M > F : 1
+L M > H : 1
+L M > K : 1
+N 1

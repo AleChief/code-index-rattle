@@ -1,0 +1,18 @@
+const A = <T,>(x: T) => <div>{f(x)}</div>; const B: FC<P> = ({ a }) => { return <C<D> x={g(1)} {...h(2)}>{(y: string) => <E>{y}</E>}</C>; };
+----
+const a = <T extends unknown>(x: T) => x; function b<T>() { return <T />; } const c = b<string>(); const d = <T,>() => { e(1) };
+----
+const x = cond ? <A>{b(1)}</A> : (c as D)(2); const y = a && <B/>; const z = [<C key="1"/>, <D/>];
+----
+return <a href="x">it's {a} "q" // not comment /* nor */ {/* yes */} {`t${b(1)}`}</a>
+----
+const x = a < b; const y = f<T>(1) > 2; const s = useState<string | null>(null); const r = useRef<HTMLDivElement>(null!);
+----
+<A b={<C/>} c=<D/> d={() => { e(1) }}/>; <A>{...b(2)}</A>; <A>
+  text
+  {" "}
+</A>;
+----
+const x = <A render={() => (<B>{c.map((d) => (<E key={d.id} onClick={async () => await f(d)} />))}</B>)} />;
+----
+const a = <T extends /* c */ any>({ b }) => { f(1) }; const c = </* d */ T b={c}/>; g(2)

@@ -1,0 +1,12 @@
+[package]
+name = "guard-index"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+ci_base = { path = "../../crates/ci_base" }
+ci_index = { path = "../../crates/ci_index" }
+rusqlite = "0.41"
+zstd = "0.14"

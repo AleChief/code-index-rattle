@@ -1,0 +1,14 @@
+[package]
+name = "ci_bsl_parts_reference"
+version = "0.0.0"
+edition = "2024"
+default-run = "ci_bsl_parts_reference"
+[workspace]
+[dependencies]
+ci_base = { path = "../../crates/ci_base" }
+ci_bsl_base = { path = "../../crates/ci_bsl_base" }
+ci_bsl_parts = { path = "../../crates/ci_bsl_parts" }
+ci_json = { path = "../../crates/ci_json" }
+unicode-normalization = "=0.1.26"
+[profile.release]
+debug = 1

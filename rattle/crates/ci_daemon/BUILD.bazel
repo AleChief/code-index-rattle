@@ -1,0 +1,21 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "ci_daemon",
+    const_eval = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        "//crates/ci_base",
+        "//crates/ci_json",
+        "//crates/ci_config",
+        "//crates/ci_http",
+        "//crates/ci_memory",
+        "//crates/ci_index",
+        "//crates/ci_tools",
+        "//crates/ci_bsl",
+        "//crates/ci_bsl_base",
+        "//crates/ci_bsl_graph",
+        "//crates/ci_bsl_tools",
+        "@rattle//library/std",
+    ],
+)

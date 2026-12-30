@@ -1,0 +1,21 @@
+[package]
+name = "ci_mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ci_base = { path = "../ci_base" }
+ci_bsl = { path = "../ci_bsl" }
+ci_bsl_base = { path = "../ci_bsl_base" }
+ci_config = { path = "../ci_config" }
+ci_daemon = { path = "../ci_daemon" }
+ci_git = { path = "../ci_git" }
+ci_http = { path = "../ci_http" }
+ci_memory = { path = "../ci_memory" }
+ci_index = { path = "../ci_index" }
+ci_json = { path = "../ci_json" }
+ci_match = { path = "../ci_match" }
+ci_proved = { path = "../ci_proved" }
+ci_toml = { path = "../ci_toml" }
+ci_tools = { path = "../ci_tools" }

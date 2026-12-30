@@ -1,0 +1,17 @@
+F f1 | A.f1 | 17-17 | () | void | - | - | - | - | ff0b2aa39552
+F f2 | A.f2 | 22-22 | () | void | - | - | - | - | c94439276910
+F f3 | A.f3 | 27-27 | () | void | /** doc of f3 */ | - | - | - | c5d9ddb7bf09
+F f4 | A.f4 | 29-29 | () | void | /** doc of f4 */ | - | - | - | 8d59be4cac62
+F f5 | A.f5 | 31-43 | (object a, object b, object c) | object | - | - | - | - | 56b784bad265
+C A | 12-44 | : /* j */ B, // k\n    IC | /// <summary>A</summary> | 7fdd6f2c13f6
+I System | - | - | using | 3
+I System.Text | - | - | using | 4
+I System.IO | - | - | using | 6
+I System.Linq | - | Alias | using | 7
+V x | 1 | 25
+L f5 > B : 34
+L f5 > B : 36
+L f5 > B : 38
+L f5 > with : 41
+L f5 > T : 42
+N 46

@@ -1,0 +1,15 @@
+[package]
+name = "fuzz"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[dependencies]
+regex = "=1.13.1"
+regex-automata = "=0.4.18"
+globset = "=0.4.20"
+toml = "=0.8.23"
+ci_match = { path = "../../crates/ci_match" }
+[profile.release]
+debug = 1
+overflow-checks = true
+debug-assertions = true

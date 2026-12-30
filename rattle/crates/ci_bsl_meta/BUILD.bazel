@@ -1,0 +1,13 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "ci_bsl_meta",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//crates/ci_base",
+        "//crates/ci_bsl_base",
+        "//crates/ci_json",
+        "//crates/ci_xml",
+        "@rattle//library/std",
+    ],
+)

@@ -1,0 +1,75 @@
+F __construct | C::__construct | 24-24 | (private int $a = 1, protected ?string $b = null) | - | /** Doc method */ | - | - | - | 724cc7d824c7
+F sf | C::sf | 26-27 | (int ...$x) | ?static | /** doc2 */ | - | - | - | 5371d3192589
+F ab | C::ab | 29-29 | (array $x = [1, 2]) | int|string | - | - | - | - | 732b8ae94ed9
+F ref | C::ref | 30-30 | () | - | - | - | - | - | 655d0f7c074b
+F m | I::m | 32-32 | () | - | - | - | - | - | 699641f4d09d
+F tm | T::tm | 33-33 | () | - | - | - | - | - | 4b7db246e4c4
+F label | Suit::label | 34-34 | () | string | - | - | - | - | b25211259ffc
+F gen | - | 37-37 | (int $n, &$ref, callable $c = null) | \\Generator | - | - | - | - | 2c6447424f4a
+F anon | - | 41-41 | () | - | - | - | - | - | c7fac1af73e6
+F cond | - | 57-57 | () | - | - | - | - | - | 54c82c8f2951
+C C | 17-31 | extends Base implements I1, \\N\\I2 | /** Doc class */ | 8a05dcd84d76
+C I | 32-32 | extends A, B | - | 8c234fa1eea0
+C T | 33-33 | - | - | c3a79a8748aa
+C Suit | 34-34 | implements HasLabel | - | 0ae80485cbf1
+C F1 | 35-35 | - | - | bea91bbcb2d9
+C F2 | 36-36 | - | - | 1348d35eee86
+I A\\B | - | - | use | 8
+I A\\C | - | D | use | 9
+I E | - | - | use | 9
+I F\\g | - | - | use | 10
+I G\\H | - | - | use | 11
+I G\\I | - | J | use | 11
+I X\\Y | - | - | use | 12
+I __DIR__ . '/x.php' | - | - | require | 13
+I ('y.php') | - | - | include | 14
+I k('z.php') | - | - | require | 15
+V $z | require k('z.php') | 15
+V $fn | function (int $a) use ($x): int { return k(7); } | 39
+V $arrow | fn($x) => k(8) | 40
+V $obj | new class(k(9)) extends Base { public function anon() { return k(10); } } | 41
+V $obj2 | new Foo(k(11)) | 42
+V $a['b'] | k(12) | 43
+V $a->b | 1 | 44
+V [$p, $q] | k(13) | 45
+V list($p, $q) | k(14) | 46
+V $x | $y = 5 | 48
+L <module> > k : 15
+L <module> > k : 21
+L __construct > __construct : 24
+L sf > make : 27
+L ref > c : 30
+L ref > b : 30
+L ref > d : 30
+L ref > e : 30
+L ref > $f : 30
+L ref > $g : 30
+L ref > $m : 30
+L ref > $n : 30
+L ref > $z : 30
+L tm > k : 33
+L label > k : 34
+L gen > k : 37
+L gen > k : 37
+L <module> > k : 39
+L <module> > k : 40
+L <module> > k : 41
+L anon > k : 41
+L <module> > k : 42
+L <module> > k : 43
+L <module> > k : 45
+L <module> > k : 46
+L <module> > b : 49
+L <module> > k : 49
+L <module> > h : 52
+L <module> > k : 57
+L <module> > isset : 58
+L <module> > empty : 58
+L <module> > k : 58
+L <module> > k : 59
+L <module> > k : 61
+L <module> > k : 61
+L <module> > k : 61
+L <module> > eval : 62
+L <module> > k : 64
+N 67

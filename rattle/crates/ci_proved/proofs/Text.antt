@@ -1,0 +1,108 @@
+-- Строка JSON: как складывается запись из кусков и почему в ней нет переводов строки.
+from Rattle.ci_proved.specs use
+    Escaped, OneLine, Written, another, backslash, backspace, code, digit, end, escaped, form_feed, line_feed,
+    nothing, plain, quote, return, tab
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use take_next
+from Rattle.core.specs.Text.Str use between
+from Rattle.core.specs.Text.Utf8 use encode
+from RattleGenerated.Prelude use Option, Some
+from native.Bool use ltb
+from native.List use drop, drop-append, drop_of_length-le, get_elem?, length, length-take_of_le, take, take_of_length-le
+from std.Bool use Bool, cond, false, true
+from std.List use List, [], append-nil, append_assoc, ◌++◌, ◌∷◌
+from std.Logic use ◌≢◌
+from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
+
+pub written_append : {t s w v : List ℕ} → Written t w → Written s v → Written (t ++ s) (w ++ v)
+written_append end more = more
+written_append (plain a b c rest) more = plain a b c (written_append rest more)
+written_append {s} {v} (escaped {byte} {one} {text} {written} e rest) more =
+    subst (λ l. Written (byte ∷ (text ++ s)) l) (sym (append_assoc one written v))
+      (escaped e (written_append rest more))
+
+-- Байт без экранирования остаётся в куске, который ещё не дописан.
+pub grows : (text : List ℕ) (start at byte : ℕ) → get_elem? text at ≡ Some byte → start ≤ at → at < length text
+    → between text start (at + 1) ≡ between text start at ++ [ byte ]
+grows text start at byte is order inside =
+    let none_cut : start - length (take at text) ≡ 0 = omega (length-take_of_le at text omega, order) in
+    ap (λ l. drop start l) (take_next text at is) ∙ drop-append start (take at text) [ byte ]
+      ∙ ap (λ n. drop start (take at text) ++ drop n [ byte ])
+          none_cut
+
+pub nothing_between : (text : List ℕ) (at : ℕ) → at ≤ length text → between text at at ≡ []
+nothing_between text at inside = drop_of_length-le (take at text) (omega (length-take_of_le at text inside))
+
+mod _ (text : List ℕ) (start at byte : ℕ) (written : List ℕ)
+    (before : Written (take at text) (written ++ between text start at))
+    (is : get_elem? text at ≡ Some byte) (inside : at < length text) where
+
+  pub goes_plain : start ≤ at → 32 ≤ byte → byte ≢ 34 → byte ≢ 92
+      → Written (take (at + 1) text) (written ++ between text start (at + 1))
+  goes_plain order a b c =
+      rw (grows text start at byte is order inside, take_next text at is)
+        (subst (λ l. Written (take at text ++ [ byte ]) l) (append_assoc written (between text start at) [ byte ])
+          (written_append before (plain a b c end)))
+
+  pub goes_escaped : (one : List ℕ) → Escaped byte one
+      → Written (take (at + 1) text) (((written ++ between text start at) ++ one) ++ between text (at + 1) (at + 1))
+  goes_escaped one e =
+      rw (nothing_between text (at + 1) omega, take_next text at is)
+        (subst (λ l. Written (take at text ++ [ byte ]) l)
+          (sym (append_assoc (written ++ between text start at) one []))
+          (written_append before (escaped e end)))
+
+pub goes_to_end : (text : List ℕ) (start at : ℕ) (written : List ℕ) → length text ≤ at
+    → Written (take at text) (written ++ between text start at) → Written text (written ++ drop start text)
+goes_to_end text start at written all before =
+    subst (λ l. Written l (written ++ drop start l)) (take_of_length-le text all) before
+
+-- Как складывается всё дописанное.
+pub joined : (old written middle one : List ℕ)
+    → ((old ++ ([ 34 ] ++ written)) ++ middle) ++ one ≡ old ++ ([ 34 ] ++ ((written ++ middle) ++ one))
+joined old written middle one =
+    ap (λ l. l ++ one) (append_assoc old ([ 34 ] ++ written) middle)
+      ∙ append_assoc old (([ 34 ] ++ written) ++ middle) one
+
+-- ---- Одна строка
+
+one_line_append : {a b : List ℕ} → OneLine a → OneLine b → OneLine (a ++ b)
+one_line_append nothing later = later
+one_line_append (another large rest) later = another large (one_line_append rest later)
+
+digit_large : (value : ℕ) → 32 ≤ digit value
+digit_large value = by_size (ltb value 10)
+  where
+    by_size : (b : Bool) → 32 ≤ cond b (48 + value) (87 + value)
+    by_size true = omega
+    by_size false = omega
+
+escaped_one_line : {byte : ℕ} {one : List ℕ} → Escaped byte one → OneLine one
+escaped_one_line quote = another omega (another omega nothing)
+escaped_one_line backslash = another omega (another omega nothing)
+escaped_one_line backspace = another omega (another omega nothing)
+escaped_one_line form_feed = another omega (another omega nothing)
+escaped_one_line line_feed = another omega (another omega nothing)
+escaped_one_line return = another omega (another omega nothing)
+escaped_one_line tab = another omega (another omega nothing)
+escaped_one_line (code {byte} _) =
+    another omega (another omega (another omega (another omega
+      (another (digit_large (byte / 16)) (another (digit_large (byte % 16)) nothing)))))
+
+written_one_line : {text written : List ℕ} → Written text written → OneLine written
+written_one_line end = nothing
+written_one_line (plain large _ _ rest) = another large (written_one_line rest)
+written_one_line (escaped e rest) = one_line_append (escaped_one_line e) (written_one_line rest)
+
+pub quoted_one_line : {text written : List ℕ} → Written text written → OneLine ([ 34 ] ++ (written ++ [ 34 ]))
+quoted_one_line is = another omega (one_line_append (written_one_line is) (another omega nothing))
+
+-- Цифра — один байт.
+pub digit_byte : (value : ℕ) → value < 16 → encode (digit value) ≡ [ digit value ]
+digit_byte value small = one_byte (digit value) (by_size (ltb value 10) refl)
+  where
+    by_size : (b : Bool) → ltb value 10 ≡ b → digit value < 128
+    by_size true e = rw e omega
+    by_size false e = rw e omega
+    one_byte : (c : ℕ) → c < 128 → encode c ≡ [ c ]
+    one_byte c less = let test : ltb c 128 ≡ true = grind in rw test refl

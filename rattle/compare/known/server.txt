@@ -1,0 +1,250 @@
+# Известные отличия порта от оригинала. Пишет compare/known.py --update, причины — в DIFFERENCES.md крейтов.
+protocol: РАЗНИЦА тело: не UTF-8
+  оригинал: ('415', {}, 'fail to deserialize request body invalid unicode code point at line 1 column 35')
+  порт:     ('415', {}, 'fail to deserialize request body тело не в UTF-8')
+cli: РАЗНИЦА []
+  stderr, оригинал:
+    Высокопроизводительный индексатор кода с MCP-протоколом
+
+    Usage: PROGRAM <COMMAND>
+
+    Commands:
+      serve             Запустить MCP-сервер (read-only). Индексацию ведёт отдельный демон; этот режим используется Claude Code и другими клиентами как MCP-транспорт
+      index             Проиндексировать директорию (однократно)
+      stats             Показать статистику базы данных
+      query             Быстрый поиск символа (функции, классы, переменные, импорты по точному имени)
+      init              Создать конфигурацию .PROGRAM/config.json с настройками по умолчанию
+      clean             Удалить из индекса файлы, которых нет на диске
+      search-function   Полнотекстовый поиск функций по имени/телу (FTS)
+      search-class      Полнотекстовый поиск классов по имени/телу (FTS)
+      get-function      Получить функцию по точному имени
+      get-class         Получить класс по точному имени
+      get-callers       Кто вызывает данную функцию (callers)
+      get-callees       Что вызывает данная функция (callees)
+      get-imports       Получить импорты файла или модуля
+      get-file-summary  Карта файла: все функции, классы, импорты, переменные
+      search-text       Полнотекстовый поиск по текстовым файлам
+      grep-body         Поиск подстроки или regex в телах функций и классов (в отличие от FTS, поддерживает точки и спецсимволы)
+      daemon            Управление фоновым демоном индексации
+      help              Print this message or the help of the given subcommand(s)
+
+    Options:
+      -h, --help     Print help
+      -V, --version  Print version
+  stderr, порт:
+    Индексатор кода с протоколом MCP — перенос PROGRAM на Rattle
+
+    Usage: PROGRAM <COMMAND>
+
+    Commands:
+      serve             Запустить MCP-сервер (read-only)
+      index             Проиндексировать директорию (однократно)
+      stats             Показать статистику индекса
+      query             Быстрый поиск символа (функции, классы, переменные, импорты по точному имени)
+      init              Создать конфигурацию .PROGRAM/config.json с настройками по умолчанию
+      clean             Удалить из индекса файлы, которых нет на диске
+      search-function   Полнотекстовый поиск функций по имени/телу
+      search-class      Полнотекстовый поиск классов по имени/телу
+      get-function      Получить функцию по точному имени
+      get-class         Получить класс по точному имени
+      get-callers       Кто вызывает данную функцию (callers)
+      get-callees       Что вызывает данная функция (callees)
+      get-imports       Получить импорты файла или модуля
+      get-file-summary  Карта файла: все функции, классы, импорты, переменные
+      search-text       Полнотекстовый поиск по текстовым файлам
+      grep-body         Поиск подстроки или regex в телах функций и классов
+      enrich            Получить у языковой модели слова для поиска процедур 1С
+      call              Вызвать один инструмент MCP и напечатать его ответ (нет в оригинале)
+      daemon            Управление фоновым демоном индексации
+      help              Print this message or the help of the given subcommand(s)
+
+    Options:
+      -h, --help     Print help
+      -V, --version  Print version
+cli: РАЗНИЦА ['ind']
+  stderr, оригинал:
+    error: unrecognized subcommand 'ind'
+
+      tip: some similar subcommands exist: 'init', 'index'
+
+    Usage: PROGRAM <COMMAND>
+
+    For more information, try '--help'.
+  stderr, порт:
+    error: unrecognized subcommand 'ind'
+
+    Usage: PROGRAM <COMMAND>
+
+    For more information, try '--help'.
+cli: РАЗНИЦА ['index', '--force=1']
+  stderr, оригинал:
+    error: unexpected value '1' for '--force' found; no more were expected
+
+    Usage: PROGRAM index --force [PATH]
+
+    For more information, try '--help'.
+  stderr, порт:
+    error: unexpected value '1' for '--force' found; no more were expected
+
+    Usage: PROGRAM index [OPTIONS] [PATH]
+
+    For more information, try '--help'.
+cli: РАЗНИЦА ['daemon']
+  stderr, оригинал:
+    Управление фоновым демоном индексации
+
+    Usage: PROGRAM daemon <COMMAND>
+
+    Commands:
+      run     Запустить демон в foreground (вызывается Scheduled Task / systemd / launchd)
+      status  Показать статус демона (GET /health)
+      reload  Попросить демон перечитать конфиг (POST /reload)
+      stop    Остановить демон (POST /stop)
+      help    Print this message or the help of the given subcommand(s)
+
+    Options:
+      -h, --help  Print help
+  stderr, порт:
+    Управление фоновым демоном индексации
+
+    Usage: PROGRAM daemon <COMMAND>
+
+    Commands:
+      run     Запустить демон в foreground (вызывается Scheduled Task / systemd / launchd)
+      start   Объяснить, как запустить демон в фоне: сам порт процессов не запускает
+      status  Показать статус демона (GET /health)
+      reload  Попросить демон перечитать конфиг (POST /reload)
+      stop    Остановить демон (POST /stop)
+      help    Print this message or the help of the given subcommand(s)
+
+    Options:
+      -h, --help  Print help
+cli: РАЗНИЦА ['-V']
+  stdout, оригинал:
+    PROGRAM VERSION
+  stdout, порт:
+    PROGRAM VERSION (перенос PROGRAM VERSION)
+cli: РАЗНИЦА ['--version']
+  stdout, оригинал:
+    PROGRAM VERSION
+  stdout, порт:
+    PROGRAM VERSION (перенос PROGRAM VERSION)
+cli: РАЗНИЦА ['stats']
+  stderr, оригинал:
+    Error: Не удалось открыть БД (readonly): $DIR/r/.PROGRAM/INDEX
+
+    Caused by:
+        0: unable to open database file: $DIR/r/.PROGRAM/INDEX
+        1: Error code 14: unable to open database file
+  stderr, порт:
+    Error: Не удалось открыть индекс (readonly): $DIR/r/.PROGRAM/INDEX: No such file or directory (os error 2)
+cli: РАЗНИЦА ['query', 'helper']
+  stderr, оригинал:
+    Error: Не удалось открыть БД (readonly): $DIR/r/.PROGRAM/INDEX
+
+    Caused by:
+        0: unable to open database file: $DIR/r/.PROGRAM/INDEX
+        1: Error code 14: unable to open database file
+  stderr, порт:
+    Error: Не удалось открыть индекс (readonly): $DIR/r/.PROGRAM/INDEX: No such file or directory (os error 2)
+cli: РАЗНИЦА ['clean']
+  stderr, оригинал:
+    Error: Не удалось открыть файл блокировки $DIR/r/.PROGRAM/index.lock.lck: No such file or directory (os error 2)
+  stderr, порт:
+    Error: Не удалось открыть индекс (readonly): $DIR/r/.PROGRAM/INDEX: No such file or directory (os error 2)
+cli: РАЗНИЦА ['stats', '--path', 'none']
+  stderr, оригинал:
+    Error: Не удалось открыть БД (readonly): none/.PROGRAM/INDEX
+
+    Caused by:
+        0: unable to open database file: none/.PROGRAM/INDEX
+        1: Error code 14: unable to open database file
+  stderr, порт:
+    Error: Не удалось открыть индекс (readonly): none/.PROGRAM/INDEX: No such file or directory (os error 2)
+cli: РАЗНИЦА ['index', 'none']
+  код, оригинал:
+    0
+  код, порт:
+    1
+  stdout, оригинал:
+    Индексация завершена за N TIME (ядро N + extras N + сброс на диск N)
+      Найдено файлов:        0
+      Проиндексировано:      0
+      Без изменений:         0
+      Не индексируется:      0
+      Удалено из индекса:    0
+  stdout, порт:
+
+  stderr, оригинал:
+
+  stderr, порт:
+    Error: none: No such file or directory (os error 2)
+cli: РАЗНИЦА ['index', 'README.md']
+  stderr, оригинал:
+    Error: Не удалось создать директорию "$DIR/r/README.md/.PROGRAM": Not a directory (os error 20)
+  stderr, порт:
+    Error: README.md: это не папка
+cli: РАЗНИЦА ['search-function', '']
+  stderr, оригинал:
+    Error: fts5: syntax error near ""
+
+    Caused by:
+        Error code 1: SQL logic error
+  stderr, порт:
+    Error: fts5: syntax error near ""
+cli: РАЗНИЦА ['search-text', '']
+  stderr, оригинал:
+    Error: fts5: syntax error near ""
+
+    Caused by:
+        Error code 1: SQL logic error
+  stderr, порт:
+    Error: fts5: syntax error near ""
+cli: РАЗНИЦА ['grep-body', '--regex', '(']
+  stderr, оригинал:
+    Error: regex parse error:
+        (
+        ^
+    error: unclosed group
+
+    Caused by:
+        Error code 1: SQL logic error
+  stderr, порт:
+    Error: regex parse error:
+        (
+        ^
+    error: unclosed group
+cli: РАЗНИЦА ['index']
+  stderr, оригинал:
+    Error: $DIR/r/.PROGRAM/config.json
+
+    Caused by:
+        EOF while parsing an object at line 1 column 1
+  stderr, порт:
+    Error: Загрузка IndexConfig: $DIR/r/.PROGRAM/config.json: EOF while parsing an object at line 1 column 1
+cli: РАЗНИЦА ['index']
+  stderr, оригинал:
+    Error: $DIR/r/.PROGRAM/config.json
+
+    Caused by:
+        invalid type: string "x", expected usize at line 1 column 32
+  stderr, порт:
+    Error: Загрузка IndexConfig: $DIR/r/.PROGRAM/config.json: поле `max_code_file_size_bytes`: ожидалось целое неотрицательное число
+cli: РАЗНИЦА ['index']
+  код, оригинал:
+    0
+  код, порт:
+    1
+  stdout, оригинал:
+    Индексация завершена за N TIME (ядро N + extras N + сброс на диск N)
+      Найдено файлов:        5
+      Проиндексировано:      0
+      Без изменений:         5
+      Не индексируется:      0
+      Удалено из индекса:    0
+  stdout, порт:
+
+  stderr, оригинал:
+
+  stderr, порт:
+    Error: Загрузка IndexConfig: $DIR/r/.PROGRAM/config.json: ожидался объект JSON

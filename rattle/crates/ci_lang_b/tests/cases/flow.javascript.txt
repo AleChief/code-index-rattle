@@ -1,0 +1,60 @@
+export function a(b: B, c?: C = d()): Promise<D> { e(); }
+----
+// @flow strict
+export default function a({b, c}: B): React.Node { return d(b); }
+const e = <T>(f: T): T => g(f);
+const h = <T: Object>(i: T): ?T => j(i);
+const k = async (l: ?L): Promise<L> => { await m(l); };
+----
+/**
+ * @noflow
+ */
+class A<+T: B, -U = C> extends D<T, U> implements E {
+  +f: ?string = g();
+  static h: Array<?I> = [];
+  j: (string, ?number) => void;
+  k = (l: L): void => { m(); };
+  n(o: O): p => void { q(); }
+}
+----
+type A = {| +b: string, c(d: string): void, [key: string]: D, ...E |};
+export type F = (g: string => void, ...Array<number>) => {h: () => void};
+opaque type I: string = string;
+export opaque type J = K;
+import type {L, M as N} from './l';
+import typeof O from './o';
+import {type P, typeof Q, r} from './p';
+export type {S} from './s';
+t();
+----
+// @flow
+declare function a(b: B): C;
+declare var d: D;
+declare export function e(f: F): G;
+declare module.exports: { h(i: I): J };
+declare opaque type K;
+l();
+----
+const a = (b: any);
+const c = ((d(a): any): E).f();
+const g: G<H> = i();
+let j = (k: string, l: (string => void)): (string => void) => m(k);
+----
+function a(b: mixed): boolean %checks { return c(b); }
+function d(e: mixed): boolean %checks(typeof e === 'f') { return g(e); }
+----
+// @flow
+export default component A(b: B, 'c' as d: D, ...e: E) renders F { g(); }
+component H() { i(); }
+hook useJ(k: K): L { return m(k); }
+function n(o: component(...p: any)): component(p: P) renders? Q { return r(o); }
+----
+// @flow
+const a = b ? (c) : d => e();
+const f = b ? (c: C): D => g() : h();
+const i = <A<B> c={d()}>{e()}</A>;
+if (a < b && c > (d)) { j(); }
+switch (k) { case l: m(); default: n(); }
+----
+function a(b) { return b ? c : { d: e(b) }; }
+f: for (;;) { g(); break f; }

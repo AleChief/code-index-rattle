@@ -1,0 +1,5 @@
+# Модель для `enrich`. В daemon.toml: url = "http://proxy:8090/api/v1/chat/completions"
+# Ключ порт шлёт сам, из переменной api_key_env.
+:8090 {
+	reverse_proxy https://openrouter.ai
+}

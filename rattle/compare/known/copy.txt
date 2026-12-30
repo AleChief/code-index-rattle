@@ -1,0 +1,43 @@
+# Известные отличия порта от оригинала. Пишет compare/known.py --update, причины — в DIFFERENCES.md крейтов.
+cases: ! tree_sparse_index: 0 True
+    /git/files/worktrees/dst/index/1
+      оригинал: "[3, ['0.txt', '0o100644', 2, True, '573541ac9702dd3969c9bc859d2b91ec1f7e6e56', 5, None], ['1.txt', '0o100644', 2, True, 'd00491fd7e5bb6fa28c517a0bb32b8b506539d4d', 5, None], ['2.txt', '0o100644', 2, True, '0cfbf08886fca9a91cb753ec8734c84fcbe52c9f', 5, None], ['p/0.txt', '0o100644', 4, True, '4efe31168be2121d58f1cf2c2bea89ed64bfec39', 7, None], ['p/1.txt', '0o100644', 4, True, '9294669ce8232e2d05ab39020437a2abd175a2d9', 7, None], ['p/2.txt', '0o100644', 4, True, '23d7f74e2fd1309bb4398928ed8096d18462e4d1', 7, None], ['p/q/0.txt', '0o100644', 6, True, '97dc24b6eed05ba38375b2ffb7d22b4d5965b246', 9, None], ['p/q/1.txt', '0o100644', 6, True, 'd196004a5830417669bb8ccb9d9a2f22cbbdd1dd', 9, None], ['p/q/2.txt', '0o100644', 6, True, '33254fd59f93eb8021d91a1b3e2177c982268a37', 9, None], ['p/q/deep/0.txt', '0o100644', 11, True, '3c8611a0c233b0e0de8284638e880ef5822fe0d2', 14, None], ['p/q/deep/1.txt', '0o100644', 11, True, 'a6b1b6756dae6fd77147c9f8946aa029abcae4e3', 14, None], ['p/q/deep/2.txt', '0o100644', 11, True, 'f6c4081a34c7c93ee495aacab3a165e838ef52f8', 14, None], ['p/z/', '0o40000', 0, False, 'eb4d1d0624f0f21be34acad125734317918792a8', 16388, '4000'], ['r/', '0o40000', 0, False, 'd8d08ff408010888d7fbc7d5bccfa178dacb4215', 16386, '4000'], ['s/', '0o40000', 0, False, '775ccf83a170b77ca40d423d4356d33db3dd32bb', 16386, '4000'], ['TREE', '00313520330a29f05d95c8c521b704271e1b1bc8576b911c7f507000313020320a0d2afe7836e3775d988150f947d56bf9752ba64171003620310aef3d42d2b2131dbda2fc758334364d4025ebafe164656570003320300aa09248206194a715d1ff8fc1c976e703a39810367a003120300aeb4d1d0624f0f21be34acad125734317918792a872003120300ad8d08ff408010888d7fbc7d5bccfa178dacb421573003120300a775ccf83a170b77ca40d423d4356d33db3dd32bb'], ['sdir', '']]"
+      порт:     "[3, ['0.txt', '0o100644', 2, True, '573541ac9702dd3969c9bc859d2b91ec1f7e6e56', 5, None], ['1.txt', '0o100644', 2, True, 'd00491fd7e5bb6fa28c517a0bb32b8b506539d4d', 5, None], ['2.txt', '0o100644', 2, True, '0cfbf08886fca9a91cb753ec8734c84fcbe52c9f', 5, None], ['p/0.txt', '0o100644', 4, True, '4efe31168be2121d58f1cf2c2bea89ed64bfec39', 7, None], ['p/1.txt', '0o100644', 4, True, '9294669ce8232e2d05ab39020437a2abd175a2d9', 7, None], ['p/2.txt', '0o100644', 4, True, '23d7f74e2fd1309bb4398928ed8096d18462e4d1', 7, None], ['p/q/0.txt', '0o100644', 6, True, '97dc24b6eed05ba38375b2ffb7d22b4d5965b246', 9, None], ['p/q/1.txt', '0o100644', 6, True, 'd196004a5830417669bb8ccb9d9a2f22cbbdd1dd', 9, None], ['p/q/2.txt', '0o100644', 6, True, '33254fd59f93eb8021d91a1b3e2177c982268a37', 9, None], ['p/q/deep/0.txt', '0o100644', 11, True, '3c8611a0c233b0e0de8284638e880ef5822fe0d2', 14, None], ['p/q/deep/1.txt', '0o100644', 11, True, 'a6b1b6756dae6fd77147c9f8946aa029abcae4e3', 14, None], ['p/q/deep/2.txt', '0o100644', 11, True, 'f6c4081a34c7c93ee495aacab3a165e838ef52f8', 14, None], ['p/z/0.txt', '0o100644', 0, False, '285db164819cf20c61cbc2e4dab00fe8beb7f914', 16393, '4000'], ['p/z/1.txt', '0o100644', 0, False, 'c8ed5867be6060bdff6a2d51393b7a5436764778', 16393, '4000'], ['p/z/2.txt', '0o100644', 0, False, '8cec823f0925fbc0c9d86fa931e315d2e0d862e2', 16393, '4000'], ['r/0.txt', '0o100644', 0, False, 'a35a34242df63bc67c53bc1710bd5a974f920111', 16391, '4000'], ['r/1.txt', '0o100644', 0, False, '8b824ca2d708d13255256c73f16ac5fdb1e394bd', 16391, '4000'], ['r/2.txt', '0o100644', 0, False, '536714f4816689e8e111a74ce57013c12cc4b8a8', 16391, '4000'], ['r/x/0.txt', '0o100644', 0, False, '30a089626744223631a327b55ecafd37dbaa902f', 16393, '4000'], ['r/x/1.txt', '0o100644', 0, False, '118ccc1fd4f44684f1f5586e763d544da6d12974', 16393, '4000'], ['r/x/2.txt', '0o100644', 0, False, '209235f4a6cad8103da2f9d092c95ab2b28a8d2b', 16393, '4000'], ['s/0.txt', '0o100644', 0, False, 'eb1fa4b3c74a587c75781750dbc46b5f9cd5629f', 16391, '4000'], ['s/1.txt', '0o100644', 0, False, '5769cdf78ab9c5baa10bfa8452dc236a815c95e8', 16391, '4000'], ['s/2.txt', '0o100644', 0, False, '97fc00de1ee53daf89f4a8dd06ed23da4c4be330', 16391, '4000'], ['s/t/0.txt', '0o100644', 0, False, '5d90b9d44d97ccf50a13fd8b0a15c24cd65ec923', 16393, '4000'], ['s/t/1.txt', '0o100644', 0, False, '60978761598a86da0e69f206971afc5ea78684a4', 16393, '4000'], ['s/t/2.txt', '0o100644', 0, False, 'e7d3ec259e1159e35f691377b4e2970bdb0b7e00', 16393, '4000'], ['TREE', '00323720330a29f05d95c8c521b704271e1b1bc8576b911c7f507000313220320a0d2afe7836e3775d988150f947d56bf9752ba64171003620310aef3d42d2b2131dbda2fc758334364d4025ebafe164656570003320300aa09248206194a715d1ff8fc1c976e703a39810367a003320300aeb4d1d0624f0f21be34acad125734317918792a872003620310ad8d08ff408010888d7fbc7d5bccfa178dacb421578003320300a976694e0e1d0325d6343f0c424034cfc17ece91673003620310a775ccf83a170b77ca40d423d4356d33db3dd32bb74003320300a4ef7a2c4921ef5a9b33b71fbe67cea31b7501d94']]"
+cases: ! ident_git_loses_data: 0 True
+    /git/diff
+      оригинал: 'diff --git a/a.c b/a.c\nindex b44591e..5692e3a 100644\n--- a/a.c\n+++ b/a.c\n@@ -1 +1 @@\n-x $Idx$Id: a$\n+x $Id$\n'
+      порт:     'diff --git a/a.c b/a.c\nindex b44591e..b5a90c0 100644\n--- a/a.c\n+++ b/a.c\n@@ -1 +1 @@\n-x $Idx$Id: a$\n+x $Idx$Id$\n'
+    /git/files/worktrees/dst/index/1/2/2
+      оригинал: '50'
+      порт:     '54'
+    /копия/a.c/2
+      оригинал: 'acd386774fb222c14dace10557625240890d923d95b1a1538bf3884b393c5bdc'
+      порт:     '4563487b4a6dce26dca8e82bd76708bef00f59284e6577838ed4ee75375ac728'
+cases: ! tree_replaces_stale_registration: 5 False
+    /git/files/packed-refs
+      оригинал: "['0o100644', '# pack-refs with: peeled fully-peeled sorted \\n']"
+      порт:     '—'
+cases: ! broken_index_of_worktree: 6 False
+    /git/files/packed-refs
+      оригинал: "['0o100644', '# pack-refs with: peeled fully-peeled sorted \\n']"
+      порт:     '—'
+    /отчёт/error/message
+      оригинал: 'file is not a database: Error code 26: file is not a database'
+      порт:     '$WORK/run/src/.code-index/index.rattle: это не файл индекса; индекс нужно построить заново'
+    /ход
+      оригинал: 'Проверка исходника и приёмника\nКопирование файлов\nВыравнивание времени файлов\nПеренос базы индекса\nfile is not a database: Error code 26: file is not a database\n'
+      порт:     'Проверка исходника и приёмника\nКопирование файлов\nВыравнивание времени файлов\nПеренос базы индекса\n$WORK/run/src/.code-index/index.rattle: это не файл индекса; индекс нужно построить заново\n'
+cases: ! broken_index_of_side_branch: 6 False
+    /отчёт/error/message
+      оригинал: 'file is not a database: Error code 26: file is not a database'
+      порт:     '$WORK/run/src/.code-index/index.rattle: это не файл индекса; индекс нужно построить заново'
+    /ход
+      оригинал: "Проверка исходника и приёмника\nКопирование файлов\nВыравнивание времени файлов\nПеренос базы индекса\nветка ветка/новая не удалена: git branch -d ветка/новая: error: the branch 'ветка/новая' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D ветка/новая'\nfile is not a database: Error code 26: file is not a database\n"
+      порт:     "Проверка исходника и приёмника\nКопирование файлов\nВыравнивание времени файлов\nПеренос базы индекса\nветка ветка/новая не удалена: git branch -d ветка/новая: error: the branch 'ветка/новая' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D ветка/новая'\n$WORK/run/src/.code-index/index.rattle: это не файл индекса; индекс нужно построить заново\n"
+cases: ! broken_index_of_copy: 6 False
+    /отчёт/error/message
+      оригинал: 'file is not a database: Error code 26: file is not a database'
+      порт:     '$WORK/run/src/.code-index/index.rattle: это не файл индекса; индекс нужно построить заново'
+    /ход
+      оригинал: 'Проверка исходника и приёмника\nКопирование файлов\nПеренос базы индекса\nfile is not a database: Error code 26: file is not a database\n'
+      порт:     'Проверка исходника и приёмника\nКопирование файлов\nПеренос базы индекса\n$WORK/run/src/.code-index/index.rattle: это не файл индекса; индекс нужно построить заново\n'

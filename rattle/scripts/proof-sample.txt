@@ -1,0 +1,113 @@
+# Что собирает и доказывает Rattle: цели с полями, условия доказанных функций, крейты, где cargo собирает другой код, суммы файлов сборки и
+# словаря условий.
+# Файл делает scripts/check-rules.py --update, сверяет он же. Каждая новая строка здесь — решение, а не формальность:
+# меньше условий или другое поле цели значит, что доказано меньше.
+ci_base: rattle_library(const_eval=True, name='ci_base', visibility=['//visibility:public'])
+ci_bsl: rattle_library(name='ci_bsl', visibility=['//visibility:public'])
+ci_bsl_base: rattle_library(name='ci_bsl_base', visibility=['//visibility:public'])
+ci_bsl_graph: rattle_library(name='ci_bsl_graph', visibility=['//visibility:public'])
+ci_bsl_meta: rattle_library(name='ci_bsl_meta', visibility=['//visibility:public'])
+ci_bsl_parts: rattle_library(name='ci_bsl_parts', visibility=['//visibility:public'])
+ci_bsl_sql: rattle_library(const_eval=True, name='ci_bsl_sql', visibility=['//visibility:public'])
+ci_bsl_store: rattle_library(name='ci_bsl_store', visibility=['//visibility:public'])
+ci_bsl_tools: rattle_library(const_eval=True, name='ci_bsl_tools', visibility=['//visibility:public'])
+ci_config: rattle_library(name='ci_config', visibility=['//visibility:public'])
+ci_copy: rattle_binary(name='ci_copy', visibility=['//visibility:public'])
+ci_copy: rattle_binary(name='ci_copy.o3', o3=True, visibility=['//visibility:public'], whole_program=True)
+ci_daemon: rattle_library(const_eval=True, name='ci_daemon', visibility=['//visibility:public'])
+ci_git: rattle_library(const_eval=True, name='ci_git', visibility=['//visibility:public'])
+ci_guard: rattle_library(const_eval=True, name='ci_guard', srcs=glob(['src/**'], exclude=['src/main.rs']), visibility=['//visibility:public'])
+ci_guard: rattle_binary(const_eval=True, name='code_index_guard', srcs=['src/main.rs'], visibility=['//visibility:public'])
+ci_guard: rattle_binary(const_eval=True, name='code_index_guard.o3', o3=True, srcs=['src/main.rs'], visibility=['//visibility:public'], whole_program=True)
+ci_http: rattle_library(const_eval=True, name='ci_http', visibility=['//visibility:public'])
+ci_index: rattle_library(name='ci_index', visibility=['//visibility:public'])
+ci_json: rattle_library(name='ci_json', visibility=['//visibility:public'])
+ci_lang_a: rattle_library(name='ci_lang_a', visibility=['//visibility:public'])
+ci_lang_b: rattle_library(const_eval=True, name='ci_lang_b', visibility=['//visibility:public'])
+ci_lang_c: rattle_library(name='ci_lang_c', visibility=['//visibility:public'])
+ci_match: rattle_library(name='ci_match', visibility=['//visibility:public'])
+ci_mcp: rattle_binary(const_eval=True, name='ci_mcp', visibility=['//visibility:public'])
+ci_mcp: rattle_binary(const_eval=True, name='ci_mcp.o3', o3=True, visibility=['//visibility:public'], whole_program=True)
+ci_memory: rattle_library(name='ci_memory', visibility=['//visibility:public'])
+ci_memory: cargo собирает rust/lib.rs
+ci_proved: rattle_library(name='ci_proved', visibility=['//visibility:public'])
+ci_proved: cargo собирает rust/lib.rs
+ci_proved: #![targets("x86_64-linux")]
+ci_proved: #![total]
+ci_proved: put_number: ensures { out.new ≡ out.old ++ specs.encoded value }
+ci_proved: take_number: ensures reads_back { (value : ℕ) (rest : List ℕ) → value < 18446744073709551616 → drop start bytes.now ≡ specs.encoded value ++ rest → result ≡ Some (value, start + length (specs.encoded value)) }
+ci_proved: take_number: ensures in_bounds { (value next : ℕ) → result ≡ Some (value, next) → start < next × next ≤ length bytes.now }
+ci_proved: take_digits: ensures { result ≡ specs.number base start (drop start text.now) }
+ci_proved: line_starts: ensures { result ≡ specs.starts source.now }
+ci_proved: line_at: ensures right_line { (source : List ℕ) → starts.now ≡ specs.starts source → result ≡ specs.line source offset }
+ci_proved: window: ensures exact { result ≡ specs.window total offset want }
+ci_proved: window: ensures covers { (rows : List ℕ) → length rows ≡ total → drop offset rows ≡ take (result.1 - result.0) (drop result.0 rows) ++ drop result.1 rows }
+ci_proved: window: ensures last { (rows : List ℕ) → length rows ≡ total → result.2 ≡ false → drop result.1 rows ≡ [] }
+ci_proved: window: ensures moves { 0 < want → result.2 ≡ true → offset < result.1 }
+ci_proved: window: ensures size { (result.0 ≤ result.1) × (result.1 - result.0 ≤ want) × (result.2 ≡ true → result.1 - result.0 ≡ want) }
+ci_proved: cut: ensures exact { result ≡ (min keep len, ltb keep len) }
+ci_proved: cut: ensures marked { (result.1 ≡ true → result.0 < len) × (result.1 ≡ false → result.0 ≡ len) }
+ci_proved: halve: ensures exact { result.0 ≡ min len (max (len / 2) floor) }
+ci_proved: halve: ensures marked { (result.1 ≡ true → result.0 < len) × (result.1 ≡ false → result.0 ≡ len) }
+ci_proved: halve: ensures shrinks { floor < len → 1 < len → result.1 ≡ true }
+ci_proved: may_answer: ensures ready { result ≡ true → (phase ≡ 0) ⊎ ((phase ≡ 1) × (step ≡ 0)) }
+ci_proved: may_answer: ensures serves { (phase ≡ 0) ⊎ ((phase ≡ 1) × (step ≡ 0)) → result ≡ true }
+ci_proved: glob: ensures exact { result ≡ specs.glob stars.now fits.now n 0 n }
+ci_proved: units: ensures exact { result ≡ specs.units kinds.now fits.now n 0 n }
+ci_proved: linked: ensures exact { result ≡ specs.linked froms.now tos.now start most }
+ci_proved: linked: ensures short { result ≡ true → length froms.now ≤ most }
+ci_proved: linked: ensures starts { result ≡ true → (f : ℕ) → get_elem? froms.now 0 ≡ Some f → f ≡ start }
+ci_proved: linked: ensures steps { result ≡ true → (k t : ℕ) → get_elem? tos.now k ≡ Some t → k + 1 < length froms.now → get_elem? froms.now (k + 1) ≡ Some t }
+ci_proved: levels: ensures size { length result ≡ length depths.now }
+ci_proved: levels: ensures marks { (i : ℕ) → i < length depths.now → get_elem? result i ≡ Some (specs.hangs depths.now froms.now tos.now parents.now root most i) }
+ci_proved: chosen: ensures exact { result ≡ specs.chosen 0 passed.now }
+ci_proved: chosen: ensures only { (k i : ℕ) → get_elem? result k ≡ Some i → get_elem? passed.now i ≡ Some true }
+ci_proved: chosen: ensures every { (i : ℕ) → get_elem? passed.now i ≡ Some true → (k : ℕ) × (get_elem? result k ≡ Some i) }
+ci_proved: judge: ensures exact { result ≡ specs.judge kind got negative }
+ci_proved: judge: ensures takes { result ≡ 0 → got ≡ specs.declared kind }
+ci_proved: judge: ensures counts { result ≡ 0 → kind ≡ 2 → negative ≡ false }
+ci_proved: judge: ensures defaults { result ≡ 1 → (kind ≢ 0) × ((got ≡ 0) ⊎ ((got ≡ 1) × (kind ≢ 5))) }
+ci_proved: judge: ensures keeps { got ≡ specs.declared kind → ((kind ≢ 2) ⊎ (negative ≡ false)) → result ≡ 0 }
+ci_proved: declared: ensures { result ≡ specs.declared kind }
+ci_proved: checksum: ensures exact { result ≡ specs.checksum bytes.now seed }
+ci_proved: checksum: ensures detects { (other : List ℕ) (k : ℕ) → specs.all_bytes other → length other ≡ length bytes.now → ((j : ℕ) → j / 8 ≢ k / 8 → specs.byte_at other j ≡ specs.byte_at bytes.now j) → k < length bytes.now → specs.byte_at other k ≢ specs.byte_at bytes.now k → specs.checksum other seed ≢ result }
+ci_proved: bound: ensures below { value <ℤ low → result ≡ low }
+ci_proved: bound: ensures above { low ≤ℤ value → high <ℤ value → result ≡ high }
+ci_proved: bound: ensures keeps { low ≤ℤ value → value ≤ℤ high → result ≡ value }
+ci_proved: bound: ensures inside { low ≤ℤ high → (low ≤ℤ result) × (result ≤ℤ high) }
+ci_proved: bound_size: ensures below { value < low → result ≡ low }
+ci_proved: bound_size: ensures above { low ≤ value → high < value → result ≡ high }
+ci_proved: bound_size: ensures keeps { low ≤ value → value ≤ high → result ≡ value }
+ci_proved: bound_size: ensures inside { low ≤ high → (low ≤ result) × (result ≤ high) }
+ci_proved: listed: ensures hit { (at : ℕ) → result ≡ Some at → (item : RefValue (List ℕ)) × (get_elem? allowed.now at ≡ Some item) × (item.now ≡ value.now) }
+ci_proved: listed: ensures miss { result ≡ None → (at : ℕ) (item : RefValue (List ℕ)) → get_elem? allowed.now at ≡ Some item → item.now ≢ value.now }
+ci_proved: put_text: ensures json { (written : List ℕ) × (out.new ≡ out.old ++ ([ 34 ] ++ (written ++ [ 34 ]))) × specs.Written text.now written }
+ci_proved: put_text: ensures one_line { (written : List ℕ) × (out.new ≡ out.old ++ written) × specs.OneLine written }
+ci_proved: put_escaped: requires { (byte < 32) ⊎ (byte ≡ 34) ⊎ (byte ≡ 92) }
+ci_proved: put_escaped: ensures { (written : List ℕ) × (out.new ≡ out.old ++ written) × specs.Escaped byte written }
+ci_proved: digit: requires { value < 16 }
+ci_proved: digit: ensures { result ≡ specs.digit value }
+ci_proved: take_text: ensures means { (value : List ℕ) (next : ℕ) → result ≡ Ok (value, next) → (written : List ℕ) × (drop start text.now ≡ written ++ ([ 34 ] ++ drop next text.now)) × (next ≡ start + length written + 1) × specs.Means value written }
+ci_proved: take_text: ensures reads_every { (value written rest : List ℕ) → specs.IsBoundary text.now start → specs.Means value written → drop start text.now ≡ written ++ ([ 34 ] ++ rest) → result ≡ Ok (value, start + length written + 1) }
+ci_proved: take_sign: requires { at ≤ length bytes.now }
+ci_proved: take_sign: ensures { specs.kept result ≡ specs.sign (drop at bytes.now) }
+ci_proved: short_sign: ensures { result ≡ specs.short byte }
+ci_proved: take_hex: requires { at ≤ length bytes.now }
+ci_proved: take_hex: ensures { specs.kept result ≡ specs.hex4 (drop at bytes.now) }
+ci_proved: hex_value: ensures { result ≡ specs.hex byte }
+ci_signal: rattle_library(const_eval=True, name='ci_signal', visibility=['//visibility:public'])
+ci_signal: cargo собирает rust/lib.rs
+ci_sql: rattle_library(name='ci_sql', visibility=['//visibility:public'])
+ci_toml: rattle_library(name='ci_toml', visibility=['//visibility:public'])
+ci_tools: rattle_library(const_eval=True, name='ci_tools', visibility=['//visibility:public'])
+ci_words: rattle_library(const_eval=True, name='ci_words', visibility=['//visibility:public'])
+ci_xml: rattle_library(name='ci_xml', visibility=['//visibility:public'])
+883333dd00616f4c14fef7737b2e3c9b6bbcf6315b1275611c960c8b965a0ef5  .bazelignore
+67e3dd0f933ada9f791bcf53a57d99a2fb3f0dcf54871ab5f41efe08f93e3fc4  .bazelrc
+ea5c03ac72d50565d704d4bb619237f8cdbd0f1f72f91c49762e66521e9a6126  .bazelversion
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  BUILD.bazel
+7d8620d4397c025112eedaab41b7b647e06f62a1153de3cc720d7a0069ec39bc  MODULE.bazel
+07dfce32936e975a605d4034ea3929302afcfc0505e8482a58c56a5680b5cf61  crates/ci_proved/specs/Lib.antt
+94fbec38118b4d5c35860cceddf188696f5b0f68f1095d8b6d5475bd9693d6c7  scripts/env.sh
+50f8f5d8a11c3650b433a7d1d50694178614edf844d073baa0d2714ee2c8fed4  scripts/prove.sh
+a46ce909b268eed4a19dc81205fc1759f08a30d4966e0dc1970d1a29964e3490  scripts/rattle-commit

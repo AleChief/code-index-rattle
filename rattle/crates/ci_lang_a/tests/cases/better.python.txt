@@ -1,0 +1,410 @@
+"""Модуль."""
+from __future__ import annotations
+import os, sys as system
+import os.path as p, a.b
+from . import x
+from ..pkg.mod import (a, b as c,  # хвост
+                       d)
+from m import *
+
+LIMIT: int = 3
+name: str
+a = b = make(1)
+(first, second) = pair()
+total += 1
+obj.attr = 1; items[0] = 2
+TEXT = """много
+строк"""
+
+
+@decorate(arg(1), key=2)
+@cached
+def outer(a, b: int = default(1), *args, **kw) -> Dict[str, int]:  # заголовок
+    # комментарий перед документацией
+    """Документация."""
+    def inner(): return deep(1)
+
+    class Local(Base):
+        r'''Локальный.'''
+        def method(self): self.call()(2)
+    result = [f(x) for x in items if g(x)]
+    print(f"{fmt(a)!r:>{width(b)}} {{нет(1)}}", rf'{other("s")}')
+    lambda x: lam(x)
+    # хвост тела
+
+# комментарий снаружи
+
+
+class Empty: pass
+
+
+class Child(Base, metaclass=Meta(1), *mixins):
+    "Одинарные кавычки"
+    field = value(1)
+
+    @property
+    async def prop(self):
+        'док' 'склейка'
+        await self.a.b().c(1)
+        async with open(1) as f, lock(2):
+            yield await f.read()
+        return (yield)
+
+    @staticmethod
+    def one(): ...
+    if sys.version:
+        def conditional(self): cond(1)
+    else:
+        def conditional(self): cond(2)
+
+
+def match_it(command):
+    match command.split():
+        case [Point(x=0), *rest] if check(rest):
+            match(1)
+        case str() | {"a": Foo(1)}:
+            type(command)
+        case _: done()
+    match = 1
+    case = match (2)
+    type X = int
+    print >>out, call(1)
+    exec("x")
+    not_a_call [0](1)
+    (parens)(1); (a.b)(2); ((c))(3); (a or b)(4); "s".join(5); [].append(6); {}.get(7); 5 .real(8)
+    x = \
+        cont(1)
+    s = 'a\'(1)' "b" .fmt(1)
+    if (n := walrus(1)) > 1: one(1)
+    elif two(2): pass
+    else: three(3)
+    try: t(1)
+    except* E(1) as e: t(2)
+    finally: t(3)
+    assert ok(1), msg(2)
+    del d[key(1)]
+    raise Err(1) from cause(2)
+def one_line(): return 1
+def tabs():
+	if a:
+	        b(1)
+	return 2
+----
+def f(a=g(1)):  # c0
+    # c1
+    """doc"""
+    x = 1
+    # tail in
+# tail out
+    
+class A: pass  # x
+class B(C): x = 1; y = 2 # x
+if x:
+    def g():
+        pass
+    # c
+    y
+
+        # deep
+z = 1
+----
+type(self).a = 1
+type(self).b = c = 2
+type(self)[1] = 3
+type(self).a: int = 4
+type(self).a += 5
+type (a).b = f(6)
+type(self).a.b(7).c = d
+type(self).a = lambda: 8
+type(self).a = 9, 10
+type(self).a, b = 9, 10
+type(self) = 11
+type(self).a = yield
+type.a = 12
+type[a] = 13
+type[a].b = 14
+type(self).a == 15
+type(a) == type(b)
+----
+( # c
+  f1)(1)
+(f2 # c
+)(1)
+((f3 # c
+))(1)
+f4 (1)
+a. f5(1)
+(a # c
+ .f6(1))
+g(# c
+ *f7(1))
+g(a, # c
+ *f8(1))
+[ # c
+ *f9(1)]
+print(1, *f10(1) # c
+  .g(1))
+type(a # c
+  ).b = 1
+x = ( # c
+  yield)
+x = "a" \
+  .f11(1)
+x = ("a" # c
+  "b".f12(1))
+from a import ( # c
+   # c
+   b # c
+   as # c
+   c # c
+   , # c
+   d # c
+   # c
+)
+from a import e \
+  as f
+import a.b \
+  as c, d
+def f( # c
+   a): # c
+   "doc"; x = 1
+def f \
+   (a) \
+   -> b: pass
+class A \
+   (B \
+     ): "x"
+async \
+  def g(): pass
+@a # c
+# c
+def h(): pass
+x: ( # c
+ int) = 2
+lambda a: ( # c
+  f13)(1)
+----
+x = *f(1).a, 2
+x = *f(2), 3
+x = 3, *f(3)
+*f(4), 5
+return_(*f(5))
+x = [*f(6)]
+(a, b) = [*f(7)]
+(a, b) = g(*f(8))
+(a, b,) = g([*f(9)])
+(a, b,) = g(h, [*f(10)])
+[a, b] = g(h, [*f(11)])
+a, b = g(h, [*f(12)])
+(
+  a,
+  b,
+) = g(h, [*f(13)])
+x = (*f(14), 1)
+for a, b in [*f(15)]: pass
+for (a, b) in [*f(16)]: pass
+(a, b) = 1, *f(17)
+print(*f(18), sep=1)
+x = *f(19).a(20), 2
+y = {*f(21)}
+return *f(22), 1
+(a, b) += [*f(23)]
+----
+x = [*f1(1), 1]
+x = [1, *f2(1)]
+x = [1, *f3(1), 2]
+x = [*a.f4(1)]
+x = [*f5(1).g5(2)]
+x = [*(f6)(1)]
+x = [*"".f7(1)]
+x = {*f8(1), 1}
+x = {1, *f9(1)}
+x = (*f10(1),)
+x = (1, *f11(1))
+x = (1, *f12(1), 1)
+h([*f13(1), 1])
+h([1, *f14(1)])
+[*f15(1)]
+[*f16(1), 1]
+if [*f17(1)] == 1: pass
+x = 1 + [*f18(1)]
+x = [[*f19(1)]]
+x = ([*f20(1)], 1)
+x = [*f21[0](1)]
+x = [*f22(1) + 1]
+x = [*f23(1) or 1]
+x = [*f24(1) if a else b]
+x = [*a or f25(1)]
+print(*f26(1) + 1)
+x[*f27(1)]
+x = [*(f28(1))]
+x = [*[f29(1)]]
+x = [*f30(1)[0]]
+x = [*f31(1).a]
+x = [*-f32(1)]
+x = [* f33 (1)]
+x = [*a.b.f34(1), *f35(1), *c]
+x = [*f36(1) for a in b]
+x = "a" % (*f37(1), 1)
+def g(): return (*f38(1), 1)
+def g(): return [*f39(1), 1]
+for a in *f40(1), 2: pass
+x = [*await f41(1)]
+class A(*f42(1)): pass
+x = f43(*f44(1), *f45(1), **f46(1))
+x = {**f47(1)}
+x = (*f48(1) + 1, 2)
+x = [ # c
+ *f49(1)]
+----
+x = [*f1(1),]
+x = [*f2(1) + 1, 2]
+x = [1, *f3(1) + 1]
+x = [1, *f4(1).a]
+x = [*f5(1).g5(2), 1]
+x = [*f6(1).a.g6(2), 1]
+x = [*f7(1) or 1, 1]
+x = [*a.f8(1), 1]
+x = [*f9(1)(2), 1]
+x = [*f10(1)[0], 1]
+x = [*f11(1) if a else b, 1]
+x = {*f12(1) | a, 1}
+x = f"{*f13(1), 2}"
+x = f"{[*f14(1), 2]}"
+def g(): yield *f15(1), 2
+def g(): return *f16(1), 2
+*a, b = *f17(1), 2
+x: int = *f18(1), 2
+x[1, *f19(1)]
+x[1, *f20(1), 2]
+x[*f21(1), 2]
+x[(*f22(1), 2)]
+x = [a, [*f23(1)]]
+x = [a, [*f24(1), b]]
+x = [[*f25(1), b]]
+x = [*[*f26(1)], 1]
+x = [*(*f27(1), 2)]
+x = [*{*f28(1)}]
+x = [*a, *f29(1)]
+x = (*f30(1).a, 2)
+x = (*f31(1) if a else b, 2)
+x = (*f32(1).g32(2), 2)
+x = (*f33(1) or b, 2)
+x = (2, *f34(1) or b)
+x = [*f35(1), *f36(2)]
+x = {*f37(1).a, *f38(2) + 1}
+x = [*f39(1) - a, 2]
+x = [*f40(1) and a, 2]
+x = [*f41(1) == a, 2]
+x = [*f42(1) in a, 2]
+x = [2, *f43(1) in a]
+x = (*f44(1) in a, 2)
+x = (*f45(1) == a, 2)
+x = [not *f46(1), 1]
+x = (a, *f47(1) or 2)
+x = [(*f48(1),)]
+x = [(*f49(1), 2), 3]
+x = [*f50(1)(2)(3), 1]
+x = [*f51(1)(2)]
+x = g(*f52(1).a, *f53(1).b())
+x = g(*f54(1) or 2)
+x = g(*f55(1) if a else b)
+x = *f56(1),
+x = (yield *f57(1), 2)
+----
+x = [
+    # c
+    *f1(1), 1]
+g(
+    # c
+    *f2(1))
+g(a, # c
+  *f3(1))
+g(a, # c
+  *f4(1), # d
+  b)
+x = [a, # c
+  *f5(1)]
+x = [*f6(1) # c
+ , 2]
+x = [*f7(1), # c
+]
+g(*f8(1), # c
+)
+g(*f9(1) # c
+)
+print(f"{a}", *f10(1), sep=1)
+print("==", f"a {b}", *f11(1).split(), flush=True)
+print("==", f"a {b}", *f12(1).split())
+print(*f13(1).split())
+print(*a.f14(1).split())
+print(1, *a.f15(1).split(), flush=True)
+print(1, *a[0].f16(1).split(), flush=True)
+print(1, *"".f17(1).split(), flush=True)
+print(1, *"".f18(1), flush=True)
+print(1, *a.b.c.f19(1), flush=True)
+print(1, *a.b.c.f20(1), *"".f21(1))
+print(*"".f22(1))
+print(*b"".f23(1))
+print(*(a).f24(1))
+x = [*"".f25(1), 2]
+x = [2, *"".f26(1)]
+x = *"".f27(1), 2
+x = *f"".f28(1), 2
+x = [*f"{a}".f29(1)]
+print(*[].f30(1))
+print(*{}.f31(1))
+print(*[*f32(1)])
+----
+print(*f1(1), sep=1)
+print(1, *f2(1))
+print(1, *f3(1), 2)
+print(1, *f4(1), sep=2)
+print(1, *a.f5(1))
+print(1, *a.f6(1), sep=1)
+print(1, *a.b.f7(1))
+print(1, *a.b.f8(1).g8(2))
+print(1, *f9(1).g9(2))
+print(1, *f10(1).a.g10(2))
+print(1, *f11(1).g11(2), 3)
+print(1, *f12(1).g12(2), sep=3)
+print(*f13(1).g13(2))
+print(*f14(1).g14(2), 1)
+print(*a.f15(1))
+print(1, *"".f16(1))
+print(1, *"".f17(1), sep=1)
+print(1, *[f18(1)])
+print(1, *f19(1)[0])
+print(1, *f20(1)[0], sep=1)
+print(1, *f21(1) + 1)
+print(1, *f22(1) or 1, sep=1)
+print(1, f23(*f24(1)), *f25(1))
+x = print(1, *f26(1))
+x = [print(1, *f27(1))]
+if a: print(1, *f28(1))
+print(1, *f29(1)); b
+print(1, *a.b.c.f30(1), 2)
+print(1, *(f31(1)))
+print(1, *a[0].f32(1))
+print(1, *f33(1)(2))
+print(1, *f34(1), *f35(1))
+print(*f36(1), *f37(1))
+print(*f38(1), *f39(1).g39(2))
+print(1, 2, *f40(1))
+print(a=1, *f41(1))
+print(1, *a.b(1).f42(1), 3)
+print(1, *f43(1).g43(2),)
+print(1, (*f44(1), 2))
+exec(1, *f45(1), sep=1)
+exec(1, *f46(1).g46(2))
+exec(1, *f47(1).g47(2), sep=1)
+await_(1, *f48(1).g48(2), sep=1)
+print(sep=1, *f49(1).g49(2))
+print("a", *f50(1).g50(2))
+print(a, *f51(1).g51(2))
+print(1, *f52(1).g52(2), end='', **k)
+print(1, *f53(1), end='', **k)
+print(1, *f54(1), **k)
+self.print(1, *f55(1).g55(2))
+print(1, *f56(1).g56(2)).x
+print(1, *f57(1).g57(2)) + 1

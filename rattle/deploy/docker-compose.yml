@@ -1,0 +1,79 @@
+# Порт в контейнере: демон и сервер, а с профилем `proxy` - ещё TLS и токен для доступа по сети.
+#
+#   docker compose -f rattle/deploy/docker-compose.yml up -d --build              # только этот компьютер
+#   docker compose -f rattle/deploy/docker-compose.yml --profile proxy up -d      # и сеть, см. proxy/README.md
+#
+# Образ собирается из rattle/deploy/Dockerfile (`--build`) или берётся готовый: CODE_INDEX_IMAGE. Репозитории
+# подключаются только для чтения: индексы лежат в томе `data` (CODE_INDEX_DATA_DIR), корень контейнера только для чтения.
+name: code-index
+
+services:
+  code-index:
+    image: ${CODE_INDEX_IMAGE:-bsl-indexer:local}
+    build:
+      context: ../..
+      dockerfile: rattle/deploy/Dockerfile
+    # Без `init` сценарий запуска - процесс 1, а ему система SIGTERM не доставляет: `docker stop` ждал бы 10 секунд.
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      CODE_INDEX_HOME: /data/code-index-home
+      CODE_INDEX_DATA_DIR: /data/indexes
+      MCP_HTTP_HOST: 0.0.0.0
+      MCP_HTTP_PORT: "9003"
+      # Имена, по которым к серверу обращаются. Остальные получают отказ 403.
+      CODE_INDEX_ALLOWED_HOSTS: ${CODE_INDEX_PUBLIC_NAME:-}
+    volumes:
+      - ${REPOS_DIR:-./repos}:/repos:ro
+      - data:/data
+      - ${CODE_INDEX_CONFIG:-../../deploy/docker/daemon.toml}:/data/code-index-home/daemon.toml:ro
+      # Для федерации (proxy/README.md):
+      # - ./serve.toml:/data/code-index-home/serve.toml:ro
+    ports:
+      # Только этот компьютер: на этом порту нет ни TLS, ни токена.
+      - "127.0.0.1:${CODE_INDEX_LOCAL_PORT:-9003}:9003"
+    networks:
+      inner:
+        ipv4_address: ${CODE_INDEX_NET:-172.30.77}.3
+    restart: unless-stopped
+
+  proxy:
+    image: caddy:2-alpine
+    profiles: [proxy]
+    command: [sh, /etc/caddy/start.sh]
+    environment:
+      CODE_INDEX_PUBLIC_NAME: ${CODE_INDEX_PUBLIC_NAME:-}
+      CODE_INDEX_TOKEN: ${CODE_INDEX_TOKEN:-}
+      # `internal` - свой центр сертификатов; почта - Let's Encrypt; два пути - готовый сертификат и ключ.
+      CODE_INDEX_TLS: ${CODE_INDEX_TLS:-internal}
+      # Токен соседнего узла, если он нужен в outgoing/*.caddy.
+      NODE_TOKEN: ${NODE_TOKEN:-}
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./proxy/start.sh:/etc/caddy/start.sh:ro
+      - ${CODE_INDEX_OUTGOING:-./proxy/outgoing}:/etc/caddy/outgoing:ro
+      - certificates:/data
+      - state:/config
+    ports:
+      - "${CODE_INDEX_PUBLIC_PORT:-443}:8443"
+    networks:
+      inner:
+        ipv4_address: ${CODE_INDEX_NET:-172.30.77}.2
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [code-index]
+    restart: unless-stopped
+
+networks:
+  inner:
+    ipam:
+      config:
+        # Адреса постоянные: в serve.toml узел записывается адресом, а не именем.
+        - subnet: ${CODE_INDEX_NET:-172.30.77}.0/24
+
+volumes:
+  data:
+  certificates:
+  state:

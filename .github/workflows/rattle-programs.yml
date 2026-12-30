@@ -1,0 +1,81 @@
+name: Rattle programs
+
+# Готовые программы порта против живых программ оригинала. Вызывается из rattle.yml для каждой сборки:
+# rustc, Rattle без доказательств и доказанной. Сборка своя, а проверки у всех одни. Части независимы и идут одновременно,
+# у себя любую повторяет та же команда.
+
+on:
+  workflow_call:
+    inputs:
+      programs:
+        description: Artifact with ci_mcp, the hook and ci_copy
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    # Порт повторяет ответы, сообщения и служебные файлы git 2.43, в новых версиях они другие. В Ubuntu 24.04 — именно она,
+    # а на машинах GitHub стоит последняя. Тестам оригинала и карте нужен cargo, а от версии git они не зависят.
+    container: ${{ matrix.part != 'tests' && matrix.part != 'map' && 'ubuntu:24.04' || '' }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [tools, server, edits, fresh, hook, copy, tests, map]
+    steps:
+      - name: Install git 2.43
+        if: matrix.part != 'tests' && matrix.part != 'map'
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git git-lfs procps python3 tzdata
+
+      - uses: actions/checkout@v5
+
+      - name: Install Rust 1.97.0
+        if: matrix.part == 'tests' || matrix.part == 'map'
+        uses: dtolnay/rust-toolchain@1.97.0
+
+      - name: Get the original's programs
+        uses: actions/download-artifact@v4
+        with:
+          name: original-programs
+          path: original
+
+      - name: Get the port's programs
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.programs }}
+          path: port
+
+      # Артефакты не хранят права.
+      - name: Compare them
+        env:
+          REPORT: acceptance.json
+          MAP: map
+        run: |
+          chmod +x original/* port/*
+          rattle/scripts/against-original.sh original port ${{ matrix.part }}
+
+      # Обычный Rust сигналы не принимает.
+      - name: Interrupt the copy tool
+        if: matrix.part == 'copy' && inputs.programs != 'rustc-programs'
+        run: rattle/scripts/against-original.sh original port signals
+
+      - name: Keep the map
+        if: always() && matrix.part == 'map'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.programs }}-map
+          path: map
+          if-no-files-found: ignore
+
+      - name: Keep the acceptance report
+        if: always() && matrix.part == 'tools'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.programs }}-acceptance
+          path: acceptance.json
+          if-no-files-found: ignore

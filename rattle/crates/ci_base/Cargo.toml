@@ -1,0 +1,9 @@
+[package]
+name = "ci_base"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ci_words = { path = "../ci_words" }
+ci_proved = { path = "../ci_proved" }

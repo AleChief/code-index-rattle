@@ -1,0 +1,11 @@
+[package]
+name = "ci_signal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Rattle читает src/lib.rs: приёма сигналов в std обычного Rust нет.
+[lib]
+path = "rust/lib.rs"
+
+[dependencies]

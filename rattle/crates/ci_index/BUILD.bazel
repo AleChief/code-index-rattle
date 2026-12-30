@@ -1,0 +1,16 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "ci_index",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//crates/ci_base",
+        "//crates/ci_json",
+        "//crates/ci_lang_a",
+        "//crates/ci_lang_b",
+        "//crates/ci_lang_c",
+        "//crates/ci_match",
+        "//crates/ci_words",
+        "@rattle//library/std",
+    ],
+)

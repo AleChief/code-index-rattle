@@ -1,0 +1,16 @@
+[package]
+name = "ci_bsl_sql"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ci_base = { path = "../ci_base" }
+ci_bsl_base = { path = "../ci_bsl_base" }
+ci_bsl_store = { path = "../ci_bsl_store" }
+ci_bsl_graph = { path = "../ci_bsl_graph" }
+ci_bsl_tools = { path = "../ci_bsl_tools" }
+ci_json = { path = "../ci_json" }
+ci_proved = { path = "../ci_proved" }
+ci_sql = { path = "../ci_sql" }
+ci_tools = { path = "../ci_tools" }

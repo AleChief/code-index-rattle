@@ -1,0 +1,37 @@
+== chosen: берёт не прошедшие записи
+        if passed[at] {
+            out.push(at);
+        }
+->
+        if !passed[at] {
+            out.push(at);
+        }
+== chosen: пропускает первую запись
+    let mut at = 0;
+    while at < passed.len() {
+        if passed[at] {
+->
+    let mut at = 1;
+    while at < passed.len() {
+        if passed[at] {
+== chosen: пропускает последнюю запись
+    while at < passed.len() {
+        if passed[at] {
+->
+    while at + 1 < passed.len() {
+        if passed[at] {
+== chosen: место со сдвигом
+            out.push(at);
+->
+            out.push(at + 1);
+== chosen: берёт каждую запись дважды
+            out.push(at);
+->
+            out.push(at);
+            out.push(at);
+== chosen: берёт всё подряд
+        if passed[at] {
+            out.push(at);
+        }
+->
+        out.push(at);

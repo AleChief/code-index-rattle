@@ -1,0 +1,12 @@
+[package]
+name = "ci_tools_compare"
+version = "0.0.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+ci_base = { path = "../../crates/ci_base" }
+ci_json = { path = "../../crates/ci_json" }
+ci_match = { path = "../../crates/ci_match" }
+ci_tools = { path = "../../crates/ci_tools" }

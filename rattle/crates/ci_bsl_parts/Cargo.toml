@@ -1,0 +1,12 @@
+[package]
+name = "ci_bsl_parts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ci_base = { path = "../ci_base" }
+ci_bsl_base = { path = "../ci_bsl_base" }
+ci_bsl_meta = { path = "../ci_bsl_meta" }
+ci_json = { path = "../ci_json" }
+ci_xml = { path = "../ci_xml" }

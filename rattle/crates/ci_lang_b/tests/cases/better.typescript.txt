@@ -1,0 +1,31 @@
+abstract class A<T> extends B<T> implements C, D<E> { abstract a(): void; abstract b: string; protected abstract readonly c: number; private static readonly d = f(1); constructor(private readonly x: X, public y = g(2)) { super(h(3)); } get e(): number { return i(4) } [key: string]: any; static async *gen<T>(): AsyncGenerator<T> { } declare z: string; override m?(): void { } n!: string; o?: string = j(5); }
+----
+const a = <T,>(x: T): T => { b(1); return x }; const c = async <T extends D>(x: T): Promise<T> => e(2); const f = (x: number): x is 5 => g(3); const h = (a?: string, b: number = i(4)) => {}; const j = ({ a, b }: { a: string; b: number }) => k(5);
+----
+@Component({ selector: 'a', f: g(1) }) export class A { @Input() b: string; @Output() c = new E<F>(); constructor(@Inject(D) private d: D, @H() e) {} @I('x') j(): void { k(2) } @L m; @N() @O get p() { return 1 } }
+----
+const t = a<b>`x${c(1)}`; const u = a?.<b>(2); const v = new A<B>; const w = a<b>; f(a<b>, c);
+----
+type X = A<B>; const a = (x: A<B>=c(1), y: D<E<F>>=d(2)) => 1; class Q { x: A<B>=c(1) }
+----
+let
+a: T = b(1)
+----
+let x = new
+A(1); f(new
+B(2))
+----
+/** Виды. */
+export const enum Kind { A = first(), B = 2 }
+declare enum Outer { X }
+class Box<T> extends mix(Base)<T> implements One<T>, Two {
+  /** Поле. */
+  @Input() @Log({ a: 1 }) private readonly area = async (x: number): Promise<number> => { return mul(x); };
+  static make = function <U>(u: U): U { return same(u); };
+  declare size: number;
+  #hidden: () => void = () => inHidden();
+}
+export default abstract class Shape implements One { abstract draw(): void; }
+interface Pair extends One<string>, ns.Two { get(): number; }
+const lazy = async (): Promise<typeof import('mermaid').default> => (await cached).default;
+const fs = require<Fs>("fs");

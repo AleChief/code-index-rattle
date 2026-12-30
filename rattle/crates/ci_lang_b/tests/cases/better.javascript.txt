@@ -1,0 +1,30 @@
+class A extends B(C, D) { static x = f(1); #p = g(2); static { h(3); } get a() { return i(4); } set a(v) { j(5) } static async *gen() {} 'str'() {} 42() {} [k(6)]() {} #priv() { this.#p(); } }
+----
+const { a, b: { c = d(1) }, ...e } = f(2); const [g, , h = i(3)] = j(4); ({ a: x.y } = z(5)); [a.b, c] = d();
+----
+var x = (a = b(1), { c = d(2) } = {}, [e] = f(3), ...g) => h(4);
+----
+function f(a = b(1), { c = d(2) }) { e(3) } var g = function (a = h(4)) {};
+----
+@dec class A {} @dec(1) export class B {} export @dec(2) class C {} class D { @a b = 1; @c(3) d() {} @e.f(4) static g() {} }
+----
+let a = () => { f() }
+(b)
+let c = () => {}
+[1].map(d)
+----
+let
+a = 1, b = c(2)
+----
+class Box {
+  /** Стрелка. */
+  static #hidden = async x => await load(x);
+  "строка" = function* named() { inString(); };
+  [computed()] = () => ({ a: inObject() });
+  plain = (() => inParens())();
+  @dec(inDecorator()) decorated = async => async;
+}
+const f = async function async(a, b) { return a?.(b); };
+require("a"); require('b', 1); require(`c`); require('d' + e); require(); (require)('g'); x.require('h');
+export function* gen() { yield* inGen(); }
+export default function () { inDefault(); }

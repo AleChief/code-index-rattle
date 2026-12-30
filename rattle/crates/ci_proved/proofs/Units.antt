@@ -1,0 +1,84 @@
+-- Маска из единиц: что даёт шаг по звёздочке, по одному байту и по пропуску.
+from Rattle.ci_proved.specs use ending, fit, skip_at, units, units_at, upto
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use Bool, List, Option, Some, [], eqb, false, true, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌, ◌||◌, ◌&&◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next
+from native.List use drop, drop_of_length-le, get_elem?, length
+from std.Path use ap, refl, sym, ◌∙◌
+
+-- Единица `i` и всё, что после неё.
+split_at : (kinds : List ℕ) (i v : ℕ) → get_elem? kinds i ≡ Some v → drop i kinds ≡ v ∷ drop (suc i) kinds
+split_at kinds i v found =
+    let next : i + 1 ≡ suc i = omega in
+    drop_next kinds i found ∙ ap (λ m. v ∷ drop m kinds) next
+
+pub u_star_step : (kinds : List ℕ) (rows : List (List Bool)) (n i x : ℕ) → get_elem? kinds i ≡ Some 1 → x < n
+    → units_at kinds rows n i x ≡ (units_at kinds rows n (suc i) x || units_at kinds rows n i (suc x))
+unfolding units upto
+u_star_step kinds rows n i x found below =
+    let split = split_at kinds i 1 found in
+    let k : n - x ≡ suc (n - suc x) = omega in
+    ap (λ s. units s rows n i (n - x)) split
+      ∙ ap (λ m. units (1 ∷ drop (suc i) kinds) rows n i m) k
+      ∙ sym (ap (λ m. units (drop (suc i) kinds) rows n (suc i) m || units (drop i kinds) rows n i (n - suc x)) k
+        ∙ ap (λ s. units (drop (suc i) kinds) rows n (suc i) (suc (n - suc x)) || units s rows n i (n - suc x)) split)
+
+pub u_star_last : (kinds : List ℕ) (rows : List (List Bool)) (n i : ℕ) → get_elem? kinds i ≡ Some 1
+    → units_at kinds rows n i n ≡ units_at kinds rows n (suc i) n
+unfolding units upto
+u_star_last kinds rows n i found =
+    let split = split_at kinds i 1 found in
+    let z : n - n ≡ 0 = omega in
+    ap (λ s. units s rows n i (n - n)) split
+      ∙ ap (λ m. units (1 ∷ drop (suc i) kinds) rows n i m) z
+      ∙ sym (ap (λ m. units (drop (suc i) kinds) rows n (suc i) m) z)
+
+pub u_one_step : (kinds : List ℕ) (rows : List (List Bool)) (n i x : ℕ) → get_elem? kinds i ≡ Some 0 → x < n
+    → units_at kinds rows n i x ≡ (fit rows i x && units_at kinds rows n (suc i) (suc x))
+unfolding units
+u_one_step kinds rows n i x found below =
+    let split = split_at kinds i 0 found in
+    let k : n - x ≡ suc (n - suc x) = omega in
+    let back : n - suc (n - suc x) ≡ x = omega in
+    ap (λ s. units s rows n i (n - x)) split
+      ∙ ap (λ m. units (0 ∷ drop (suc i) kinds) rows n i m) k
+      ∙ ap (λ y. fit rows i y && units (drop (suc i) kinds) rows n (suc i) (n - suc x)) back
+
+pub u_one_last : (kinds : List ℕ) (rows : List (List Bool)) (n i : ℕ) → get_elem? kinds i ≡ Some 0
+    → units_at kinds rows n i n ≡ false
+unfolding units
+u_one_last kinds rows n i found =
+    let split = split_at kinds i 0 found in
+    let z : n - n ≡ 0 = omega in
+    ap (λ s. units s rows n i (n - n)) split ∙ ap (λ m. units (0 ∷ drop (suc i) kinds) rows n i m) z
+
+-- Пропуск: остаток совпадает сразу либо после байтов, кончающихся подходящим.
+pub u_skip_split : (kinds : List ℕ) (rows : List (List Bool)) (n i x v : ℕ) → get_elem? kinds i ≡ Some v → 2 ≤ v
+    → units_at kinds rows n i x ≡ (units_at kinds rows n (suc i) x || skip_at kinds rows n i x)
+unfolding units
+u_skip_split kinds rows n i x v found big =
+    let vv : v ≡ suc (suc (v - 2)) = omega in
+    let split : drop i kinds ≡ suc (suc (v - 2)) ∷ drop (suc i) kinds = split_at kinds i v found ∙ ap (λ w. w ∷ drop (suc i) kinds) vv in
+    ap (λ s. units s rows n i (n - x)) split
+
+pub u_skip_step : (kinds : List ℕ) (rows : List (List Bool)) (n i x : ℕ) → x < n
+    → skip_at kinds rows n i x ≡ ((fit rows i x && units_at kinds rows n (suc i) (suc x)) || skip_at kinds rows n i (suc x))
+unfolding ending
+u_skip_step kinds rows n i x below =
+    let k : n - x ≡ suc (n - suc x) = omega in
+    let back : n - suc (n - suc x) ≡ x = omega in
+    ap (λ m. ending m (λ c. fit rows i (n - suc c)) (λ c. units (drop (suc i) kinds) rows n (suc i) c)) k
+      ∙ ap (λ y. (fit rows i y && units (drop (suc i) kinds) rows n (suc i) (n - suc x))
+          || ending (n - suc x) (λ c. fit rows i (n - suc c)) (λ c. units (drop (suc i) kinds) rows n (suc i) c)) back
+
+pub u_skip_last : (kinds : List ℕ) (rows : List (List Bool)) (n i : ℕ) → skip_at kinds rows n i n ≡ false
+unfolding ending
+u_skip_last kinds rows n i =
+    let z : n - n ≡ 0 = omega in
+    ap (λ m. ending m (λ c. fit rows i (n - suc c)) (λ c. units (drop (suc i) kinds) rows n (suc i) c)) z
+
+pub units_end : (kinds : List ℕ) (rows : List (List Bool)) (n x : ℕ)
+    → units_at kinds rows n (length kinds) x ≡ eqb (n - x) 0
+unfolding units
+units_end kinds rows n x =
+    ap (λ s. units s rows n (length kinds) (n - x)) (drop_of_length-le kinds (omega))

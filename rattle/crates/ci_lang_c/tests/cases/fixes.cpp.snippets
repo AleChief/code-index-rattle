@@ -1,0 +1,2147 @@
+struct S { operator T() [[A]] { return g(); } };
+=>
+F operator T | S::operator T | 1-1 | () | - | - | - | - | - | 9be519ff3837
+C S | 1-1 | - | - | b3de164a37fa
+L operator T > g : 1
+N 1
+---
+TEST_F(nullptr) { g(); }
+=>
+F TEST_F | - | 1-1 | (nullptr) | - | - | - | - | - | 3a2de90560aa
+L TEST_F > g : 1
+N 1
+---
+TEST_F(A, operator) { g(); }
+=>
+F TEST_F | - | 1-1 | (A, operator) | - | - | - | - | - | ef2d57694456
+L TEST_F > g : 1
+N 1
+---
+TEST_F(A, delete) { g(); }
+=>
+F TEST_F | - | 1-1 | (A, delete) | - | - | - | - | - | d8e2e5b1b5b9
+L TEST_F > g : 1
+N 1
+---
+int f() { T x(A(e) * A(i)); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 6d3fdcb0d6ed
+L f > A : 1
+L f > A : 1
+N 1
+---
+int f() { T x(A(e) && B(i)); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 7dc78711e2c8
+L f > A : 1
+L f > B : 1
+N 1
+---
+int f() { T x(A(e) = 1); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | bcd316bd582e
+L f > A : 1
+N 1
+---
+int f() { auto k = []<class T, int N>(T (&a)[N]) mutable -> int { A<T> p(o); h(1); }; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | c9cc07a881a4
+L f > h : 1
+N 1
+---
+int f() { auto k = []<A<int> T>(T a) { A<T> p(o); h(1); }; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 7047e02821b5
+L f > h : 1
+N 1
+---
+int f() { Q<O == 3> q(X); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | bda29bae814d
+N 1
+---
+int f() { E<A!=1 && B!=1>::type q(X); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 0a120b44f73e
+N 1
+---
+template <class T> typename E<A<T>::x!=1 && D::y!=1>::type
+s(const T& a) { q(1); }
+=>
+F s | - | 1-2 | (const T& a) | typename E<A<T>::x!=1 && D::y!=1>::type | - | - | - | - | 58483aefcc98
+L s > q : 2
+N 2
+---
+template <class T> typename E<A || B>::type s(T& a) { q(1); }
+=>
+F s | - | 1-1 | (T& a) | typename E<A || B>::type | - | - | - | - | 1395568faa88
+L s > q : 1
+N 1
+---
+template <class T> auto s(T& a) -> E<A == B> { q(1); }
+=>
+F s | - | 1-1 | (T& a) | auto | - | - | - | - | 986ae44381a6
+L s > q : 1
+N 1
+---
+int f() { typename i::c<S==O, X<Y>, Y&>::type s(v); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 67b850234f2d
+N 1
+---
+struct S : I<bool, is_same<A, B>{} && v<A>{}> { int a; };
+=>
+C S | 1-1 | I<bool, is_same<A, B>{} && v<A>{}> | - | b1a6ebe065b0
+N 1
+---
+int f() { x = a
+<b.c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 052abec9ba5e
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { return n::a
+<b.c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | a6436a04a512
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(a
+<b.c>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | e09d71612935
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(1, n::a
+<b.c>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | a84488579056
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { a
+<b.c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | e425e8b7b034
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = n::a
+<b.c, 1>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 3533eb89a08a
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { if (a
+<b.c, 1>
+(d).e(1)) {} }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | a465c9140a77
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(n::a
+<b.c, 1>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 8ed7a648bf81
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { T x = a
+<b.c, 1>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | b22f0a65237a
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = a
+<b == c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 8abfe3db6b13
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { return n::a
+<b == c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | a56f2d1d097d
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(a
+<b == c>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 4c4c6a1e9a4d
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(1, n::a
+<b == c>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 93cd0b6676bc
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { a
+<b == c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 44b1af194634
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = n::a
+<b || c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | d6dd01abd07c
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { if (a
+<b || c>
+(d).e(1)) {} }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | f1f29288e0b9
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(n::a
+<b || c>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 39359dd0fe37
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { T x = a
+<b || c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | e850f42e0107
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = a
+<b || c, 1>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 7d2d808d9983
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { return n::a
+<b || c, 1>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 945a8ea2a0bd
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(a
+<b || c, 1>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 0d11c29b3ac9
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(1, n::a
+<b || c, 1>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | e6d47963b959
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { a
+<b || c, 1>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | b61b4d37ac14
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = n::a
+<b == c, 1>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 004bd8803cc7
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { if (a
+<b == c, 1>
+(d).e(1)) {} }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 327d6fffde26
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(n::a
+<b == c, 1>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | f17cdd01c38a
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { T x = a
+<b == c, 1>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 3804afe96869
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = a
+<b ? c : d>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | a62aa9b822d3
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { return n::a
+<b ? c : d>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 5c824f159983
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(a
+<b ? c : d>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 846e6de3f164
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(1, n::a
+<b ? c : d>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | d081c1d69ae8
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { a
+<b ? c : d>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | e28e51a8d669
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = n::a
+<b ? c : d, 1>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 14f30cbe65e2
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { if (a
+<b ? c : d, 1>
+(d).e(1)) {} }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 22d5cab8114f
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(n::a
+<b ? c : d, 1>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | a76ffdbafbd6
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { T x = a
+<b ? c : d, 1>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 45c3489b3788
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = a
+<b.f()>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 51c433be16c2
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { return n::a
+<b.f()>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | f4a0eb3515d5
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { g(a
+<b.f()>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 63395944cc19
+L f > g : 1
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { g(1, n::a
+<b.f()>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 9dbcba606192
+L f > g : 1
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { a
+<b.f()>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 02a9c4da2d0f
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { x = n::a
+<b.f() && c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 1c2dcfda5606
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { if (a
+<b.f() && c>
+(d).e(1)) {} }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 18bed4fed5c9
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { g(n::a
+<b.f() && c>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | a34d44236de1
+L f > g : 1
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { T x = a
+<b.f() && c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 3b85df4e4f74
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { x = a
+<b.f() || c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | d4876b9bc31b
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { return n::a
+<b.f() || c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 17d95e529318
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { g(a
+<b.f() || c>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | cfde32a656fa
+L f > g : 1
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { g(1, n::a
+<b.f() || c>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 8da8138b9fd1
+L f > g : 1
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { a
+<b.f() || c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | c63ae7874c96
+L f > e : 1
+L f > a : 1
+L f > f : 2
+N 3
+---
+int f() { x = n::a
+<b << c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | a245fc41d71b
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { if (a
+<b << c>
+(d).e(1)) {} }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 66b57cd9dce1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(n::a
+<b << c>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 69f4e62c1050
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { T x = a
+<b << c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 14fcc63d7567
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = a
+<sizeof(b) == 4>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 518c2b59ba90
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { return n::a
+<sizeof(b) == 4>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | d69e9a4af802
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(a
+<sizeof(b) == 4>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 15875f6d01fe
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(1, n::a
+<sizeof(b) == 4>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | fe85b74010ce
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { a
+<sizeof(b) == 4>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 0c9e08a58ae1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = n::a
+<A<b>::v || C<d>::v>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | f6f379f59aa5
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { if (a
+<A<b>::v || C<d>::v>
+(d).e(1)) {} }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 39e6d070e7fc
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(n::a
+<A<b>::v || C<d>::v>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 47e37cc25ad1
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { T x = a
+<A<b>::v || C<d>::v>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 4f43fc273d06
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = a
+<A<b>::v == C<d>::v>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 44c7c9a3fb42
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { return n::a
+<A<b>::v == C<d>::v>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 5f3f286479d4
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(a
+<A<b>::v == C<d>::v>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | cc61f8d2ceb7
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(1, n::a
+<A<b>::v == C<d>::v>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 41bedcd1f9ad
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { a
+<A<b>::v == C<d>::v>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | e4c30e7545fa
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = n::a
+<b != c && d != e>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | c2c1f78a7f7e
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { if (a
+<b != c && d != e>
+(d).e(1)) {} }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 5bcb5fad3aa1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(n::a
+<b != c && d != e>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | c76f909d4051
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { T x = a
+<b != c && d != e>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | fb34ccfd5152
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = a
+<1 == 2>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | b1ea7a7ca95f
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { return n::a
+<1 == 2>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | d80134685d75
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(a
+<1 == 2>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 8203867bf18c
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(1, n::a
+<1 == 2>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 8665c7500b27
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { a
+<1 == 2>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 692fad2dfad5
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = n::a
+<b(1) == 2>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 7b7be2d1a429
+L f > e : 1
+L f > a : 1
+L f > b : 2
+N 3
+---
+int f() { if (a
+<b(1) == 2>
+(d).e(1)) {} }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 42155fc5de8c
+L f > e : 1
+L f > a : 1
+L f > b : 2
+N 3
+---
+int f() { g(n::a
+<b(1) == 2>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 5eee03f93c06
+L f > g : 1
+L f > e : 1
+L f > a : 1
+L f > b : 2
+N 3
+---
+int f() { T x = a
+<b(1) == 2>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | f897d1ba2219
+L f > e : 1
+L f > a : 1
+L f > b : 2
+N 3
+---
+int f() { x = a
+<b, c.d>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | f6c2ee2b455b
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { return n::a
+<b, c.d>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 91a101668aea
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(a
+<b, c.d>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | f65f6ae2d748
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(1, n::a
+<b, c.d>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 97d053117198
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { a
+<b, c.d>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 6cab17a98661
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { x = n::a
+<n::b.c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 0acd52be7f10
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { if (a
+<n::b.c>
+(d).e(1)) {} }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | ee4bed0c6e5a
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { g(n::a
+<n::b.c>
+(d).e(1)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 32fecbe958a9
+L f > g : 1
+L f > e : 1
+L f > a : 1
+N 3
+---
+int f() { T x = a
+<n::b.c>
+(d).e(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 5432384714b9
+L f > e : 1
+L f > a : 1
+N 3
+---
+struct S { struct A* a{nullptr}; };
+=>
+C S | 1-1 | - | - | b604dd2d2264
+C A | 1-1 | - | - | e7708dc4cd36
+N 1
+---
+struct S { class A& a{b}; };
+=>
+C S | 1-1 | - | - | 0e931436d01a
+C A | 1-1 | - | - | da4d9520d81e
+N 1
+---
+int f() { struct A* a{nullptr}; g(1); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 71e0cb44f0cc
+C A | 1-1 | - | - | e7708dc4cd36
+L f > g : 1
+N 1
+---
+struct S { struct A* a{nullptr}, *b{nullptr}; };
+=>
+C S | 1-1 | - | - | 70e2e42a73fb
+C A | 1-1 | - | - | e7708dc4cd36
+N 1
+---
+int f() { for (;;) static_assert(d<T>, "x"); do static_assert(d<T>, "x"); while (1); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | e1252a385109
+L f > static_assert : 1
+L f > static_assert : 1
+N 1
+---
+int f() { s("a"_s()); s("a"_s); s('a'_s()); s(1_s); x = R"(a)"_s(); "a"_f(1); s("a"_s.g()); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | dcaee88123b6
+L f > s : 1
+L f > s : 1
+L f > s : 1
+L f > s : 1
+L f > s : 1
+L f > g : 1
+N 1
+---
+struct S { constexpr friend A f1(A a) { g(); } };
+=>
+F f1 | S::f1 | 1-1 | (A a) | A | - | - | - | - | fdea145c9415
+C S | 1-1 | - | - | bc8445924eda
+L f1 > g : 1
+N 1
+---
+struct S { [[deprecated("x")]] void f(int a); };
+=>
+C S | 1-1 | - | - | 1bb13a6f8ea5
+N 1
+---
+struct S { [[deprecated("x")]] static T f(T a); };
+=>
+C S | 1-1 | - | - | 57971182eb6f
+N 1
+---
+[[deprecated("x")]] T f(T a);
+=>
+N 1
+---
+[[deprecated("x")]] std::shared_ptr<E> f();
+=>
+N 1
+---
+[[a, deprecated("x")]] T f();
+=>
+N 1
+---
+struct S { template <class T> [[deprecated("x")]] T f(int a); };
+=>
+C S | 1-1 | - | - | 0d091e77f829
+N 1
+---
+[[deprecated("x")]] constexpr int a = f(1);
+=>
+L <module> > f : 1
+N 1
+---
+[[a(1)]] static T f();
+=>
+N 1
+---
+struct S { [[a(1)]] S(); };
+=>
+C S | 1-1 | - | - | c97e70745b08
+N 1
+---
+void f() { double (*u)[a][b] = (double (*)[a][b])u_; }
+=>
+F f | - | 1-1 | () | void | - | - | - | - | 3219f1b013fb
+N 1
+---
+void f() { x = (Foo (*)[3])u; }
+=>
+F f | - | 1-1 | () | void | - | - | - | - | 7abf8dc383fe
+N 1
+---
+void f() { x = (double (*)[a])(u); }
+=>
+F f | - | 1-1 | () | void | - | - | - | - | 878352a3d272
+N 1
+---
+int f() { static_cast<T*>(a)->b = 0; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 343630632d3b
+N 1
+---
+int f() { c()->b = 0; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | ee05ffdb125c
+L f > c : 1
+N 1
+---
+int f() { [](void* a) { c(a)->b = 0; }; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | ffaeb802be5d
+L f > c : 1
+N 1
+---
+int f() { x([](void* a) { c<T>(a)->b = 0; return 1; }); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 713a7db80455
+L f > x : 1
+L f > c : 1
+N 1
+---
+int f() { if (x) { c<T>(a)->b = 0; } }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 7e1ff605c6a9
+L f > c : 1
+N 1
+---
+void c(void (*i)());
+=>
+N 1
+---
+static void c(O* o, void (*i)());
+=>
+N 1
+---
+void c(O* o, void (*i)(), void (*j)());
+=>
+N 1
+---
+int f() { void (*a)() = b; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | cfd3617feed9
+N 1
+---
+struct S { int a; } __attribute__((aligned(4))) b;
+=>
+C S | 1-1 | - | - | ab8925f4cf69
+N 1
+---
+class S { int a; } __attribute__((aligned(4)));
+=>
+C S | 1-1 | - | - | f697aaba424e
+N 1
+---
+void c(void (*i)(a, b));
+=>
+N 1
+---
+void c(void (*i)(a) = 0);
+=>
+N 1
+---
+inline void c(void (*i)());
+=>
+N 1
+---
+template <class T> T c(T* a, void (*i)());
+=>
+N 1
+---
+namespace n { void c(void (*i)()); }
+=>
+N 1
+---
+N::A c(void (*i)());
+=>
+N 1
+---
+auto c(void (*i)());
+=>
+N 1
+---
+void c(void (&i)());
+=>
+N 1
+---
+void c(void (*i[3])());
+=>
+N 1
+---
+void c(void (*i)()), d(int);
+=>
+N 1
+---
+void (*c)(void (*i)());
+=>
+N 1
+---
+int f() { T v(a, s[i], x[i % s.size()], y[i]); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | c06e7dc4ee77
+L f > size : 1
+N 1
+---
+int f() { T v(a, x[size(b)]); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 999345b75d46
+L f > size : 1
+N 1
+---
+void f(T x[g(3)]);
+=>
+L <module> > g : 1
+N 1
+---
+int f() { x([a]() -> const B* { C d(e, f); return 1; }()); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 98ed76cb0a04
+L f > x : 1
+N 1
+---
+int f() { x([a]() -> const B { C d(e, f); return 1; }()); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | aaacbcae700d
+L f > x : 1
+N 1
+---
+int f() { x([a]() -> const volatile B** { C d(e, f); return 1; }()); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 16feb0fddaeb
+L f > x : 1
+N 1
+---
+int f() { x([a]() -> typename B::C { C d(e, f); return 1; }()); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | ccc9cdb9d475
+L f > x : 1
+N 1
+---
+int f() { x([a]() -> const N::B<int>* { C d(e, f); return 1; }()); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 08335f26f0ab
+L f > x : 1
+N 1
+---
+int f() { auto y = [a, b]() -> const analysis::Type* { C d(e, f); return 1; }(); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 0fc9b2ef7b8e
+N 1
+---
+int f() { static const char *k[]{
+#define X(a, b) b,
+#include "a.def"
+ }; }
+=>
+F f | - | 1-4 | () | int | - | - | - | - | 99eb15d353c8
+F k | - | 1-4 | - | char | - | - | - | - | b75884f3b5a6
+I "a.def" | - | - | include | 3
+N 4
+---
+R S::final() { pad(); return R(1); }
+=>
+F final | - | 1-1 | () | R | - | - | - | - | a4b219840376
+L final > pad : 1
+L final > R : 1
+N 1
+---
+void override(int a) { pad(); }
+=>
+F override | - | 1-1 | (int a) | void | - | - | - | - | 3637d0b531d2
+L override > pad : 1
+N 1
+---
+struct S { void (*a)(J& m){nullptr}; };
+=>
+C S | 1-1 | - | - | bc62bfa0f2a0
+N 1
+---
+struct S { void (*a)(){nullptr}; };
+=>
+C S | 1-1 | - | - | bd47b556ad4f
+N 1
+---
+int f() { void (*a)(int m){nullptr}; g(1); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 35d2fa1ac74d
+L f > g : 1
+N 1
+---
+int f() { v = (u16)(s16)(s8)w; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | ac4a63d57f74
+N 1
+---
+int f() { v = (u16)(s16)(s8)1; v = (a)(b)(c)"s"; v = (a)(b)(c)(d)e; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | ae71e7bffa44
+N 1
+---
+struct S { template <typename T> void Q(T&& r, F<void()> a = {}); };
+=>
+C S | 1-1 | - | - | 0d404963043f
+N 1
+---
+void Q(F<void(E)> a = {});
+=>
+N 1
+---
+struct S { template <typename T> static void Q(T&& r, F<void(E)> a = {}); };
+=>
+C S | 1-1 | - | - | b0bb4797e8da
+N 1
+---
+struct S { constexpr auto operator()(R (T::*p)(A...)) const noexcept -> decltype(p) { return p; } };
+=>
+F operator() | S::operator() | 1-1 | (R (T::*p)(A...)) | auto | - | - | - | - | ab44952254e5
+C S | 1-1 | - | - | 5f65d3229f87
+N 1
+---
+struct S { R operator()(R (T::*p)) { return p; } };
+=>
+F operator() | S::operator() | 1-1 | (R (T::*p)) | R | - | - | - | - | 1c8a462d79de
+C S | 1-1 | - | - | 1da5e7f84a37
+N 1
+---
+struct S { R operator()(R (T::*p)(int a)) { return p; } };
+=>
+F operator() | S::operator() | 1-1 | (R (T::*p)(int a)) | R | - | - | - | - | c92e7fd4168d
+C S | 1-1 | - | - | 08aa0f469132
+N 1
+---
+int f() { if (a < g() && b > h()) { return 1; } }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 927a801a4573
+L f > g : 1
+L f > h : 1
+N 1
+---
+int f() { return a < g() && b > h(); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 229358f6eb36
+L f > g : 1
+L f > h : 1
+N 1
+---
+int f() { if (a < g(1) && b > h()) { return 1; } }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | dd32fa3dac7e
+L f > g : 1
+L f > h : 1
+N 1
+---
+int f() { if (c && a < k() && b > g()) { return 1; } }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | b56a5678816a
+L f > k : 1
+L f > g : 1
+N 1
+---
+int f() { m(a < k() && b > g()); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 151b9437f718
+L f > m : 1
+L f > k : 1
+L f > g : 1
+N 1
+---
+int f() { if (a < k() && !b > g()) { return 1; } }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | d45e927af995
+L f > k : 1
+L f > g : 1
+N 1
+---
+int f() { return offsetof(__typeof__(m), n); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 52499d36b2af
+N 1
+---
+int f() { return alignof(T(m)); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 8c453ea6c806
+N 1
+---
+int f() { return offsetof(A<g(1)>, n); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | f03841a8c9d0
+L f > g : 1
+N 1
+---
+int f() { if (c) r()[r.s() - 1] = 0; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | e1acff6dee5f
+L f > r : 1
+L f > s : 1
+N 1
+---
+int f() { if (c) r(a)[1] = 0; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 770e279db19f
+L f > r : 1
+N 1
+---
+int f() { g(1); r()[k()] = 0; r()[k()].x = 0; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 51dc828a7afb
+L f > g : 1
+L f > r : 1
+L f > k : 1
+L f > r : 1
+L f > k : 1
+N 1
+---
+namspace A { template<> const char* L<B>::p() { return "a"; } }
+=>
+F A | - | 1-1 | - | namspace | - | - | - | - | 741c079f5dd1
+F p | - | 1-1 | () | char | - | - | - | - | 1b6063e5d2f3
+N 1
+---
+namspace A { int p(); }
+=>
+F A | - | 1-1 | - | namspace | - | - | - | - | 72607ebee236
+N 1
+---
+namspace A { struct S { int a; }; }
+=>
+F A | - | 1-1 | - | namspace | - | - | - | - | ac78284b4164
+C S | 1-1 | - | - | 0b7a9ef8237c
+N 1
+---
+T a { if (b) { c(1); } }
+=>
+F a | - | 1-1 | - | T | - | - | - | - | f8eb21f11df1
+L a > c : 1
+N 1
+---
+T* a { b(1); }
+=>
+F a | - | 1-1 | - | T | - | - | - | - | 3f8f305a2f0b
+L a > b : 1
+N 1
+---
+T a { using namespace std; }
+=>
+F a | - | 1-1 | - | T | - | - | - | - | 028eed098084
+N 1
+---
+template<typename T, void r(T)> class C;
+=>
+C C | 1-1 | - | - | 93c1f9f2f346
+N 1
+---
+template<typename T, T r(T, int)> class C;
+=>
+C C | 1-1 | - | - | 93c1f9f2f346
+N 1
+---
+template<class T, void r(T) = nullptr> class C;
+=>
+C C | 1-1 | - | - | 93c1f9f2f346
+N 1
+---
+M(K) { N(X) };
+=>
+L <module> > N : 1
+N 1
+---
+M(K) { X, Y };
+=>
+N 1
+---
+int f() { M(K) { N(X) }; return 1; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 7b61624e57e4
+L f > N : 1
+N 1
+---
+struct S { template<class O> operator V() const requires(A<O, K> && A<O, V>) { return V(*this); } };
+=>
+F operator V | S::operator V | 1-1 | () | - | - | - | - | - | 38a77de27f45
+C S | 1-1 | - | - | 8c15a3cf94c8
+L operator V > V : 1
+N 1
+---
+struct S { template<class O> operator V() const requires(a<O>) { return V(*this); } };
+=>
+F operator V | S::operator V | 1-1 | () | - | - | - | - | - | aa874c5b6cc5
+C S | 1-1 | - | - | ecc17c7b2347
+L operator V > V : 1
+N 1
+---
+struct S { operator V() const noexcept(a) { return 1; } };
+=>
+F operator V | S::operator V | 1-1 | () | - | - | - | - | - | 1a080910dfb9
+C S | 1-1 | - | - | 0b4665feabbf
+N 1
+---
+struct S { operator V() const noexcept(N::a) { return 1; } };
+=>
+F operator V | S::operator V | 1-1 | () | - | - | - | - | - | d44584a4223a
+C S | 1-1 | - | - | f8bbbc308335
+N 1
+---
+struct S { operator V() const requires(sizeof(T) == 1) { return 1; } };
+=>
+F operator V | S::operator V | 1-1 | () | - | - | - | - | - | e4b8699d2c53
+C S | 1-1 | - | - | 31051f69f989
+N 1
+---
+struct S { operator N::V() const requires(a) { return 1; } };
+=>
+F operator N::V | S::operator N::V | 1-1 | () | - | - | - | - | - | df064f0e60d9
+C S | 1-1 | - | - | a7fabd330084
+N 1
+---
+struct S { virtual operator R() const = 0; };
+=>
+C S | 1-1 | - | - | b772275974d6
+N 1
+---
+struct S { virtual explicit operator R() const = 0; };
+=>
+C S | 1-1 | - | - | 68e53870dc92
+N 1
+---
+struct S { virtual operator R() const = 0; int f() { return 1; } };
+=>
+F f | S::f | 1-1 | () | int | - | - | - | - | 27c9f99303de
+C S | 1-1 | - | - | 167a029351e3
+N 1
+---
+int f() { p = (BOOL(__stdcall *)(P, int))q; p = (BOOL(__stdcall *)())q(1); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | c62276fb2eab
+L f > q : 1
+N 1
+---
+int f() { p = (BOOL (__stdcall *)(P))q; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 7f90343c2f27
+N 1
+---
+void f(int* __restrict a) { g(1); }
+=>
+F f | - | 1-1 | (int* __restrict a) | void | - | - | - | - | 4d3a3417d4a1
+L f > g : 1
+N 1
+---
+int f(int* __restrict a, int* __restrict b) { g(1); }
+=>
+F f | - | 1-1 | (int* __restrict a, int* __restrict b) | int | - | - | - | - | 3d4a0e0d29c3
+L f > g : 1
+N 1
+---
+T f(int* __restrict a, int* __restrict b) { g(1); }
+=>
+F f | - | 1-1 | (int* __restrict a, int* __restrict b) | T | - | - | - | - | b0845215ecc2
+L f > g : 1
+N 1
+---
+int f() { x = (int(a)) + b * c; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 0d399839d7a2
+N 1
+---
+int f() { if (a(v) && S{}(e, *w->x)) { g(1); } }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 8c47e1e21c51
+L f > a : 1
+L f > g : 1
+N 1
+---
+int f() { return
+ W{"a"}
+ ("b")
+ .r(); }
+=>
+F f | - | 1-4 | () | int | - | - | - | - | aa29c6a913c1
+L f > r : 2
+N 4
+---
+int f() { x = W<T>{
+ 1 }(2).r(); }
+=>
+F f | - | 1-2 | () | int | - | - | - | - | 11f59d340679
+L f > r : 1
+N 2
+---
+int f() { void(s.r()); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 03efeb672ffa
+L f > r : 1
+N 1
+---
+int f() { int(s.r()); T(s.r()); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 473bbfbbb878
+L f > r : 1
+L f > T : 1
+L f > r : 1
+N 1
+---
+int f() { void(N::r()); void(s.r(a)); void(s.r(a, b)); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 68e9b5e7a684
+L f > r : 1
+L f > r : 1
+L f > r : 1
+N 1
+---
+int f() { x = u"a"
+ "b"_q
+ .arg(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | e1ff9d1df3e1
+L f > arg : 1
+N 3
+---
+int f() { x = M
+ "b"
+ .arg(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 26dfa418812c
+L f > arg : 1
+N 3
+---
+int f() { return and(a, b); x = or(a, b); xor(a, b); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 61a8e7545a94
+L f > and : 1
+L f > or : 1
+L f > xor : 1
+N 1
+---
+int f() { x = [&] {
+ return g(1); }()
+ .a(1); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 05811398a143
+L f > a : 1
+L f > g : 2
+N 3
+---
+int f() { x = [&](int a) mutable -> T {
+ return g(1); }(2)
+ .a(1).b(2); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 92c8a424e036
+L f > b : 1
+L f > a : 1
+L f > g : 2
+N 3
+---
+int f() { h([&](int a) noexcept {
+ return g(1); }(1)
+ .a(1).b(2)); }
+=>
+F f | - | 1-3 | () | int | - | - | - | - | 31ba1a599253
+L f > h : 1
+L f > b : 1
+L f > a : 1
+L f > g : 2
+N 3
+---
+class s { std::ranges::range auto a() const noexcept { return b(1); } };
+=>
+F a | s::a | 1-1 | () | std::ranges::range auto | - | - | - | - | bb3aa7d1cc53
+C s | 1-1 | - | - | 78dacdd112c6
+L a > b : 1
+N 1
+---
+N::R auto* a() { return 1; }
+=>
+F a | - | 1-1 | () | N::R auto | - | - | - | - | 58896079fd50
+N 1
+---
+using d = int (*) (int (*c) (struct p *i, size_t s, void *d), void *d);
+=>
+C p | 1-1 | - | - | 7b9a2162b1d3
+N 1
+---
+template <class T> requires s<T> template <class F> inline bool q<T>::c(F&& f) { g(1); }
+=>
+F c | - | 1-1 | (F&& f) | bool | - | - | - | - | fea4a859f448
+L c > g : 1
+N 1
+---
+template <class T> requires s<T> && u<T> template <class F> bool q<T>::c(F&& f) { g(1); }
+=>
+F c | - | 1-1 | (F&& f) | bool | - | - | - | - | 9e9c4bdf3c93
+L c > g : 1
+N 1
+---
+template <class T> requires (s<T>) template <class F> bool q<T>::c(F&& f) { g(1); }
+=>
+F c | - | 1-1 | (F&& f) | bool | - | - | - | - | 9e9c4bdf3c93
+L c > g : 1
+N 1
+---
+int f() { unsigned char (*a[3])[2][33]; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | aa0641fe1a7f
+N 1
+---
+int f() { unsigned char (*a)[2]; unsigned char (*a[3])(int); unsigned char (*a)(int); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 75d75d2ab613
+N 1
+---
+struct s { unsigned char (*a[3])[2]; };
+=>
+C s | 1-1 | - | - | 0a148b80400d
+N 1
+---
+int f() { unsigned char (*a); unsigned char (&a) = b; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 09226d24f707
+N 1
+---
+int f() { __attribute__((a)) g(b); __attribute__((a(1))) g(b); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | cb6c340ed4bb
+L f > a : 1
+N 1
+---
+decltype(m)::iterator f(int a) { return 1; }
+=>
+F f | - | 1-1 | (int a) | decltype(m)::iterator | - | - | - | - | 4f822e2f476d
+N 1
+---
+int f() { if (a) K & p(x); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 9e5c7151c255
+L f > p : 1
+N 1
+---
+int f() { if (a > 0) K & p(x); K & p(x) & p(y); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | e05b99de534f
+L f > p : 1
+L f > p : 1
+L f > p : 1
+N 1
+---
+int f() { for (;;) K & p(x); while (a) K & p(x); do K & p(x); while (a); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | c6d876af3c2a
+L f > p : 1
+L f > p : 1
+L f > p : 1
+N 1
+---
+int f() { if (a) N::K &p(x); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | d923da6b907c
+L f > p : 1
+N 1
+---
+template <class A, u<T> M(const P&, Q&)> void f() { g(1); }
+=>
+F f | - | 1-1 | () | void | - | - | - | - | fe112e83743b
+L f > g : 1
+N 1
+---
+template<class T> M(H<T>);
+=>
+N 1
+---
+template<class T> M(H<T>, T);
+=>
+N 1
+---
+template<class T> M();
+=>
+N 1
+---
+template <M(A, D(int, C))> struct X { };
+=>
+C X | 1-1 | - | - | c5a8ca4b2888
+N 1
+---
+int f() { g(1, [](T& r) { using S = N::S<V, struct X>; h(1); }); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 35a3a5aa274e
+C X | 1-1 | - | - | 39f928b34327
+L f > g : 1
+L f > h : 1
+N 1
+---
+M(1, [](T& r) { using S = N::S<V, struct X>; h(1); });
+=>
+C X | 1-1 | - | - | 39f928b34327
+L <module> > M : 1
+L <module> > h : 1
+N 1
+---
+int f() { (*(a.b))(1); (*(a))(1); ((a.b))(1); ((a))(1); (*a.b)(1); (*(a[0].b))(1, c); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | b86e4ba12592
+L f > b : 1
+L f > a : 1
+N 1
+---
+int f() { decltype(g(a)) r{}; decltype(g(a)) q; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 2fd935f4507a
+L f > g : 1
+L f > g : 1
+N 1
+---
+decltype(g(a)) r;
+=>
+L <module> > g : 1
+N 1
+---
+struct s { decltype(g(a)) r{}; decltype(g(a)) q; };
+=>
+C s | 1-1 | - | - | 419981a6f1b9
+L <module> > g : 1
+L <module> > g : 1
+N 1
+---
+template<class T> inline S<T>::S () = default;
+=>
+F S | - | 1-1 | () | - | - | - | - | - | 904625b2527b
+N 1
+---
+inline S::S () = delete;
+=>
+F S | - | 1-1 | () | - | - | - | - | - | 618ad98190a4
+N 1
+---
+int f() { unsigned char (*a[3])[2]; unsigned char (*a)[2] = c; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 72c30328c71f
+N 1
+---
+int f() { [[a]] g(); [[a::b]] g(1); [[a]] T g(1); [[a]] x = 1; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | e380f184b379
+L f > g : 1
+L f > g : 1
+N 1
+---
+[[a]] g(1);
+=>
+L <module> > g : 1
+N 1
+---
+int f() { if constexpr (g(a)) x = 1; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | eae170b59554
+L f > g : 1
+N 1
+---
+int f() { M(static); M(const); M(auto); M(explicit); M(typedef); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | f7ce4ed73263
+L f > M : 1
+L f > M : 1
+L f > M : 1
+L f > M : 1
+L f > M : 1
+N 1
+---
+int f() { x = (T)(a), y = (g(a)); return (g(a)) + 1; }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | b0b9758c31c5
+L f > T : 1
+L f > g : 1
+L f > g : 1
+N 1
+---
+int f() { a: K &p(x); switch (a) { case 1: K & p(x); } }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 8ed68b664afc
+N 1
+---
+void f() { g((void (**)(void))&p); }
+=>
+F f | - | 1-1 | () | void | - | - | - | - | ab65d043e0ed
+L f > g : 1
+N 1
+---
+void f() { h((int (*const)(int))q); }
+=>
+F f | - | 1-1 | () | void | - | - | - | - | 7b239448e166
+L f > h : 1
+N 1
+---
+void f() { a = (T (**)(A, B))s; }
+=>
+F f | - | 1-1 | () | void | - | - | - | - | 34a9deb559b1
+N 1
+---
+void f() { h((int (***)(int))r); }
+=>
+F f | - | 1-1 | () | void | - | - | - | - | 7631051abf9a
+L f > h : 1
+N 1
+---
+int f() { return g((char *(**)(void **, int))&p, 1); }
+=>
+F f | - | 1-1 | () | int | - | - | - | - | 79b51d22fa2d
+L f > g : 1
+N 1
+---
+void f() { a([](int (*b)(int), F<int(int)> c) { d(1); }); }
+=>
+F f | - | 1-1 | () | void | - | - | - | - | fc0a618b8794
+L f > a : 1
+L f > d : 1
+N 1
+---
+void f() { a([](int b = c(1), F<int(int)> d = [](int (*e)(int)) { return g(2); }) { h(3); }); }
+=>
+F f | - | 1-1 | () | void | - | - | - | - | 62a3fe61fe3e
+L f > a : 1
+L f > c : 1
+L f > g : 1
+L f > h : 1
+N 1
+---
+struct a __attribute__((aligned(8))) *x;
+=>
+C a | 1-1 | - | - | d04f315b9ec3
+N 1
+---
+struct d __attribute__((packed)) z(void);
+=>
+C d | 1-1 | - | - | e5154a309f0c
+N 1
+---
+int m(void) { struct e __attribute__((aligned(16))) w; return 0; }
+=>
+F m | - | 1-1 | (void) | int | - | - | - | - | f24cb6b5fa54
+C e | 1-1 | - | - | 6008d0c316b4
+N 1
+---
+typedef struct f __attribute__((aligned(16))) f_t;
+=>
+C f | 1-1 | - | - | 7f0e8f27e1dd
+N 1
+---
+struct k __attribute__((aligned(4))) __attribute__((packed)) l;
+=>
+C k | 1-1 | - | - | 51e048befa57
+N 1
+---
+union s __attribute__((packed)) t;
+=>
+C s | 1-1 | - | - | ecb1ec7348b0
+N 1
+---
+int f(void) { return (T)(U){ 1, 2 }; }
+=>
+F f | - | 1-1 | (void) | int | - | - | - | - | 88d1444dc698
+N 1
+---
+int g(void) { return (T)(U){ h(1) }; }
+=>
+F g | - | 1-1 | (void) | int | - | - | - | - | dfbaca04f5e0
+L g > h : 1
+N 1
+---
+__m m(void) { return __extension__ (__m)(__v){ 1, 2 }; }
+=>
+F m | - | 1-1 | (void) | __m | - | - | - | - | 4c4cf8861d49
+N 1
+---
+int n(void) { return (a.b)(U){ 1 }; }
+=>
+F n | - | 1-1 | (void) | int | - | - | - | - | aee77fd324f5
+L n > b : 1
+N 1
+---
+int p(void) { q((T)(U){ 1 }, (T)(z)); }
+=>
+F p | - | 1-1 | (void) | int | - | - | - | - | 59a6886c0382
+L p > q : 1
+L p > T : 1
+N 1
+---
+void m() {
+    ns::inNs();
+    a::b::inDeep();
+    ::inGlobal();
+    inTpl<int>(1);
+    ns::inNsTpl<int>(1);
+    p->inMember<int>(2);
+    plain();
+    static_cast<int>(inCast());
+    dynamic_cast<A*>(p);
+    const_cast<A*>(p);
+    reinterpret_cast<A*>(p);
+}
+=>
+F m | - | 1-13 | () | void | - | - | - | - | 51c3574f35f4
+L m > inNs : 2
+L m > inDeep : 3
+L m > inGlobal : 4
+L m > inTpl : 5
+L m > inNsTpl : 6
+L m > inMember : 7
+L m > plain : 8
+L m > inCast : 9
+N 13
+---
+void m(int a, int b) {
+  if (a) { g(); }
+#ifdef Q
+  else if (a) { g(); }
+#else
+  else if (b) { h(); }
+#endif
+  int c = short() + unsigned();
+}
+=>
+F m | - | 1-9 | (int a, int b) | void | - | - | - | - | 9d32b04f502f
+L m > g : 2
+L m > g : 4
+L m > h : 6
+N 9
+---
+class Base {};
+class Child : public Base { };
+struct Many final : Base, virtual public ns::Other, private Tpl<int> { };
+enum class Color : int { Red };
+=>
+C Base | 1-1 | - | - | 9d12034d0f77
+C Child | 2-2 | Base | - | 21d5519bb41b
+C Many | 3-3 | Base, ns::Other, Tpl<int> | - | 2340047b85f5
+C Color | 4-4 | - | - | a42feff1a2f0
+N 4
+---
+struct T {
+    operator bool() { return true; }
+    operator const char*() const { return text; }
+    T& operator=(const T& other) { return *this; }
+    int operator()(int x) { return x; }
+};
+T operator+(T a, T b) { return a; }
+T T::operator-(T b) { return b; }
+void T::method(int c) { }
+template <class T> Vec<T>& Vec<T>::operator=(const Vec<T>& other) { return *this; }
+template <class T> void Vec<T>::push(T value) { }
+=>
+F operator bool | T::operator bool | 2-2 | () | - | - | - | - | - | 1a2f4d1fb8e1
+F operator const char* | T::operator const char* | 3-3 | () | - | - | - | - | - | d11f06f454a2
+F operator= | T::operator= | 4-4 | (const T& other) | T | - | - | - | - | 5df827564ad1
+F operator() | T::operator() | 5-5 | (int x) | int | - | - | - | - | 0192c67e02cf
+F operator+ | - | 7-7 | (T a, T b) | T | - | - | - | - | 32f2ea46ec24
+F operator- | - | 8-8 | (T b) | T | - | - | - | - | a0d16adb8c31
+F method | - | 9-9 | (int c) | void | - | - | - | - | 46278128a035
+F operator= | - | 10-10 | (const Vec<T>& other) | Vec<T> | - | - | - | - | dec79e08539a
+F push | - | 11-11 | (T value) | void | - | - | - | - | c234112796fb
+C T | 1-6 | - | - | b15ad1524603
+N 11
+---
+Out& operator <<(Out& out, T value) { return out; }
+Out& operator<<(Out& out, U value) { return out; }
+T& T::operator  ++ () { return *this; }
+void* operator  new(size_t size) { return get(size); }
+void operator delete [](void* p) { put(p); }
+struct S { operator const char *() const { return text; } };
+struct D { operator const  char* () const { return text; } };
+S::operator unsigned  long() const { return 1; }
+=>
+F operator<< | - | 1-1 | (Out& out, T value) | Out | - | - | - | - | b7ce5843701b
+F operator<< | - | 2-2 | (Out& out, U value) | Out | - | - | - | - | 48051e76337f
+F operator++ | - | 3-3 | () | T | - | - | - | - | 591a09fa8005
+F operator new | - | 4-4 | (size_t size) | void | - | - | - | - | fd03e9127e67
+F operator delete[] | - | 5-5 | (void* p) | void | - | - | - | - | 4010889b2459
+F operator const char* | S::operator const char* | 6-6 | () | - | - | - | - | - | 4d06fdaed3b6
+F operator const char* | D::operator const char* | 7-7 | () | - | - | - | - | - | 1c7938cbf1f4
+F operator unsigned long | - | 8-8 | () | - | - | - | - | - | b8f9ce75e23a
+C S | 6-6 | - | - | 7687a145a0f4
+C D | 7-7 | - | - | 72fd7ccef990
+L operator new > get : 4
+L operator delete[] > put : 5
+N 8
+---
+struct A final : virtual public B, private ns::C<int>, D... { };
+struct B : A<1>::X { };
+=>
+C A | 1-1 | B, ns::C<int>, D | - | 2e900c73e647
+C B | 2-2 | A<1>::X | - | 8b8d1508ef67
+N 2
+---
+NON_NULL(1)
+RETURNS_NON_NULL
+INLINE char* f(char* buf, int e) noexcept
+{ q(); }
+=>
+F f | - | 3-4 | (char* buf, int e) | INLINE | - | - | - | - | 28c4d5ceb8f3
+L <module> > NON_NULL : 1
+L f > q : 4
+N 4
+---
+void f(int x) { (g<T>)(p, o, 0); (N::g<T>)(p, o); ::a::b::c<F*>(x); ::a::c<F>(x); }
+=>
+F f | - | 1-1 | (int x) | void | - | - | - | - | 4f721c533d30
+L f > g : 1
+L f > g : 1
+L f > c : 1
+L f > c : 1
+N 1
+---
+CHECK_THROWS_AS(d.set(p("/z"), 1), json::out_of_range&);
+void f() { CHECK_THROWS_WITH_AS(d.root().get<n_t>(), m("x", 4).c_str(), json::type_error&); }
+=>
+F f | - | 2-2 | () | void | - | - | - | - | 72bd3d90b305
+L <module> > CHECK_THROWS_AS : 1
+L <module> > set : 1
+L <module> > p : 1
+L f > CHECK_THROWS_WITH_AS : 2
+L f > get : 2
+L f > root : 2
+L f > c_str : 2
+L f > m : 2
+N 2
+---
+FMT_DEPRECATED auto join(T&& range, string_view sep) -> join_view<T> { return {begin(range), sep}; }
+=>
+F join | - | 1-1 | (T&& range, string_view sep) | FMT_DEPRECATED auto | - | - | - | - | ed2801d52f9d
+L join > begin : 1
+N 1
+---
+TEST(module_test, namespace) { EXPECT_EQ(1, f()); }
+TEST(module_test, format_enum) { EXPECT_EQ(2, g()); }
+=>
+F TEST | - | 1-1 | (module_test, namespace) | - | - | - | - | - | 28269433b754
+F TEST | - | 2-2 | (module_test, format_enum) | - | - | - | - | - | 64757ed12e1c
+L TEST > EXPECT_EQ : 1
+L TEST > f : 1
+L TEST > EXPECT_EQ : 2
+L TEST > g : 2
+N 2
+---
+void f() { struct stat st {}; q(st); }
+struct stat st1 {};
+=>
+F f | - | 1-1 | () | void | - | - | - | - | 2bbec3b41f79
+C stat | 1-1 | - | - | 91cef7714ece
+C stat | 2-2 | - | - | 91cef7714ece
+L f > q : 1
+N 2
+---
+void f() {
+  std::string input("a");
+  json::json_pointer p3("/foo/0");
+  RE re("x");
+  int e("x");
+  std::string d(g(1));
+}
+=>
+F f | - | 1-7 | () | void | - | - | - | - | 608fda1fde7f
+L f > g : 6
+N 7
+---
+A_COLD B_COLD void* f(int a) { g(); }
+=>
+F f | - | 1-1 | (int a) | A_COLD | - | - | - | - | 68422c02dc27
+L f > g : 1
+N 1
+---
+static A_COLD B_COLD char* f(int a) { g(); }
+=>
+F f | - | 1-1 | (int a) | A_COLD | - | - | - | - | 930bde903e2d
+L f > g : 1
+N 1
+---
+const ElfW(Sym) * A::f(int a) const { g(); }
+=>
+F f | - | 1-1 | (int a) | ElfW | - | - | - | - | 85d7322cace1
+L f > g : 1
+N 1
+---
+static inline API(int) A::f(int a) { }
+extern "C" API(int*) g(int a) { }
+=>
+F f | - | 1-1 | (int a) | API | - | - | - | - | fa24757002fe
+F g | - | 2-2 | (int a) | API | - | - | - | - | 149cab8a9997
+N 2

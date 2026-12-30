@@ -1,0 +1,12 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "ci_http",
+    const_eval = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        "//crates/ci_json",
+        "//crates/ci_proved",
+        "@rattle//library/std",
+    ],
+)

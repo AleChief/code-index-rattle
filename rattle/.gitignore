@@ -1,0 +1,7 @@
+/target
+/build
+/bazel-*
+/user.bazelrc
+/MODULE.bazel.lock
+/oracle/target
+/compare/*/target

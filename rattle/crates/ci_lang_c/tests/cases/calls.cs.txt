@@ -1,0 +1,44 @@
+F C | C.C | 24-25 | (int x) | - | /** d3 */ | - | - | - | 2264d658e99d
+F C | C.C | 26-26 | () | - | - | - | - | - | 6c212029eff6
+F C | C.C | 27-27 | () | - | - | - | - | - | 93c7e0b750c5
+F Foo | C.Foo | 30-30 | (U x) | void | - | - | - | - | 59934da52af7
+F Ab | C.Ab | 31-31 | (int x) | Task<int> | - | - | - | - | 182fbec392a1
+F As | C.As | 32-32 | (int x = K(17)) | Task<(int a, string b)> | - | async | - | - | cf4469fccec6
+F Ex | C.Ex | 33-33 | () | void | - | - | - | - | 353d50bfd362
+F M | I2.M | 36-36 | () | void | - | - | - | - | 83d9c4346ea4
+F Z | R2.Z | 40-40 | () | int | - | - | - | - | 4000b3a42a5b
+C C | 11-41 | : B<T>, I | /// d2 | ef0d8804074d
+C E1 | 35-35 | - | - | abd367ae9728
+C I2 | 36-36 | - | - | 004462b055bb
+C R | 37-37 | : Q(X) | - | c28ff2ddeeb6
+C RS | 38-38 | - | - | c29386243d0b
+C St | 39-39 | - | - | 4acc10bf4ea5
+C R2 | 40-40 | - | - | b498f9a94097
+I System | - | - | using | 1
+I System.Math | - | - | using | 2
+I B.C<int> | - | A | using | 3
+I X.Y | - | - | using | 4
+V _a | K(1) | 14
+V _b | - | 14
+V _c | new() { [1] = K(1) } | 15
+V S | "a" + "b" | 16
+V X | - | 39
+L <module> > K : 14
+L <module> > K : 15
+L <module> > K : 17
+L <module> > K : 18
+L <module> > K : 18
+L <module> > K : 19
+L <module> > K : 20
+L <module> > K : 21
+L <module> > K : 21
+L <module> > K : 22
+L C > K : 25
+L C > K : 26
+L C > K : 27
+L <module> > K : 28
+L <module> > K : 29
+L Foo > K : 30
+L As > K : 32
+L Z > K : 40
+N 41

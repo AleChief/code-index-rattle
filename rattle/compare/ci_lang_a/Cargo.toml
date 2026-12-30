@@ -1,0 +1,27 @@
+# Сверка ci_lang_a с оригиналом. В сборку порта не входит.
+[package]
+name = "ci_lang_a_reference"
+version = "0.0.0"
+edition = "2021"
+[workspace]
+[[bin]]
+name = "port"
+path = "src/port.rs"
+[[bin]]
+name = "trees"
+path = "src/trees.rs"
+[[bin]]
+name = "fuzz"
+path = "src/fuzz.rs"
+[dependencies]
+ci_lang_a = { path = "../../crates/ci_lang_a" }
+serde_json = "1"
+# Версии грамматик те же, что в Cargo.lock оригинала.
+tree-sitter = "=0.25.10"
+tree-sitter-go = "=0.23.4"
+tree-sitter-java = "=0.23.5"
+tree-sitter-python = "=0.25.0"
+[profile.release]
+opt-level = 2
+overflow-checks = true
+debug-assertions = true

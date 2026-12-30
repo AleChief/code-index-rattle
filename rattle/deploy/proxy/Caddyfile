@@ -1,0 +1,31 @@
+# TLS и токен перед портом. Настройки приходят из docker-compose.yml.
+{
+	admin off
+	skip_install_trust
+	https_port 8443
+	auto_https disable_redirects
+}
+
+{$CODE_INDEX_PUBLIC_NAME} {
+	tls {$CODE_INDEX_TLS}
+
+	@stranger not header Authorization "Bearer {$CODE_INDEX_TOKEN}"
+	handle @stranger {
+		header WWW-Authenticate Bearer
+		respond "Нужен заголовок Authorization: Bearer ТОКЕН" 401
+	}
+
+	# Служебные адреса (/reload, /mark-dirty и другие) наружу не нужны.
+	@tools path /mcp /mcp/* /federate/*
+	handle @tools {
+		reverse_proxy code-index:9003 {
+			header_up -Authorization
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+
+# Исходящие соединения порта: сам он https не умеет.
+import /etc/caddy/outgoing/*.caddy

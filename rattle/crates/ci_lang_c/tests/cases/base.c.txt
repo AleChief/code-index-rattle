@@ -1,0 +1,49 @@
+F add | - | 32-35 | (int a, int b) | int | /* Док раз. */\n/* Док два. */ | - | - | - | 24ebc42c77a4
+F node_new | - | 37-61 | (struct point *p, size_t n) | node_t | - | - | - | - | 9cbfb9e000b7
+F choose | - | 63-66 | (int which) | int | - | - | - | - | 1b483f0fa05f
+F old_style | - | 68-71 | (a, b) | int | - | - | - | - | 9af99258d0cd
+F guarded | - | 74-74 | (void) | int | - | - | - | - | 3da2a9004d1a
+F variadic | - | 77-77 | (const char *fmt, ...) | void | - | - | - | - | 0b84a750cbb9
+C point | 11-14 | - | /* Точка. */ | 8b99f8d1e93b
+C inner | 13-13 | - | - | 1580d37f703f
+C node_t | 16-19 | - | - | 8f9b99d664e4
+C node | 16-19 | - | - | 58388203e956
+C node | 17-17 | - | - | 2dd7c17a510f
+C color | 21-21 | - | - | 8d994f713612
+C ops | 23-23 | - | - | 1e2e4e350d0a
+C point | 40-40 | - | - | 3b5feadffc66
+I <stdio.h> | - | - | include | 2
+I "util/list.h" | - | - | include | 3
+I <x.h> | - | - | include | 5
+L <module> > SHIFT : 21
+L <module> > MASK : 24
+L <module> > make : 25
+L node_new > malloc : 39
+L node_new > first : 40
+L node_new > check : 41
+L node_new > cmp : 43
+L node_new > start : 47
+L node_new > count : 47
+L node_new > stop : 47
+L node_new > step : 47
+L node_new > run : 48
+L node_new > visit : 48
+L node_new > SQUARE : 48
+L node_new > kind : 49
+L node_new > red : 50
+L node_new > green : 51
+L node_new > other : 52
+L node_new > yes : 52
+L node_new > no : 52
+L node_new > FEATURE : 54
+L node_new > feature : 55
+L node_new > fallback : 57
+L node_new > spin : 59
+L node_new > again : 59
+L node_new > more : 59
+L node_new > wrap : 60
+L choose > pick : 65
+L old_style > add : 70
+L guarded > x_call : 74
+L variadic > vlog : 77
+N 77

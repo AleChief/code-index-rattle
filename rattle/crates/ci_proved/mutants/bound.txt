@@ -1,0 +1,188 @@
+== bound: ниже нижней границы остаётся как есть
+    if value < low {
+        low
+    } else if high < value {
+        high
+    } else {
+        value
+    }
+}
+
+/// То же для размеров
+->
+    if value < low {
+        value
+    } else if high < value {
+        high
+    } else {
+        value
+    }
+}
+
+/// То же для размеров
+== bound: выше верхней границы остаётся как есть
+    } else if high < value {
+        high
+    } else {
+        value
+    }
+}
+
+/// То же для размеров
+->
+    } else if high < value {
+        value
+    } else {
+        value
+    }
+}
+
+/// То же для размеров
+== bound: число в границах заменяется нижней
+        high
+    } else {
+        value
+    }
+}
+
+/// То же для размеров
+->
+        high
+    } else {
+        low
+    }
+}
+
+/// То же для размеров
+== bound: верхняя граница сравнивается с нижней
+    if value < low {
+        low
+    } else if high < value {
+        high
+    } else {
+        value
+    }
+}
+
+/// То же для размеров
+->
+    if value < low {
+        low
+    } else if low < value {
+        high
+    } else {
+        value
+    }
+}
+
+/// То же для размеров
+== bound: границы перепутаны
+pub fn bound(value: i64, low: i64, high: i64) -> i64
+    ensures below { value <ℤ low → result ≡ low }
+    ensures above { low ≤ℤ value → high <ℤ value → result ≡ high }
+    ensures keeps { low ≤ℤ value → value ≤ℤ high → result ≡ value }
+    ensures inside { low ≤ℤ high → (low ≤ℤ result) × (result ≤ℤ high) }
+{
+    if value < low {
+        low
+    } else if high < value {
+        high
+->
+pub fn bound(value: i64, low: i64, high: i64) -> i64
+    ensures below { value <ℤ low → result ≡ low }
+    ensures above { low ≤ℤ value → high <ℤ value → result ≡ high }
+    ensures keeps { low ≤ℤ value → value ≤ℤ high → result ≡ value }
+    ensures inside { low ≤ℤ high → (low ≤ℤ result) × (result ≤ℤ high) }
+{
+    if value < low {
+        high
+    } else if high < value {
+        low
+== bound_size: ниже нижней границы остаётся как есть
+    if value < low {
+        low
+    } else if high < value {
+        high
+    } else {
+        value
+    }
+}
+
+/// Место значения
+->
+    if value < low {
+        value
+    } else if high < value {
+        high
+    } else {
+        value
+    }
+}
+
+/// Место значения
+== bound_size: выше верхней границы остаётся как есть
+    } else if high < value {
+        high
+    } else {
+        value
+    }
+}
+
+/// Место значения
+->
+    } else if high < value {
+        value
+    } else {
+        value
+    }
+}
+
+/// Место значения
+== bound_size: число в границах заменяется верхней
+        high
+    } else {
+        value
+    }
+}
+
+/// Место значения
+->
+        high
+    } else {
+        high
+    }
+}
+
+/// Место значения
+== bound_size: нижняя граница не включается
+pub fn bound_size(value: usize, low: usize, high: usize) -> usize
+    ensures below { value < low → result ≡ low }
+    ensures above { low ≤ value → high < value → result ≡ high }
+    ensures keeps { low ≤ value → value ≤ high → result ≡ value }
+    ensures inside { low ≤ high → (low ≤ result) × (result ≤ high) }
+{
+    if value < low {
+->
+pub fn bound_size(value: usize, low: usize, high: usize) -> usize
+    ensures below { value < low → result ≡ low }
+    ensures above { low ≤ value → high < value → result ≡ high }
+    ensures keeps { low ≤ value → value ≤ high → result ≡ value }
+    ensures inside { low ≤ high → (low ≤ result) × (result ≤ high) }
+{
+    if value <= low {
+== bound_size: на единицу больше в границах
+        high
+    } else {
+        value
+    }
+}
+
+/// Место значения
+->
+        high
+    } else {
+        value + 1
+    }
+}
+
+/// Место значения

@@ -1,0 +1,94 @@
+== glob: пустая маска не совпадает и с пустым текстом
+    row.push(true);
+    let mut i = stars.len();
+->
+    row.push(false);
+    let mut i = stars.len();
+== glob: звёздочка забирает не меньше одного знака
+        if stars[i] {
+            let mut at = n;
+            while at > 0 {
+                at -= 1;
+                let here = row[at];
+                let later = row[at + 1];
+                row[at] = here | later;
+->
+        if stars[i] {
+            let mut at = n;
+            while at > 0 {
+                at -= 1;
+                let here = row[at];
+                let later = row[at + 1];
+                row[at] = later | later;
+== glob: звёздочка ничего не забирает
+        if stars[i] {
+            let mut at = n;
+            while at > 0 {
+                at -= 1;
+                let here = row[at];
+                let later = row[at + 1];
+                row[at] = here | later;
+->
+        if stars[i] {
+            let mut at = n;
+            while at > 0 {
+                at -= 1;
+                let here = row[at];
+                let later = row[at + 1];
+                row[at] = here | here;
+== glob: знак не проверяется
+                row[at] = fit & later;
+                at += 1;
+            }
+            row[n] = false;
+        }
+    }
+->
+                row[at] = later & later;
+                at += 1;
+            }
+            row[n] = false;
+        }
+    }
+== glob: остаток маски после знака не проверяется
+                row[at] = fit & later;
+                at += 1;
+            }
+            row[n] = false;
+        }
+    }
+->
+                row[at] = fit & fit;
+                at += 1;
+            }
+            row[n] = false;
+        }
+    }
+== glob: знак забирает знак текста и в конце текста
+            row[n] = false;
+        }
+    }
+->
+            row[n] = true;
+        }
+    }
+== glob: отметки таблицы перевёрнуты
+        } else {
+            let mut at = 0;
+            while at < n {
+                let mut fit = false;
+                if i < fits.len() && at < fits[i].len() {
+                    fit = fits[i][at];
+->
+        } else {
+            let mut at = 0;
+            while at < n {
+                let mut fit = false;
+                if i < fits.len() && at < fits[i].len() {
+                    fit = !fits[i][at];
+== glob: первый знак маски не проверяется
+    let mut i = stars.len();
+    while i > 0 {
+->
+    let mut i = stars.len();
+    while i > 1 {

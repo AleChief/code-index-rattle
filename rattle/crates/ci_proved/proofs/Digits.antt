@@ -1,0 +1,69 @@
+-- Свойства чисел, прочитанных цифра за цифрой.
+from Rattle.ci_proved.specs use digits_in, fitting, hex, number, value_in
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌+◌, ◌*◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next
+from RattleGenerated.Prelude use None, Option, Some
+from native.Bool use ltb
+from native.List use drop, get_elem?
+from native.Nat use mod-add-div, mod-lt, mul-le-mul_right
+from std.Bool use Bool, cond, false, true
+from std.List use List, [], ◌∷◌
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+
+pub value_step : (base value byte : ℕ) (bytes : List ℕ) → hex byte < base
+    → value_in base value (byte ∷ bytes) ≡ value_in base (value * base + hex byte) bytes
+unfolding value_in
+value_step base value byte bytes h = let e : ltb (hex byte) base ≡ true = grind in rw e refl
+
+pub value_stop : (base value byte : ℕ) (bytes : List ℕ) → base ≤ hex byte
+    → value_in base value (byte ∷ bytes) ≡ value
+unfolding value_in
+value_stop base value byte bytes h = let e : ltb (hex byte) base ≡ false = grind in rw e refl
+
+pub value_end : (base value : ℕ) → value_in base value [] ≡ value
+unfolding value_in
+value_end _ _ = refl
+
+pub digits_step : (base byte : ℕ) (bytes : List ℕ) → hex byte < base
+    → digits_in base (byte ∷ bytes) ≡ suc (digits_in base bytes)
+unfolding digits_in
+digits_step base byte bytes h = let e : ltb (hex byte) base ≡ true = grind in rw e refl
+
+pub digits_stop : (base byte : ℕ) (bytes : List ℕ) → base ≤ hex byte → digits_in base (byte ∷ bytes) ≡ 0
+unfolding digits_in
+digits_stop base byte bytes h = let e : ltb (hex byte) base ≡ false = grind in rw e refl
+
+pub digits_end : (base : ℕ) → digits_in base [] ≡ 0
+unfolding digits_in
+digits_end _ = refl
+
+-- Следующие цифры число не уменьшают.
+pub grows : (base value : ℕ) (bytes : List ℕ) → 1 ≤ base → value ≤ value_in base value bytes
+grows base value [] _ = omega (value_end base value)
+grows base value (byte ∷ bytes) h =
+    by_digit (ltb (hex byte) base) refl (grows base (value * base + hex byte) bytes h)
+  where
+    by_digit : (b : Bool) → ltb (hex byte) base ≡ b
+        → value * base + hex byte ≤ value_in base (value * base + hex byte) bytes
+        → value ≤ value_in base value (byte ∷ bytes)
+    by_digit true e more =
+        let times : value * 1 ≤ value * base = grind in
+        omega (more, times, value_step base value byte bytes grind)
+    by_digit false e _ = omega (value_stop base value byte bytes grind)
+
+-- Проверка перед умножением замечает ровно те числа, которым не хватит 64 бит.
+pub over : (base value digit : ℕ) → digit < base → digit ≤ 18446744073709551615
+    → (18446744073709551615 - digit) / base < value → 18446744073709551616 ≤ value * base + digit
+over base value digit small fits h =
+    let left : ℕ = 18446744073709551615 - digit in
+    let split : left % base + base * (left / base) ≡ left = mod-add-div left base in
+    let rest : left % base < base = mod-lt left omega in
+    let times : suc (left / base) * base ≤ value * base = mul-le-mul_right base h in
+    let same : suc (left / base) * base ≡ base * (left / base) + base = grind in
+    omega (split, rest, times, same)
+
+pub too_big : (value next : ℕ) → 18446744073709551616 ≤ value → fitting value next ≡ None
+too_big value next h = let e : ltb value 18446744073709551616 ≡ false = grind in rw e refl
+
+pub fits_in : (value next : ℕ) → value < 18446744073709551616 → fitting value next ≡ Some (value, next)
+fits_in value next h = let e : ltb value 18446744073709551616 ≡ true = grind in rw e refl

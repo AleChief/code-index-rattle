@@ -1,0 +1,127 @@
+F a | A.a | 3-48 | - | - | /// doc first | - | - | - | 8dedbd18885d
+F b | A.b | 4-4 | - | - | - | - | - | - | a443b65f3cd3
+F c | A.c | 6-6 | - | - | /// doc local second | - | - | - | cd23f24edfa1
+F f | A.f | 55-57 | - | - | - | - | - | - | 925c0408638a
+F g | A.g | 60-60 | (x: Int, y: inout Int, z: @escaping (Int) -> Void, w: [Int: String], v: Int...) | - | - | - | - | - | ab921a85e322
+F h | A.h | 63-63 | - | - | - | - | - | - | 8fe0bf32c5ba
+F i | A.i | 66-66 | - | some P & Q | - | - | - | - | 527836fa5e19
+F j | A.j | 67-67 | - | (Int) async throws -> Int | - | - | - | - | 519c2e3fc509
+F k | A.k | 68-69 | - | Foo.Bar<Int>? | - | - | - | - | c9fa7e0cd1d9
+F l | A.l | 70-70 | - | - | - | - | - | - | 3c4b3e67fd9f
+F m | A.m | 71-71 | - | - | /// trailing | - | - | - | 6ebdbf37d6e6
+F p | A.p | 76-76 | - | - | - | - | - | - | 572a76c345b9
+F + | A.+ | 77-77 | (l: A, r: A) | A | - | - | - | - | b4a1efe8e3b9
+F `default` | A.`default` | 78-78 | - | - | - | - | - | - | 596da532d054
+F init | A.init | 79-79 | (x: T) | - | - | - | - | - | 46fa34bf6fdb
+F init | A.init | 80-80 | (y: Int) | - | - | - | - | - | dc66815fb1da
+F a | - | 89-89 | - | Foo | - | - | - | - | 267004617514
+F f | - | 116-120 | - | - | - | - | - | - | c7a9eb5e0b31
+F g | - | 121-123 | - | - | - | - | - | - | b3e254308981
+F h | - | 124-124 | - | - | - | - | - | - | e1a97aeca04d
+F j | - | 125-125 | - | - | - | - | - | - | 57bd5d60de46
+F k | - | 126-126 | - | - | - | - | - | - | b361128bf07e
+F l | - | 127-127 | - | - | - | - | - | - | 13bae72c9cf8
+F p | Q.p | 128-128 | - | - | - | - | - | - | 4a38cc25b159
+F z | O.z | 130-130 | (any x: some P) | any Q | - | - | - | - | 797e4796f13f
+C A | 1-81 | - | - | 7844fde079d8
+C E | 54-54 | - | - | 48c8f5efe1f5
+C [Int] | 82-82 | Foo | - | 515e33f8f3b8
+C Array<Int> | 83-83 | - | - | c30b69ce2581
+C G | 84-84 | H<T>.I, J, K, ~Copyable | - | 6d662e9a8d6a
+C V | 85-85 | View | - | 6976b124d96f
+C Q | 128-128 | - | - | 7731fe30ecfd
+C O | 130-130 | - | - | da4e958bcb17
+V a | 5 | 90
+V c | 5 | 91
+V d | foo\n    .bar()\n    ?? 5 | 92
+V e | x\n    ? 1\n    : 2 | 95
+V f | a +\n    b | 98
+V g | 5 | 99
+V (i, j) | (1, 2) | 101
+V k | [\n  1,\n  2\n] | 102
+V n | foo { x in\n  x\n} | 106
+V o | 5 | 109
+V p | a\n  && b | 110
+V r | 1 | 112
+V t | 1 | 114
+V s | Foo<A, B> { x in 1 } | 129
+L a > foo : 7
+L a > f : 8
+L a > bar : 8
+L a > k : 8
+L a > $0 : 11
+L a > foo! : 13
+L a > foo : 14
+L a > c : 16
+L a > x : 17
+L a > y : 18
+L a > z : 19
+L a > w : 20
+L a > k : 22
+L a > a : 23
+L a > k : 23
+L a > k : 24
+L a > bar : 25
+L a > k : 26
+L a > k : 29
+L a > k : 29
+L a > k : 30
+L a > k : 33
+L a > k : 33
+L a > k : 34
+L a > k : 35
+L a > k : 36
+L a > k : 37
+L a > k : 38
+L a > k : 39
+L a > map : 40
+L a > k : 40
+L a > k : 41
+L a > k : 42
+L a > bar : 43
+L a > k : 43
+L a > k : 44
+L a > k : 45
+L a > k : 46
+L a > k : 46
+L a > foo : 47
+L a > k : 47
+L <module> > k : 49
+L <module> > k : 49
+L <module> > k : 50
+L <module> > k : 51
+L <module> > k : 52
+L <module> > k : 54
+L <module> > k : 72
+L <module> > k : 73
+L <module> > k : 74
+L <module> > k : 75
+L <module> > VStack : 85
+L <module> > foo : 85
+L <module> > Text : 85
+L a > Foo : 89
+L <module> > bar : 92
+L <module> > foo : 106
+L <module> > foo : 113
+L <module> > foo : 115
+L f > bar : 117
+L f > bar : 118
+L f > baz : 119
+L f > bar : 119
+L g > bar : 122
+L h > x : 124
+L h > bar : 124
+L h > d : 124
+L h > init : 124
+L h > b : 124
+L h > Foo : 124
+L j > c : 125
+L k > init : 126
+L k > c : 126
+L k > d : 126
+L l > e : 127
+L p > foo : 128
+L p > any : 128
+L p > x : 128
+L <module> > Foo : 129
+N 130

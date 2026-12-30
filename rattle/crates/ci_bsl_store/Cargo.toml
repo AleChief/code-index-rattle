@@ -1,0 +1,10 @@
+[package]
+name = "ci_bsl_store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ci_base = { path = "../ci_base" }
+ci_bsl_base = { path = "../ci_bsl_base" }
+ci_words = { path = "../ci_words" }

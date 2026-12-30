@@ -1,0 +1,22 @@
+[package]
+name = "git-probe"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+ci_base = { path = "../../crates/ci_base" }
+ci_bsl = { path = "../../crates/ci_bsl" }
+ci_bsl_graph = { path = "../../crates/ci_bsl_graph" }
+ci_bsl_store = { path = "../../crates/ci_bsl_store" }
+ci_bsl_tools = { path = "../../crates/ci_bsl_tools" }
+ci_git = { path = "../../crates/ci_git" }
+ci_index = { path = "../../crates/ci_index" }
+ci_json = { path = "../../crates/ci_json" }
+ci_tools = { path = "../../crates/ci_tools" }
+
+[profile.release]
+debug = 1
+
+[workspace]

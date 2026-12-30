@@ -1,0 +1,44 @@
+== checksum: другое нечётное число в шаге слова
+        sum = (sum ^ word).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+->
+        sum = (sum ^ word).wrapping_mul(0x9E37_79B9_7F4A_7C17);
+== checksum: байты слова в другом порядке
+            + (bytes[at + 1] as u64) * 256
+            + (bytes[at + 2] as u64) * 65536
+->
+            + (bytes[at + 1] as u64) * 65536
+            + (bytes[at + 2] as u64) * 256
+== checksum: свёртка в шаге слова на 31 бит
+        sum = sum ^ (sum >> 32);
+->
+        sum = sum ^ (sum >> 31);
+== checksum: номер страницы не входит в сумму
+    let mut sum = (seed ^ len as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+->
+    let mut sum = (0 ^ len as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+== checksum: хвост начинается на байт позже
+    let mut at = words * 8;
+->
+    let mut at = words * 8 + 1;
+== checksum: байт хвоста дописывается не тем множителем
+        last = last * 256 + bytes[at] as u64;
+->
+        last = last * 255 + bytes[at] as u64;
+== checksum: последнее слово пропущено
+    while i < words {
+->
+    while i + 1 < words {
+== checksum: последняя свёртка на 33 бита
+    sum ^ (sum >> 32)
+}
+
+/// Число аргумента
+->
+    sum ^ (sum >> 33)
+}
+
+/// Число аргумента
+== checksum: обещание шире правды, правка внутри шестнадцати байтов
+        → ((j : ℕ) → j / 8 ≢ k / 8 → specs.byte_at other j ≡ specs.byte_at bytes.now j)
+->
+        → ((j : ℕ) → j / 16 ≢ k / 16 → specs.byte_at other j ≡ specs.byte_at bytes.now j)

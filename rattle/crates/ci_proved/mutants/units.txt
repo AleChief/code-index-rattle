@@ -1,0 +1,64 @@
+== units: звёздочка требует и прежний, и следующий ответ
+                let later = row[at + 1];
+                row[at] = here | later;
+            }
+        } else if kinds[i] == 0 {
+->
+                let later = row[at + 1];
+                row[at] = here & later;
+            }
+        } else if kinds[i] == 0 {
+== units: после байта конец пути совпадает
+            row[n] = false;
+        } else {
+->
+            row[n] = true;
+        } else {
+== units: пропуск кончается на любом байте
+                later = (fit & after) | later;
+->
+                later = (fit | after) | later;
+== units: пропуск обязателен
+                let here = row[at];
+                row[at] = here | later;
+                after = here;
+->
+                let here = row[at];
+                row[at] = here & later;
+                after = here;
+== units: пропуск помнит не тот ответ
+                after = here;
+->
+                after = later;
+== units: пропуск у конца пути уже совпал
+            let mut later = false;
+->
+            let mut later = true;
+== units: байт не обязан подходить
+                row[at] = fit & later;
+                at += 1;
+            }
+            row[n] = false;
+        } else {
+->
+                row[at] = fit | later;
+                at += 1;
+            }
+            row[n] = false;
+        } else {
+== units: пропуск начинается с ответа от начала пути
+            let mut after = row[n];
+->
+            let mut after = row[0];
+== units: звёздочка берёт прежний ответ со следующего места
+                let here = row[at];
+                let later = row[at + 1];
+                row[at] = here | later;
+            }
+        } else if kinds[i] == 0 {
+->
+                let here = row[at + 1];
+                let later = row[at + 1];
+                row[at] = here | later;
+            }
+        } else if kinds[i] == 0 {

@@ -1,0 +1,369 @@
+F get | A.get | 6-6 | (/* z */) | Map | - | - | b6b327ec4ec7
+F h | A.h | 7-7 | () | void | - | - | ff276e5346fb
+F i | A.i | 10-10 | () | void | - | - | acb12991e27d
+F j | A.j | 11-11 | (int... a) | T[] @N [] | /** doc */ | - | 33f206fedfb4
+F A | A.A | 12-12 | () | - | - | - | 4f76543d377d
+F A | A.A | 12-12 | (int z) | - | - | - | 231ebcce3a7f
+F r | A.r | 15-15 | () | int | - | - | 4e15cebe58a7
+F s | A.s | 16-16 | () | void | - | - | cb256290dc4d
+F lm | Local.lm | 21-21 | () | void | - | - | e18c98e66d1d
+F hh | A.hh | 22-46 | () | void | - | - | de5ec04402e6
+F nn | Local2.nn | 26-26 | () | void | - | - | 9df3b86fbbde
+F tt | A.tt | 27-27 | () | void | - | - | 68c8501de93e
+F br | I2.br | 47-47 | () | void | - | - | e20b1e133aca
+F bs | I2.bs | 47-47 | () | void | - | - | b6d9cb19e850
+F bv | I2.bv | 47-47 | () | void | - | - | da8266254250
+F bx | E2.bx | 48-48 | () | void | - | - | 3d547af33b4a
+F E2 | E2.E2 | 48-48 | () | - | - | - | fc0b76f762e2
+F bz | E2.bz | 48-48 | () | void | - | - | 827be063d6bf
+F cb | E4.cb | 50-50 | () | void | - | - | b252c22fd7eb
+F R2 | R2.R2 | 51-51 | - | - | - | - | 63f4a756c85f
+F R2 | R2.R2 | 51-51 | (int a) | - | - | - | b99b89a49862
+F ce | R2.ce | 51-51 | () | void | - | - | 777fdb30b123
+F value | An.value | 52-52 | - | int | - | - | d181f7dd452a
+F names | An.names | 52-52 | - | String[] | - | - | b6965c8ae3a0
+F ch | In.ch | 52-52 | () | void | - | - | f45906d167bb
+F record | A.record | 54-54 | () | void | - | - | 797afed761e3
+C A | 3-56 | extends E<F> implements G, H<I> | - | b4e6922428d5
+C Local | 21-21 | - | - | 165c1a874ec6
+C Local2 | 26-26 | extends A | - | ebfab3bf450e
+C I2 | 47-47 | interface extends J, K<L> | - | 10d8ceacc840
+C E2 | 48-48 | enum implements M | - | e0bbd54cf2a9
+C E3 | 49-49 | enum | - | 92c299a7195b
+C E4 | 50-50 | enum | - | fd94a712438f
+C R2 | 51-51 | record implements S | - | b8fd6722d521
+C An | 52-52 | @interface | - | df0f3b2e6a84
+C In | 52-52 | - | - | 0b91074fb230
+C S1 | 53-53 | interface | - | 434264478f5e
+C T1 | 53-53 | implements S1 | - | 53028db060b5
+C T2 | 53-53 | implements S1 | - | 3e4ae67fef2b
+I x | Y | - | import | 2
+V b | 2 | 5
+V w | x(1) | 18
+V y | {1, 2} | 18
+V z | a < b ? c(1, 2) : d | 18
+V aa | new HashMap<A, B>() {{ put(1, 2); }} | 19
+V bb | Foo.<A, B>bar(1) | 19
+V cc | null | 19
+V dd | Foo<A, B>::new | 20
+V ee | (a, b) -> f(a) | 20
+V C | bq(1) | 47
+V R | () -> bu(1) | 47
+V q | 1 | 48
+V z | 1 | 51
+V C | cg(1) | 52
+L get > g : 6
+L get > f : 6
+L j > g : 11
+L A > z : 12
+L A > k : 12
+L A > m : 12
+L A > n : 12
+L A > o : 12
+L <module> > p : 13
+L <module> > q : 14
+L <module> > u : 17
+L <module> > x : 18
+L <module> > c : 18
+L <module> > put : 19
+L <module> > bar : 19
+L <module> > f : 20
+L <module> > gg : 21
+L lm > ln : 21
+L hh > ii : 23
+L hh > run : 24
+L hh > foo : 25
+L hh > jj : 25
+L hh > kk : 25
+L hh > mm : 26
+L nn > oo : 26
+L hh > pp : 26
+L hh > ww : 27
+L hh > qq : 27
+L hh > rr : 27
+L hh > ss : 27
+L tt > uu : 27
+L hh > vv : 27
+L hh > xx : 28
+L hh > yy : 28
+L hh > zz : 28
+L hh > ab : 28
+L hh > ac : 29
+L hh > ad : 29
+L hh > ae : 29
+L hh > af : 30
+L hh > ag : 30
+L hh > ah : 31
+L hh > ai : 31
+L hh > aj : 31
+L hh > ak : 31
+L hh > al : 31
+L hh > am : 32
+L hh > an : 32
+L hh > ao : 32
+L hh > ap : 32
+L hh > aq : 33
+L hh > ar : 33
+L hh > as : 33
+L hh > at : 33
+L hh > au : 34
+L hh > av : 34
+L hh > aw : 35
+L hh > ax : 35
+L hh > ay : 36
+L hh > az : 36
+L hh > ba : 36
+L hh > bb : 36
+L hh > bd : 37
+L hh > bc : 37
+L hh > be : 37
+L hh > bf : 37
+L hh > bh : 37
+L hh > bg : 37
+L hh > formatted : 38
+L hh > bi : 41
+L hh > bj : 42
+L hh > bk : 42
+L hh > bl : 43
+L hh > bm : 43
+L hh > bn : 43
+L hh > bp : 44
+L hh > bo : 44
+L hh > getName : 44
+L hh > getName : 44
+L <module> > bq : 47
+L bs > bt : 47
+L <module> > bu : 47
+L <module> > bw : 48
+L bx > by : 48
+L bz > ca : 48
+L R2 > cc : 51
+L R2 > cd : 51
+L ce > cf : 51
+L <module> > cg : 52
+L record > record : 54
+L record > x : 54
+N 56
+----
+F A | A.A | 10-10 | () | - | - | - | 94be26b97614
+F m | A.m | 12-12 | (final int a, String... b) | T | - | - | cb5e7b943853
+F n | A.n | 13-13 | () | int | - | - | 1ba3b0a9a64c
+F o | A.o | 14-14 | () | void | - | - | f74ee3244717
+F s | P.s | 15-15 | () | void | - | - | 7a085749b1c1
+F t | P.t | 15-15 | () | void | - | - | 4ba273937053
+F U | U.U | 16-16 | - | - | - | - | e53021068c0d
+F w | U.w | 16-16 | () | int | - | - | b2ee49acfae2
+F value | V.value | 17-17 | - | int | - | - | d181f7dd452a
+F q | X2.q | 18-18 | () | void | - | - | 5acda52e56c1
+F t | X2.t | 18-18 | () | void | - | - | 47d676a3bdb7
+F v | A.v | 19-38 | () | void | - | - | be547b7bc308
+F q | A.q | 21-21 | () | int | - | - | 291286fc85ec
+F m | L.m | 27-27 | () | void | - | - | 154e6e7a2e04
+F j | L.j | 27-27 | () | int | - | - | 798a6479ebee
+F top | - | 40-40 | () | void | - | - | 89fcc5e4dc0b
+C A | 4-39 | extends D<E> implements F, G<H> | /** doc */ | b2153e728519
+C P | 15-15 | enum implements Q | - | a58b8e53d94d
+C U | 16-16 | record | - | de767d4461fe
+C V | 17-17 | @interface | - | 8bba2c224bf7
+C W | 17-17 | - | - | 8ee14c4e9d7e
+C X2 | 18-18 | interface extends Y, Z | - | df2def673a4b
+C L | 27-27 | - | - | 683a5d624846
+I java.lang.Math | * | - | import | 2
+V X | f(1) | 6
+V Y | - | 6
+V C | f(1) | 17
+V C | f(1) | 18
+V D | new A(){ void q() { r(1); } }.s() | 18
+V R | f(1) | 21
+L <module> > f : 6
+L <module> > g : 7
+L <module> > h : 8
+L <module> > i : 9
+L A > f : 10
+L A > foo : 10
+L m > f : 12
+L m > g : 12
+L n > x : 13
+L <module> > f : 15
+L t > u : 15
+L U > v : 16
+L w > x : 16
+L <module> > f : 17
+L <module> > f : 18
+L <module> > s : 18
+L q > r : 18
+L t > u : 18
+L v > bar : 20
+L v > z : 20
+L v > z : 20
+L v > g : 21
+L v > f : 21
+L v > f : 21
+L v > h : 22
+L v > f : 22
+L v > foo : 23
+L v > foo : 23
+L v > f : 23
+L v > f : 24
+L v > f : 24
+L v > g : 24
+L v > x : 24
+L v > f : 24
+L v > f : 25
+L v > g : 25
+L v > f : 25
+L v > h : 25
+L v > r : 25
+L v > s : 25
+L v > t : 25
+L v > f : 26
+L v > g : 26
+L m > n : 27
+L v > f : 27
+L v > f : 28
+L v > g : 28
+L v > f : 29
+L v > foo : 29
+L v > g : 29
+L v > h : 29
+L v > f : 30
+L v > g : 30
+L v > h : 30
+L v > i : 30
+L v > f : 30
+L v > g : 30
+L v > f : 31
+L v > g : 31
+L v > h : 31
+L v > f : 32
+L v > f : 33
+L v > foo : 34
+L v > foo : 34
+L v > foo : 34
+L v > foo : 34
+L v > foo : 34
+L v > bar : 35
+L v > foo : 35
+L v > b : 35
+L v > d : 35
+L v > formatted : 35
+L v > z : 36
+L v > record : 36
+L v > x : 36
+L v > f : 36
+L v > g : 36
+L v > c : 37
+L v > f : 37
+L v > f : 37
+L v > f : 37
+L v > f : 37
+L top > x : 40
+L <module> > f : 41
+N 41
+----
+F main | - | 1-1 | () | void | - | - | 0aeb8972440f
+F name | - | 4-4 | () | String | - | - | 6fee5bd81a03
+C A | 7-7 | - | - | b7be669d969b
+C C | 9-9 | interface | - | 02863a737aee
+L main > println : 1
+L <module> > f : 2
+L <module> > g : 3
+L <module> > h : 5
+L <module> > a : 6
+L <module> > b : 6
+N 9
+----
+F a | A.a | 2-27 | () | void | - | - | 1b101ddbdc98
+C A | 1-28 | - | - | 4542b1572224
+L a > f : 4
+L a > b : 6
+L a > yield : 8
+L a > yield : 9
+L a > yield : 10
+L a > yield : 11
+L a > a : 13
+L a > c : 20
+L a > d : 21
+L a > e : 22
+L a > f : 23
+L a > yield : 26
+N 28
+----
+F a | A.a | 2-14 | () | void | - | - | b1c38b27c26b
+C A | 1-15 | - | - | f357c690fdef
+L a > many : 3
+L a > many : 4
+L a > many : 5
+L a > more : 6
+L a > many : 6
+L a > x : 7
+L a > c : 8
+L a > b : 8
+L a > many : 9
+L a > x : 11
+L a > b : 12
+L a > b : 13
+L a > c : 13
+N 15
+----
+F f | A.f | 4-6 | () | void | /** Метод. */ | - | 5b924fad7bf9
+C A | 2-7 | - | /** Док. */ | ff996033f0c1
+L f > g : 5
+N 7
+----
+F f | A.f | 1-1 | () | int | - | - | db74f20598c3
+C A | 1-1 | - | - | f4db7be39620
+N 1
+----
+F метод | Имя.метод | 1-1 | () | void | - | - | b2bdedd22d76
+C Имя | 1-1 | - | - | 0b15e6c9f34e
+L метод > вызов : 1
+N 1
+----
+F Point | Point.Point | 5-8 | - | - | /** Краткий конструктор. */ | - | 3dceebc0a7c7
+F Point | Point.Point | 9-9 | (int x) | - | - | - | 89028848c5b4
+F sum | Point.sum | 10-10 | () | int | - | - | c74d8c3829ce
+F Inner | Inner.Inner | 12-12 | - | - | - | - | 38e13bdbc71b
+F f | Kind.f | 14-14 | () | void | - | - | d58221a848ed
+F Kind | Kind.Kind | 14-14 | () | - | - | - | 72788f28f67b
+C Point | 2-15 | record implements Shape, Comparable<Point<T>> | /** Точка. */ | 30fb28930335
+C Inner | 11-13 | record | - | b847359bdbf1
+C Kind | 14-14 | enum implements Named | - | a5f599ac513d
+V ZERO | zero() | 3
+L <module> > zero : 3
+L Point > check : 6
+L Point > inLambda : 7
+L Point > init : 9
+L sum > add : 10
+L Inner > trim : 12
+L <module> > make : 14
+L f > g : 14
+N 15
+----
+F draw | Shape.draw | 4-4 | () | void | - | - | be609ac73d2a
+F value | Mark.value | 7-7 | - | String | - | - | edb558a32247
+C A | 1-1 | - | - | 866b7ef8374c
+C B | 2-2 | extends Base | - | 2c9f1757f861
+C C | 3-3 | extends Base<T> implements One, Two | - | 8ffa332a182b
+C Shape | 4-4 | interface extends One, Two<X> | - | d5ad5f112c31
+C D | 5-5 | extends Base | - | 6a4b47d2e301
+C Empty | 6-6 | interface | - | 2519936b59a1
+C Mark | 7-7 | @interface | - | 975ef808a8b4
+V N | count() | 6
+L <module> > count : 6
+N 7
+----
+F Point | Point.Point | 2-2 | - | - | - | - | 8d1bd7572a7f
+F sum | Point.sum | 3-3 | () | int | - | - | c74d8c3829ce
+C Point | 1-4 | record implements Shape | - | 16dd81350355
+L Point > check : 2
+L sum > add : 3
+N 4
+----
+C A | 1-1 | - | - | 866b7ef8374c
+C B | 2-2 | extends Base | - | 2c9f1757f861
+C C | 3-3 | extends Base implements One, Two | - | fb77e894e5ad
+C D | 4-4 | implements One | - | d09d96ef8ae1
+C I | 5-5 | interface | - | 53a51498de7e
+C J | 6-6 | interface extends One, Two | - | 37fb082abb96
+N 6

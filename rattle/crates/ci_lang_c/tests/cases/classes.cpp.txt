@@ -1,0 +1,51 @@
+F Box | Box::Box | 10-10 | () | - | - | - | - | - | fe2818f19089
+F Box | Box::Box | 11-11 | (int size) | - | - | - | - | - | ca60995df4d1
+F Box | Box::Box | 12-12 | () | - | - | - | - | - | 83ee2586e2db
+F size | Box::size | 14-14 | () | int | // Док метода. | - | - | - | 7d71b0599e0f
+F operator== | Box::operator== | 16-16 | (const Box& other) | bool | - | - | - | - | 46c10ccb000e
+F operator bool | Box::operator bool | 17-17 | () | - | - | - | - | - | e5651ae3404f
+F put | Box::put | 18-18 | (V&& v) | void | - | - | - | - | 4ed12382a79e
+F depth | Node::depth | 19-19 | () | int | - | - | - | - | a50ca882840c
+F create | - | 28-37 | (const T& value, std::function<void(int)> cb) | Box<T, U> | - | - | - | - | 439cf4a3590d
+F next | - | 42-42 | () | int | - | - | - | - | e667c65e590a
+F c_api | - | 47-47 | (int a) | int | - | - | - | - | 592528b03602
+F text | - | 50-50 | () | std::string | - | - | - | - | 77617afec708
+C Box | 8-25 | Base<T>, Other | - | 32a4a1741426
+C Node | 19-19 | - | - | 73879f1104a1
+C Mode | 20-20 | - | - | e251be5aeadd
+C Point | 39-39 | - | - | f2308bb783bd
+C Value | 40-40 | - | - | 04d23c516141
+I <vector> | - | - | include | 1
+I "a/b.hpp" | - | - | include | 2
+L Box > fill : 11
+L Box > release : 12
+L size > count : 14
+L <module> > T : 15
+L operator== > same : 16
+L operator bool > valid : 17
+L put > store : 18
+L put > forward : 18
+L depth > depth : 19
+L <module> > calc : 20
+L <module> > init : 22
+L <module> > bound : 23
+L create > sort : 30
+L create > less : 30
+L create > make_unique : 31
+L create > put : 32
+L create > first : 32
+L create > items : 33
+L create > use : 33
+L create > find : 34
+L create > check : 34
+L create > risky : 35
+L create > log : 35
+L create > what : 35
+L create > Error : 35
+L create > convert : 36
+L next > step : 42
+L next > offset : 42
+L c_api > run : 47
+L text > to_string : 50
+L <module> > twice : 52
+N 52

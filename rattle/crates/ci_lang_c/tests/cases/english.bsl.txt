@@ -1,0 +1,13 @@
+F AskUser | - | 2-4 | () Экспорт | - | procedure &AtClient export | async | - | - | ce814ccbf06d
+F ПолучитьДанные | - | 6-8 | () | - | function | async | - | - | e90956c2ca16
+F Mixed | - | 11-15 | (Val A, B = 1) Экспорт | - | function &AtServerNoContext export | - | - | - | 79acc8e6a259
+F Sync | - | 17-19 | () | - | procedure | - | - | - | 361696159a86
+L AskUser > DoQueryBoxAsync : 3
+L ПолучитьДанные > ЗагрузитьДанные : 7
+L Mixed > Catalogs.Items.FindByCode : 12
+L Mixed > Message : 12
+L Mixed > Count : 13
+L Mixed > Work : 13
+L Mixed > Keys : 14
+L Sync > Message : 18
+N 19

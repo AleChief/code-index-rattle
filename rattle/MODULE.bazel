@@ -1,0 +1,11 @@
+"""Порт code-index-mcp на Rattle."""
+
+module(name = "code_index_rattle")
+
+bazel_dep(name = "rattle")
+
+# Путь к исходникам Rattle подставляет scripts/env.sh через --override_module.
+local_path_override(
+    module_name = "rattle",
+    path = "../../rattle-lang/rattle",
+)

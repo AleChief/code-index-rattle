@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>T</title><link rel="stylesheet" href="a.css"><link href='b.css'><link href=c.ico rel=icon></head><body id="top" class="a  b
+c"><p id=p1>раз<p id=p2>два</body></html>
+----
+<ul id=a><li id=b>x<li id=c>y</ul><dl><dt id=d>t<dd id=e>u<dt>v</dl><table id=f><tr id=g><td id=h>1<td>2<tr id=i><th>3</table>
+----
+<div id=a><span id=b>t</div>
+<x-a id=c><x-b id=d>c</x-a> d
+----
+<br id=a>text<b id=b>c</b><br id=c><!-- <i id=no> --> <b id=d>c</b><hr id=e></body>
+----
+<a href=" x" class="" id=" ">z</a><a href=' ' title='"' name>z</a><a>w</a><a HREF=Q id = r >v</a >
+----
+<form id="login" name="n"><input name="user" type="text" value=""><input name=a type=b><input type=c><select name="s"><optgroup><option>1<option>2<optgroup id=o></select><textarea name="t">x</textarea></form>
+<form name=f></form>
+
+<form action=x></form>
+----
+<script>
+  const a = "<div id='no'>"; if (a < b && c > d) { }
+</script>
+<script src="app.js">x()</script><script></script><script> </script>
+<style media="x">.a > .b { }</style><SCRIPT TYPE=module>y()</Script >
+<script id=z>a<</script></script>
+----
+<img src=a/b/><iframe src="i"></iframe><video src=v><source src="s"></video><audio src='a'></audio><embed src=e><img alt=none><track src=t>
+----
+<p id=a>a < b id=q > c</p>
+----
+<!-- <a href=x> -- > --><svg id=s><path d="M0 0"/><g id=g /><circle id="c"/></svg><input id=i name=j class="k l"/>
+----
+<div id="cart" data-x="{&quot;a&quot;:1}">&nbsp;&#160;&#xA0;x</div><button id=кнопка class="кл-1 кл-2">Да</button>
+----
+<body id=a><p id=b>t</p>
+----
+<ruby id=a>x<rp id=b>(<rt id=c>y<rp id=d>)</ruby><table><colgroup id=e><col><tbody id=f></table>
+----
+<div id=a onclick="f('x')" id=b><p id=c><div id=d></div></div><a id=1><a id=2>x</a></a>
+----
+<html><body>
+{% if user %}
+  <div id="profile">{{ user.name }}</div>
+{% endif %}
+</body></html>
+----
+<a<!-- c --> href="x" <!-- d -->id=y>z</a><script<!-- e --> src=s.js></script><input name=q<!-- f -->/>

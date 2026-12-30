@@ -1,0 +1,13 @@
+[package]
+name = "ci_sql"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ci_match = { path = "../ci_match" }
+ci_tools = { path = "../ci_tools" }
+
+# Разбирает снимок ответов SQLite в тестах.
+[dev-dependencies]
+ci_json = { path = "../ci_json" }

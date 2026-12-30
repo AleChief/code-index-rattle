@@ -1,0 +1,237 @@
+F a | - | 1-1 | () | - | - | - | 389eef57519c
+L a > real : 1
+N 1
+----
+F a | - | 1-1 | (x: &'a T, y: &'static str) | &'a T | - | - | 5c1a493e856d
+L a > f : 1
+L a > g : 1
+N 1
+----
+F a | - | 3-4 | () | - | - | - | 5286d4018498
+L a > y : 3
+N 4
+----
+F many | - | 5-5 | (a: u8, mut b: [u8; 4], (c, d): (i32, i32), _: impl Fn(&str) -> bool + 'static) | Result<Vec<Option<u8>>, Box<dyn Error + Send>> | - | - | e6f21cfac85e
+L many > run : 5
+N 5
+----
+C A | 3-3 | - | - | fd1c6c8269a1
+C B | 5-5 | - | /** блочная */ | be174a784309
+C C | 7-7 | - | - | cb98fd6d9b9c
+C D | 9-9 | enum | - | 1457caf8e289
+C U | 10-10 | - | - | 8753ba3be3f2
+N 10
+----
+F next | Wrapper<'_, T>::next | 1-1 | (&mut self) | Option<T> | - | - | d785a4356aa9
+F fmt | crate::x::Y<u8>::fmt | 2-2 | (&self, f: &mut Formatter) | fmt::Result | - | - | aaf80f3a620d
+F z | &'a str::z | 3-3 | () | - | - | - | afa625f88026
+F w | [u8]::w | 4-4 | () | - | - | - | 9227916f1968
+V N | f(1) | 1
+L <module> > f : 1
+L next > next : 1
+L fmt > g : 2
+N 4
+----
+F b | T::b | 1-1 | (&self) | u8 | - | - | 59acc5965019
+C T | 1-1 | trait | - | 3727e6268bd3
+C Q | 2-2 | trait | - | 0eb1df8d6bfe
+V C | 1 | 1
+L b > c : 1
+N 2
+----
+I a | b | - | use | 1
+I a::b | c | d | use | 1
+I a::b::e | * | - | use | 1
+I a::b::f | g | - | use | 1
+I a::b::f | h | _ | use | 1
+I ::std | io | - | use | 2
+I super::x | * | - | use | 3
+I - | a | - | use | 4
+I b | c | - | use | 4
+I crate | y | z | use | 5
+I - | alloc | heap | extern crate | 6
+N 6
+----
+F c | - | 1-1 | () | - | - | - | 65d23cdec675
+C a | 1-1 | mod | - | 53c9d28856ab
+C b | 1-1 | mod | - | a9e4a58fd3fb
+C i | 2-2 | mod | - | c2ad6490f43f
+V E | f(1) | 1
+V G | "h" | 1
+V K | - | 3
+L c > d : 1
+L <module> > f : 1
+N 3
+----
+F a | - | 1-1 | () | - | - | - | eb23b0a5cd6d
+L a > e : 1
+L a > c : 1
+L a > b : 1
+L a > g : 1
+L a > j : 1
+L a > k : 1
+L a > o : 1
+L a > p : 1
+L a > s : 1
+L a > t : 1
+L a > u : 1
+L a > v : 1
+L a > x : 1
+L a > y : 1
+N 1
+----
+F a | - | 1-1 | () | - | - | - | b2caeab6fda8
+L a > c : 1
+L a > d : 1
+L a > e : 1
+L a > f : 1
+L a > g : 1
+L a > h : 1
+L a > i : 1
+L a > j : 1
+L a > k : 1
+L a > l : 1
+L a > n : 1
+L a > p : 1
+L a > q : 1
+L a > r : 1
+N 1
+----
+F a | - | 1-1 | () | - | - | - | 5274d7154fce
+L a > b : 1
+L a > c : 1
+L a > d : 1
+L a > e : 1
+L a > f : 1
+L a > g : 1
+L a > h : 1
+L a > i : 1
+L a > j : 1
+L a > k : 1
+L a > l : 1
+N 1
+----
+F a | - | 1-1 | () | - | - | - | c3fa10da46bd
+L a > e : 1
+L a > c : 1
+L a > y : 1
+L a > z : 1
+L a > b : 1
+L a > d : 1
+L a > f : 1
+L a > g : 1
+L a > h : 1
+L a > i : 1
+L a > j : 1
+L a > k : 1
+N 1
+----
+F a | - | 4-4 | () | - | - | - | 72dd6ef97a44
+L <module> > f : 1
+L <module> > x : 3
+L a > y : 4
+L a > z : 4
+L a > b : 4
+L a > w : 4
+L a > v : 4
+N 4
+----
+F a | - | 1-1 | () | - | - | - | bf6ac202f7b7
+F b | - | 1-1 | () | - | - | - | d794f8bb18ff
+F e | D::e | 1-1 | () | - | - | - | daec4be66f62
+C D | 1-1 | - | - | aee275d024d0
+I j | k | - | use | 1
+V H | 1 | 1
+V I | 2 | 1
+L b > c : 1
+L e > g : 1
+L a > d : 1
+N 1
+----
+F a | - | 1-1 | () | - | - | - | 01494940f64c
+L a > break : 1
+L a > d : 1
+L a > e : 1
+L a > f : 1
+N 1
+----
+V A | [f(1), 2, 3] | 1
+V _ | assert!(g(2)) | 2
+V B | None | 3
+V C | "длинное значение, которое не помещается в двести символов: аааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа | 4
+L <module> > f : 1
+L <module> > g : 2
+N 5
+----
+F a | - | 1-1 | () | impl Future<Output = u8> | - | async | a96bf9f142fe
+F d | - | 2-2 | (self: Box<Self>, #[attr] x: u8, y: ...) | - | - | - | 37bd706cde5d
+F e | - | 3-3 | () | ! | - | - | 6ca5e91569ac
+L a > b : 1
+L a > spawn : 1
+L a > c : 1
+N 3
+----
+F r#match | - | 1-1 | (r#type: u8) | - | - | - | 0a5164aeb9e0
+F имя | - | 2-2 | () | - | - | - | a0b59ec7c4a6
+L r#match > b : 1
+L имя > вызов : 2
+N 2
+----
+F t | - | 4-4 | () | - | - | - | 6663ed38fefa
+C tests | 4-4 | mod | - | 27593d0c897a
+I super | * | - | use | 4
+L t > a : 4
+L t > b : 4
+L t > check : 4
+L t > c : 4
+N 4
+----
+F structs | - | 1-6 | (x: X) | - | - | - | d17d21d60540
+L structs > one : 2
+L structs > two : 2
+L structs > three : 3
+L structs > four : 4
+L structs > five : 4
+L structs > six : 4
+L structs > seven : 5
+N 6
+----
+F m | - | 3-8 | () | - | - | - | f53fe785c99b
+V A | L::new(|| inStatic()) | 1
+V B | inConst() | 2
+L <module> > new : 1
+L <module> > inStatic : 1
+L <module> > inConst : 2
+L m > inAssert : 4
+L m > inPrint : 5
+L m > inNested : 5
+L m > inNegated : 6
+L m > default : 6
+L m > union : 7
+L m > gen : 7
+N 8
+----
+F m | - | 2-12 | () | - | - | - | 74d4bebcadcb
+N 12
+----
+F m | - | 13-19 | (x: &'a str) | - | - | - | 0840ab2ffab1
+V LIMIT | { let a = inBlock(); a + max!(first(1), 2) } | 10
+L <module> > made : 3
+L <module> > helper : 3
+L <module> > push : 4
+L <module> > inner : 5
+L <module> > deep : 5
+L <module> > other : 7
+L <module> > inBlock : 10
+L <module> > first : 10
+L <module> > accept : 12
+L m > a : 14
+L m > z : 14
+L m > r#try : 14
+L m > neg : 16
+L m > inType : 17
+L m > go : 17
+L m > b : 17
+L m > c : 17
+L m > make : 18
+N 19

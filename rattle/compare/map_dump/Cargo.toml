@@ -1,0 +1,18 @@
+[package]
+name = "map_dump"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[dependencies]
+ci_base = { path = "../../crates/ci_base" }
+ci_bsl = { path = "../../crates/ci_bsl" }
+ci_bsl_base = { path = "../../crates/ci_bsl_base" }
+ci_bsl_sql = { path = "../../crates/ci_bsl_sql" }
+ci_bsl_store = { path = "../../crates/ci_bsl_store" }
+ci_daemon = { path = "../../crates/ci_daemon" }
+ci_json = { path = "../../crates/ci_json" }
+ci_sql = { path = "../../crates/ci_sql" }
+ci_words = { path = "../../crates/ci_words" }
+[profile.release]
+overflow-checks = true
+panic = "abort"

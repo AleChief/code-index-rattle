@@ -1,0 +1,19 @@
+[package]
+name = "ci_guard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Имя программы — как у оригинала: оно записано в настройках клиентов.
+[[bin]]
+name = "code-index-guard"
+path = "src/main.rs"
+
+[dependencies]
+ci_base = { path = "../ci_base" }
+ci_json = { path = "../ci_json" }
+ci_index = { path = "../ci_index" }
+ci_toml = { path = "../ci_toml" }
+
+[dev-dependencies]
+ci_daemon = { path = "../ci_daemon" }

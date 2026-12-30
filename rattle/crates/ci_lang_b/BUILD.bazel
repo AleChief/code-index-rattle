@@ -1,0 +1,11 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "ci_lang_b",
+    const_eval = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        "//crates/ci_base",
+        "@rattle//library/std",
+    ],
+)

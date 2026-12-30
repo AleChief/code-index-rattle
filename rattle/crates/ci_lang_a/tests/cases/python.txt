@@ -1,0 +1,196 @@
+"""Модуль."""
+from __future__ import annotations
+import os, sys as system
+import os.path as p, a.b
+from . import x
+from ..pkg.mod import (a, b as c,  # хвост
+                       d)
+from m import *
+
+LIMIT: int = 3
+name: str
+a = b = make(1)
+(first, second) = pair()
+total += 1
+obj.attr = 1; items[0] = 2
+TEXT = """много
+строк"""
+
+
+@decorate(arg(1), key=2)
+@cached
+def outer(a, b: int = 1, *args, **kw) -> Dict[str, int]:  # заголовок
+    # комментарий перед документацией
+    """Документация."""
+    def inner(): return deep(1)
+
+    class Local(Base):
+        r'''Локальный.'''
+        def method(self): self.call()(2)
+    result = [f(x) for x in items if g(x)]
+    print(f"{fmt(a)!r:>{width(b)}} {{нет(1)}}", rf'{other("s")}')
+    lambda x: lam(x)
+    # хвост тела
+
+# комментарий снаружи
+
+
+class Empty: pass
+
+
+class Child(Base, metaclass=Meta, *mixins):
+    "Одинарные кавычки"
+    field = value(1)
+
+    @property
+    async def prop(self):
+        'док' 'склейка'
+        await self.a.b().c(1)
+        async with open(1) as f, lock(2):
+            yield await f.read()
+        return (yield)
+
+    @staticmethod
+    def one(): ...
+    if sys.version:
+        def conditional(self): cond(1)
+    else:
+        def conditional(self): cond(2)
+
+
+def match_it(command):
+    match command.split():
+        case [Point(x=0), *rest] if check(rest):
+            match(1)
+        case str() | {"a": Foo(1)}:
+            type(command)
+        case _: done()
+    match = 1
+    case = match (2)
+    type X = int
+    print >>out, call(1)
+    exec("x")
+    not_a_call [0](1)
+    (parens)(1); (a.b)(2); ((c))(3); (a or b)(4); "s".join(5); [].append(6); {}.get(7); 5 .real(8)
+    x = \
+        cont(1)
+    s = 'a\'(1)' "b" .fmt(1)
+    if (n := walrus(1)) > 1: one(1)
+    elif two(2): pass
+    else: three(3)
+    try: t(1)
+    except* E(1) as e: t(2)
+    finally: t(3)
+    assert ok(1), msg(2)
+    del d[key(1)]
+    raise Err(1) from cause(2)
+def one_line(): return 1
+def tabs():
+	if a:
+	        b(1)
+	return 2
+----
+x: int
+y: int = 3
+a = b = c(1)
+a, b = 1, 2
+a += 1
+print "x", f(1)
+print(x), 3
+print (a)(b)
+print (a), b
+print >>x, y(1)
+exec "a" in b(1)
+await (x)
+await x(1)
+match(x)
+match (x):
+    case Foo(a, b) if g(1): pass
+    case {"a": F(1)}:
+        h(1)
+type X = f(1)
+(a)(1)
+(a.b)(1)
+((a))(1)
+(a,)(1)
+x = 1; y = f(1)
+x = (yield)
+----
+async(1)
+async.a(2)
+x = async(3)
+x = await(f(4))
+x = await.b(5)
+f(async=6)
+async = 7
+await = 8
+async, b = 9, 10
+await: int = 3
+async[0] = 1
+await += 2
+print = 5
+exec = 6
+exec(1)
+print.a(2)
+match = 1
+match.a = 2
+match[1] = 3
+type = 4
+type.x = 5
+match, a = 1, 2
+case = 5
+case(1)
+type: int = 3
+async def h(): await(1).x(2)
+x = [async for x in y]
+x = (await (f(1))).g()
+----
+a \
+ = 1
+b: \
+ int = 2
+c = \
+ 3
+d: int \
+ = 4
+e = ( # c
+ 5)
+f: int = \
+ 6
+----
+def f(a):
+    '''doc'''
+    return g(a)
+
+x = 1
+
+----
+if x:
+	def a(): b(1)
+        def c(): d(1)
+----
+def f():
+    return 1
+----
+class A:
+    def f(self):
+        pass
+    # в теле A
+  # левее тела
+# снаружи
+x = 1
+----
+def f():
+    f"{a(1)}" "док"
+def g():
+    b"doc"
+def h():
+    ("doc")
+def i():
+    "a", 1
+def k():
+    "a" + b
+----
+имя = функция(1)
+class Класс(Основа): pass
+----

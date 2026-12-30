@@ -1,0 +1,339 @@
+-- Словарь условий крейта ci_proved.
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use
+    at_back, at_bound, at_front, at_set, at_set_other, at_set_same, at_take, drop_next, has_some,
+    swap_permutes, take_next
+pub from Rattle.core.specs.Text.Str use IsBoundary
+from Rattle.core.specs.Text.Str use between
+from Rattle.core.specs.Text.Utf8 use encode
+from native.List use
+    elements, get_elem?, get_elem?-eq-get_or, get_elem?-eq-none, get_or, lengths, replicate, set
+from std.List use Perm, append-nil, append_assoc, map, reverse
+use std.List.Perm
+from std.Path use ap, subst, sym, ◌∙◌
+
+-- LEB128: по семь бит, младшие впереди; у всех байтов, кроме последнего, старший бит — единица.
+-- Первый довод ограничивает число шагов, чтобы определение было полным.
+unfoldable pub encoded_in : ℕ → ℕ → List ℕ
+encoded_in zero _ = []
+encoded_in (suc steps) value = cond (ltb value 128) [ value ] ((value % 128 + 128) ∷ encoded_in steps (value / 128))
+
+unfoldable pub encoded : ℕ → List ℕ
+encoded value = encoded_in (suc value) value
+
+-- Чтение дошло до места `at`: если с места `start` записано число `whole`, то прочитаны его младшие разряды,
+-- а дальше идёт запись остальных, `word`.
+abbrev pub Reads : List ℕ → (start at value place : ℕ) → Type 0
+Reads bytes start at value place =
+    (whole : ℕ) (rest : List ℕ) → whole < 18446744073709551616
+    → drop start bytes ≡ encoded whole ++ rest
+    → (word : ℕ) × (drop at bytes ≡ encoded word ++ rest)
+      × (whole ≡ value + place * word)
+      × (at + length (encoded word) ≡ start + length (encoded whole))
+
+-- Место разряда — степень 128 не больше 2^63.
+abbrev pub Place : ℕ → Type 0
+Place place = (left : ℕ) × (place * 128 ^ left ≡ 9223372036854775808)
+
+-- Начала строк, если перед `bytes` уже прошло `before` байтов. Перевод строки — байт 10.
+unfoldable pub starts_in : (before : ℕ) → List ℕ → List ℕ
+starts_in _ [] = []
+starts_in before (byte ∷ bytes) =
+    cond (eqb byte 10) (suc before ∷ starts_in (suc before) bytes) (starts_in (suc before) bytes)
+
+abbrev pub starts : List ℕ → List ℕ
+starts source = 0 ∷ starts_in 0 source
+
+unfoldable pub newlines : List ℕ → ℕ
+newlines [] = 0
+newlines (byte ∷ bytes) = cond (eqb byte 10) (suc (newlines bytes)) (newlines bytes)
+
+-- Номер строки, в которой лежит байт `offset`.
+abbrev pub line : (source : List ℕ) (offset : ℕ) → ℕ
+line source offset = suc (newlines (take offset source))
+
+-- Шестнадцатеричная цифра: 0–9, a–f.
+abbrev pub digit : ℕ → ℕ
+digit value = cond (ltb value 10) (48 + value) (87 + value)
+
+-- Записи одного знака, которые начинаются с обратной черты: RFC 8259, часть 7.
+pub data Escaped : (byte : ℕ) (written : List ℕ) → Type 0 where
+  quote : Escaped 34 [ 92, 34 ]
+  backslash : Escaped 92 [ 92, 92 ]
+  backspace : Escaped 8 [ 92, 98 ]
+  form_feed : Escaped 12 [ 92, 102 ]
+  line_feed : Escaped 10 [ 92, 110 ]
+  return : Escaped 13 [ 92, 114 ]
+  tab : Escaped 9 [ 92, 116 ]
+  code : {byte : ℕ} → byte < 32 → Escaped byte [ 92, 117, 48, 48, digit (byte / 16), digit (byte % 16) ]
+
+-- `written` — содержимое строки JSON, которое означает `text`.
+pub data Written : (text written : List ℕ) → Type 0 where
+  end : Written [] []
+  plain : {byte : ℕ} {text written : List ℕ} → 32 ≤ byte → byte ≢ 34 → byte ≢ 92
+    → Written text written → Written (byte ∷ text) (byte ∷ written)
+  escaped : {byte : ℕ} {one text written : List ℕ} → Escaped byte one
+    → Written text written → Written (byte ∷ text) (one ++ written)
+
+-- Нет ни перевода строки, ни другого знака до пробела.
+pub data OneLine : List ℕ → Type 0 where
+  nothing : OneLine []
+  another : {byte : ℕ} {bytes : List ℕ} → 32 ≤ byte → OneLine bytes → OneLine (byte ∷ bytes)
+
+-- Значение шестнадцатеричной цифры, больших и малых букв; 16 — не цифра.
+unfoldable pub hex : ℕ → ℕ
+hex byte =
+    cond (leb 48 byte && leb byte 57) (byte - 48)
+      (cond (leb 97 byte && leb byte 102) (byte - 87)
+        (cond (leb 65 byte && leb byte 70) (byte - 55) 16))
+
+-- Число, цифры которого стоят в начале `bytes`, если перед ними уже прочитано `value`: каждая цифра умножает
+-- прочитанное на основание и прибавляется.
+unfoldable pub value_in : (base value : ℕ) → List ℕ → ℕ
+value_in _ value [] = value
+value_in base value (byte ∷ bytes) =
+    cond (ltb (hex byte) base) (value_in base (value * base + hex byte) bytes) value
+
+-- Сколько цифр стоит в начале.
+unfoldable pub digits_in : (base : ℕ) → List ℕ → ℕ
+digits_in _ [] = 0
+digits_in base (byte ∷ bytes) = cond (ltb (hex byte) base) (suc (digits_in base bytes)) 0
+
+abbrev pub fitting : (value next : ℕ) → Option (ℕ × ℕ)
+fitting value next = cond (ltb value 18446744073709551616) (Some (value, next)) None
+
+-- Число и место после него, если число меньше 2^64.
+abbrev pub number : (base start : ℕ) → List ℕ → Option (ℕ × ℕ)
+number base start bytes = fitting (value_in base 0 bytes) (start + digits_in base bytes)
+
+abbrev pub unit : (a b c d : ℕ) → ℕ
+unit a b c d = hex a * 4096 + hex b * 256 + hex c * 16 + hex d
+
+abbrev pub AreDigits : (a b c d : ℕ) → Type 0
+AreDigits a b c d = (hex a < 16) × (hex b < 16) × (hex c < 16) × (hex d < 16)
+
+-- Буквы после обратной черты и знаки, которые они означают: " \\ / b f n r t.
+unfoldable pub short : ℕ → Option ℕ
+short byte =
+    cond (eqb byte 34) (Some 34) (cond (eqb byte 92) (Some 92) (cond (eqb byte 47) (Some 47)
+      (cond (eqb byte 98) (Some 8) (cond (eqb byte 102) (Some 12) (cond (eqb byte 110) (Some 10)
+        (cond (eqb byte 114) (Some 13) (cond (eqb byte 116) (Some 9) None)))))))
+
+-- Всё, что RFC 8259 разрешает записать с обратной черты: `text` — байты знака в UTF-8, `written` — его запись.
+-- Знаки за пределами 16 бит записаны парой половин; половина без пары знаком не считается.
+pub data Sign : (text written : List ℕ) → Type 0 where
+  letter : {byte sign : ℕ} → short byte ≡ Some sign → Sign (encode sign) [ 92, byte ]
+  single : {a b c d : ℕ} → AreDigits a b c d → (unit a b c d < 55296) ⊎ (57344 ≤ unit a b c d)
+    → Sign (encode (unit a b c d)) [ 92, 117, a, b, c, d ]
+  pair : {a b c d e f g h : ℕ} → AreDigits a b c d → 55296 ≤ unit a b c d → unit a b c d < 56320
+    → AreDigits e f g h → 56320 ≤ unit e f g h → unit e f g h < 57344
+    → Sign (encode (65536 + (unit a b c d - 55296) * 1024 + (unit e f g h - 56320)))
+        [ 92, 117, a, b, c, d, 92, 117, e, f, g, h ]
+
+-- `written` — содержимое строки JSON, которое по RFC 8259 означает `text`.
+pub data Means : (text written : List ℕ) → Type 0 where
+  ends : Means [] []
+  as_is : {byte : ℕ} {text written : List ℕ} → 32 ≤ byte → byte ≢ 34 → byte ≢ 92
+    → Means text written → Means (byte ∷ text) (byte ∷ written)
+  signed : {one some_written text written : List ℕ} → Sign one some_written
+    → Means text written → Means (one ++ text) (some_written ++ written)
+
+-- Дальше — то же вычислением, для условий внутренних функций. Верность связывает с `Sign` доказательство.
+abbrev pub kept : {A B : Type 0} → Result A B → Option A
+kept (Ok value) = Some value
+kept (Err _) = None
+
+unfoldable pub hex4 : List ℕ → Option ℕ
+hex4 (a ∷ (b ∷ (c ∷ (d ∷ _)))) =
+    cond (ltb (hex a) 16 && (ltb (hex b) 16 && (ltb (hex c) 16 && ltb (hex d) 16))) (Some (unit a b c d)) None
+hex4 _ = None
+
+unfoldable pub low_half : (high : ℕ) → Option ℕ → Option (ℕ × ℕ)
+low_half _ None = None
+low_half high (Some low) =
+    cond (leb 56320 low && ltb low 57344) (Some (65536 + (high - 55296) * 1024 + (low - 56320), 11)) None
+
+unfoldable pub second : (high : ℕ) → List ℕ → Option (ℕ × ℕ)
+second high (a ∷ (b ∷ rest)) = cond (eqb a 92 && eqb b 117) (low_half high (hex4 rest)) None
+second _ _ = None
+
+unfoldable pub first_half : (rest : List ℕ) → Option ℕ → Option (ℕ × ℕ)
+first_half _ None = None
+first_half rest (Some high) =
+    cond (ltb high 55296 || leb 57344 high) (Some (high, 5)) (cond (ltb high 56320) (second high (drop 4 rest)) None)
+
+unfoldable pub long : (byte : ℕ) (rest : List ℕ) → Option ℕ → Option (ℕ × ℕ)
+long _ _ (Some sign) = Some (sign, 1)
+long byte rest None = cond (eqb byte 117) (first_half rest (hex4 rest)) None
+
+unfoldable pub sign : List ℕ → Option (ℕ × ℕ)
+sign [] = None
+sign (byte ∷ rest) = long byte rest (short byte)
+
+-- Осталось прочитать `left`: любая запись, которая там стоит, кончается кавычкой, а за ней `rest`.
+abbrev pub Left : (left value written rest : List ℕ) → Type 0
+Left left value written rest = Means value written × (left ≡ written ++ ([ 34 ] ++ rest))
+
+-- Прочитано от `start` до `at`: это `value` и кусок от `from`, который ещё не дописан.
+abbrev pub Progress : (text : List ℕ) (start from at : ℕ) (value : List ℕ) → Type 0
+Progress text start from at value =
+    (start ≤ from) × (from ≤ at) × (at ≤ length text) × IsBoundary text from
+      × ((written : List ℕ) × (drop start text ≡ written ++ drop at text) × (at ≡ start + length written)
+          × Means (value ++ between text from at) written)
+      × ((v w rest : List ℕ) → Left (drop start text) v w rest
+          → (v1 w1 : List ℕ) × Left (drop at text) v1 w1 rest × (v ≡ (value ++ between text from at) ++ v1)
+            × (at + length w1 ≡ start + length w))
+
+-- Страница набора из `total` записей со смещения `offset`, не длиннее `want`: место первой записи, место за последней
+-- и есть ли записи дальше. Смещение за концом даёт пустую страницу в конце.
+abbrev pub window : (total offset want : ℕ) → ℕ × ℕ × Bool
+window total offset want =
+    (min offset total, min offset total + min want (total - min offset total),
+      ltb (min offset total + min want (total - min offset total)) total)
+
+-- Вид значения, которого ждёт объявление аргумента: 0 и 1 — строка (5), 2 и 3 — целое (3), 4 и 5 — логическое (2),
+-- 6 — список (6). Другого объявления нет: ему отвечает 8, а такого вида значения не бывает.
+abbrev pub declared : ℕ → ℕ
+declared kind = cond (leb kind 1) 5 (cond (leb kind 3) 3 (cond (leb kind 5) 2 (cond (eqb kind 6) 6 8)))
+
+-- Решение о значении аргумента: 0 взять переданное, 1 взять значение по умолчанию, 2 не тот тип, 3 отрицательное число,
+-- 4 нет обязательного. Ключа нет — по умолчанию, у обязательной строки отказ; null — то же, что нет ключа, кроме обязательной
+-- строки и логического значения без null; значение объявленного вида берётся, у числа от нуля отрицательное — отказ.
+abbrev pub judge : (kind got : ℕ) → Bool → ℕ
+judge kind got negative =
+    cond (eqb got 0) (cond (eqb kind 0) 4 1)
+      (cond (eqb got 1) (cond (eqb kind 0 || eqb kind 5) 2 1)
+        (cond (eqb got (declared kind)) (cond (eqb kind 2 && negative) 3 0) 2))
+
+-- Места записей, прошедших отбор, если перед `passed` уже прошло `from` записей.
+unfoldable pub chosen : (from : ℕ) → List Bool → List ℕ
+chosen _ [] = []
+chosen from (pass ∷ rest) = cond pass (from ∷ chosen (suc from) rest) (chosen (suc from) rest)
+
+-- Значение из таблицы; чего в ней нет, то ложь.
+unfoldable pub bit_at : Option Bool → Bool
+bit_at None = false
+bit_at (Some value) = value
+
+unfoldable pub row_bit : Option (List Bool) → ℕ → Bool
+row_bit None _ = false
+row_bit (Some row) j = bit_at (get_elem? row j)
+
+-- Подходит ли знак `j` текста знаку `i` маски; чего нет в таблице, то не подходит.
+unfoldable pub fit : List (List Bool) → ℕ → ℕ → Bool
+fit rows i j = row_bit (get_elem? rows i) j
+
+-- Есть ли среди 0, 1, ..., `k` число, на котором `f` истинна.
+unfoldable pub upto : ℕ → (ℕ → Bool) → Bool
+upto zero f = f zero
+upto (suc k) f = f (suc k) || upto k f
+
+-- Маска `stars` от её знака `i` совпадает с текстом длины `n`, у которого осталось `k` последних знаков. Звёздочка
+-- забирает сколько угодно знаков: после неё может остаться любое число `c` от 0 до `k`. Любой другой знак забирает один
+-- знак текста, если тот ему подходит. Пустая маска совпадает только с пустым остатком.
+unfoldable pub glob : List Bool → List (List Bool) → (n i k : ℕ) → Bool
+glob [] rows n i k = eqb k 0
+glob (true ∷ rest) rows n i k = upto k (λ c. glob rest rows n (suc i) c)
+glob (false ∷ rest) rows n i zero = false
+glob (false ∷ rest) rows n i (suc k) = fit rows i (n - suc k) && glob rest rows n (suc i) k
+
+-- Ряд ответов маски от её знака `i`: совпадает ли маска от знака `i` с текстом от места `x`.
+abbrev pub glob_at : List Bool → List (List Bool) → (n i x : ℕ) → Bool
+glob_at stars rows n i x = glob (drop i stars) rows n i (n - x)
+
+-- ---- Сумма страницы файла индекса
+
+abbrev pub byte_at : List ℕ → ℕ → ℕ
+byte_at bytes k = get_or bytes k 0
+
+-- Слово `i`: байты 8i..8i+7, младший впереди.
+abbrev pub word_at : List ℕ → ℕ → ℕ
+word_at bytes i =
+    byte_at bytes (8 * i) + byte_at bytes (8 * i + 1) * 256 + byte_at bytes (8 * i + 2) * 65536
+      + byte_at bytes (8 * i + 3) * 16777216 + byte_at bytes (8 * i + 4) * 4294967296
+      + byte_at bytes (8 * i + 5) * 1099511627776 + byte_at bytes (8 * i + 6) * 281474976710656
+      + byte_at bytes (8 * i + 7) * 72057594037927936
+
+-- Хвост: `count` байтов с места `from`, старший впереди.
+unfoldable pub tail_value : List ℕ → ℕ → ℕ → ℕ
+tail_value _ _ zero = 0
+tail_value bytes from (suc count) = tail_value bytes from count * 256 + byte_at bytes (from + count)
+
+-- Умножение на нечётное число по модулю 2^64 и свёртка старшей половины в младшую.
+abbrev pub scramble : ℕ → ℕ
+scramble x = x * 11400714819323198485 % 18446744073709551616
+
+abbrev pub fold : ℕ → ℕ
+fold x = bit_xor x (x / 4294967296)
+
+abbrev pub stir : ℕ → ℕ → ℕ
+stir sum word = fold (scramble (bit_xor sum word))
+
+-- Сумма после первых `n` слов.
+unfoldable pub run : ℕ → (ℕ → ℕ) → ℕ → ℕ
+run sum _ zero = sum
+run sum word (suc n) = stir (run sum word n) (word n)
+
+abbrev pub checksum : List ℕ → ℕ → ℕ
+checksum bytes seed =
+    let n = length bytes in
+    let words = n / 8 in
+    let sum = run (scramble (bit_xor seed n)) (word_at bytes) words in
+    fold (scramble (bit_xor sum (tail_value bytes (8 * words) (n % 8))))
+
+-- Все числа списка — байты.
+abbrev pub all_bytes : List ℕ → Type 0
+all_bytes bytes = (k : ℕ) → byte_at bytes k < 256
+
+-- ---- Маски globset
+
+-- Есть ли `c < k`, на котором байт с номером `c` от конца подходит (`g c`) и остаток совпадает (`f c`).
+unfoldable pub ending : ℕ → (ℕ → Bool) → (ℕ → Bool) → Bool
+ending zero _ _ = false
+ending (suc k) g f = (g k && f k) || ending k g f
+
+-- Маска из единиц: 0 — один подходящий байт, 1 — звёздочка, 2 и больше — пропуск (ничего или байты до подходящего
+-- включительно). `k` — сколько байтов пути осталось, `i` — номер первой единицы `kinds`.
+unfoldable pub units : List ℕ → List (List Bool) → (n i k : ℕ) → Bool
+units [] rows n i k = eqb k 0
+units (zero ∷ rest) rows n i zero = false
+units (zero ∷ rest) rows n i (suc k) = fit rows i (n - suc k) && units rest rows n (suc i) k
+units (suc zero ∷ rest) rows n i k = upto k (λ c. units rest rows n (suc i) c)
+units (suc (suc _) ∷ rest) rows n i k =
+    units rest rows n (suc i) k || ending k (λ c. fit rows i (n - suc c)) (λ c. units rest rows n (suc i) c)
+
+-- Совпадает ли маска от единицы `i` с путём от места `x`.
+abbrev pub units_at : List ℕ → List (List Bool) → (n i x : ℕ) → Bool
+units_at kinds rows n i x = units (drop i kinds) rows n i (n - x)
+
+-- Пропуск единицы `i` от места `x`: кончается ли он где-то на подходящем байте так, что дальше совпадает остаток.
+abbrev pub skip_at : List ℕ → List (List Bool) → (n i x : ℕ) → Bool
+skip_at kinds rows n i x =
+    ending (n - x) (λ c. fit rows i (n - suc c)) (λ c. units (drop (suc i) kinds) rows n (suc i) c)
+
+-- ---- Путь по графу вызовов
+
+-- Шаги идут друг за другом от узла `at`; списки одной длины.
+unfoldable pub linked_from : List ℕ → List ℕ → ℕ → Bool
+linked_from [] [] at = true
+linked_from [] (t ∷ ts) at = false
+linked_from (f ∷ fs) [] at = false
+linked_from (f ∷ fs) (t ∷ ts) at = eqb f at && linked_from fs ts t
+
+abbrev pub linked : List ℕ → List ℕ → (start most : ℕ) → Bool
+linked froms tos start most = leb (length froms) most && linked_from froms tos start
+
+-- ---- Уровни дерева вызовов
+
+-- Висит ли ребро `i` на корне: уровень от 1 до `most`, у первого уровня начало — корень, у уровня `d` — конец ребра-родителя
+-- `parents[i]`, которое раньше по списку и на уровне `d - 1`.
+abbrev pub hangs : (depths froms tos parents : List ℕ) (root most i : ℕ) → Bool
+hangs depths froms tos parents root most i =
+    leb 1 (get_or depths i 0) && leb (get_or depths i 0) most
+      && cond (eqb (get_or depths i 0) 1) (eqb (get_or froms i 0) root)
+        (ltb (get_or parents i 0) i && eqb (get_or depths (get_or parents i 0) 0) (get_or depths i 0 - 1)
+          && eqb (get_or tos (get_or parents i 0) 0) (get_or froms i 0))

@@ -1,0 +1,31 @@
+# Сверка ci_lang_b с оригиналом. В сборку порта не входит.
+[package]
+name = "ci_lang_b_reference"
+version = "0.0.0"
+edition = "2021"
+[workspace]
+[[bin]]
+name = "port"
+path = "src/port.rs"
+[[bin]]
+name = "trees"
+path = "src/trees.rs"
+[[bin]]
+name = "fuzz"
+path = "src/fuzz.rs"
+[[bin]]
+name = "deep"
+path = "src/deep.rs"
+[dependencies]
+ci_lang_b = { path = "../../crates/ci_lang_b" }
+serde_json = "1"
+# Версии грамматик те же, что в Cargo.lock оригинала.
+tree-sitter = "=0.25.10"
+tree-sitter-html = "=0.23.2"
+tree-sitter-javascript = "=0.23.1"
+tree-sitter-rust = "=0.23.3"
+tree-sitter-typescript = "=0.23.2"
+[profile.release]
+opt-level = 2
+overflow-checks = true
+debug-assertions = true

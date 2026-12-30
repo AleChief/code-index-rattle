@@ -1,0 +1,14 @@
+# Соседний узел федерации. В serve.toml его репозиторий записан адресом этого прокси:
+#   [[paths]]
+#   alias = "erp"
+#   ip = "172.30.77.2"
+#   port = 8091
+:8091 {
+	reverse_proxy https://code-b.example.com {
+		header_up Authorization "Bearer {$NODE_TOKEN}"
+		# Если у соседа свой центр сертификатов (CODE_INDEX_TLS=internal), его корень лежит рядом:
+		# transport http {
+		# 	tls_trust_pool file /etc/caddy/outgoing/node-root.crt
+		# }
+	}
+}

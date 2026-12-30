@@ -1,0 +1,11 @@
+[package]
+name = "ci_proved"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Rattle читает src/lib.rt. Здесь тот же код без условий, см. scripts/plain-rust.py.
+[lib]
+path = "rust/lib.rs"
+
+[dependencies]

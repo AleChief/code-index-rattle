@@ -1,0 +1,15 @@
+[package]
+name = "ci_bsl_meta_reference"
+version = "0.0.0"
+edition = "2024"
+default-run = "ci_bsl_meta_reference"
+[workspace]
+[dependencies]
+ci_base = { path = "../../crates/ci_base" }
+ci_bsl_base = { path = "../../crates/ci_bsl_base" }
+ci_bsl_meta = { path = "../../crates/ci_bsl_meta" }
+ci_json = { path = "../../crates/ci_json" }
+ci_xml = { path = "../../crates/ci_xml" }
+quick-xml = "=0.41.0"
+[profile.release]
+debug = 1

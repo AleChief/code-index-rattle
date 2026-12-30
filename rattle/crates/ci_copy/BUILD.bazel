@@ -1,0 +1,27 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+DEPS = [
+    "//crates/ci_base",
+    "//crates/ci_daemon",
+    "//crates/ci_git",
+    "//crates/ci_index",
+    "//crates/ci_json",
+    "//crates/ci_signal",
+    "//crates/ci_toml",
+    "@rattle//library/std",
+]
+
+rattle_binary(
+    name = "ci_copy",
+    visibility = ["//visibility:public"],
+    deps = DEPS,
+)
+
+# Выпускная сборка: та же программа, все крейты оптимизируются вместе.
+rattle_binary(
+    name = "ci_copy.o3",
+    o3 = True,
+    visibility = ["//visibility:public"],
+    whole_program = True,
+    deps = DEPS,
+)

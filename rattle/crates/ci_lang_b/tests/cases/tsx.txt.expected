@@ -1,0 +1,47 @@
+F A | - | 1-1 | (x: T) | - | - | - | 35bd78dd7ebc
+F B | - | 1-1 | ({ a }) | - | - | - | 2cbf5627209d
+L A > f : 1
+L B > g : 1
+L B > h : 1
+N 1
+----
+F a | - | 1-1 | (x: T) | - | - | - | 62f236d76cb2
+F b | - | 1-1 | () | - | - | - | 14261107742a
+F d | - | 1-1 | () | - | - | - | f7aa8c33c6ec
+V c | b<string>() | 1
+L <module> > b : 1
+L d > e : 1
+N 1
+----
+V x | cond ? <A>{b(1)}</A> : (c as D)(2) | 1
+V y | a && <B/> | 1
+V z | [<C key="1"/>, <D/>] | 1
+L <module> > b : 1
+N 1
+----
+L <module> > b : 1
+N 1
+----
+V x | a < b | 1
+V y | f<T>(1) > 2 | 1
+V s | useState<string | null>(null) | 1
+V r | useRef<HTMLDivElement>(null!) | 1
+L <module> > f : 1
+L <module> > useState : 1
+L <module> > useRef : 1
+N 1
+----
+L <module> > e : 1
+L <module> > b : 1
+N 4
+----
+V x | <A render={() => (<B>{c.map((d) => (<E key={d.id} onClick={async () => await f(d)} />))}</B>)} /> | 1
+L <module> > map : 1
+L <module> > f : 1
+N 1
+----
+F a | - | 1-1 | ({ b }) | - | - | - | 5f71cdc5765b
+V c | </* d */ T b={c}/> | 1
+L a > f : 1
+L <module> > g : 1
+N 1

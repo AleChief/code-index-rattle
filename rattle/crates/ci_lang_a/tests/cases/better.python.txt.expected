@@ -1,0 +1,619 @@
+F outer | - | 22-33 | (a, b: int = default(1), *args, **kw) | Dict[str, int] | """Документация.""" | - | 76ed3e2fd2a9
+F inner | - | 25-25 | () | - | - | - | c813549c3ceb
+F method | Local.method | 29-29 | (self) | - | - | - | d1bbc5e98ae5
+F prop | Child.prop | 46-51 | (self) | - | 'док' 'склейка' | async | 35d6be5b7d76
+F one | Child.one | 54-54 | () | - | - | - | 29529313584c
+F conditional | Child.conditional | 56-56 | (self) | - | - | - | 5c8caa3af5a5
+F conditional | Child.conditional | 58-58 | (self) | - | - | - | 3f20e54cb5ee
+F match_it | - | 61-86 | (command) | - | - | - | 83336e80ee66
+F one_line | - | 87-87 | () | - | - | - | e7f512065ce2
+F tabs | - | 88-91 | () | - | - | - | 919bfebe6a13
+C Local | 27-29 | (Base) | r'''Локальный.''' | 5389c9d27810
+C Empty | 38-38 | - | - | 3137b47010bd
+C Child | 41-58 | (Base, metaclass=Meta(1), *mixins) | "Одинарные кавычки" | 97c3c1155834
+I __future__ | annotations | - | from | 2
+I os | - | - | import | 3
+I sys | - | system | import | 3
+I os.path | - | p | import | 4
+I a.b | - | - | import | 4
+I . | x | - | from | 5
+I ..pkg.mod | a | - | from | 6
+I ..pkg.mod | b | c | from | 6
+I ..pkg.mod | d | - | from | 6
+I m | * | - | from | 8
+V LIMIT | 3 | 10
+V name | str | 11
+V a | b = make(1) | 12
+V (first, second) | pair() | 13
+V obj.attr | 1 | 15
+V items[0] | 2 | 15
+V TEXT | """много\nстрок""" | 16
+L <module> > make : 12
+L <module> > pair : 13
+L <module> > decorate : 20
+L <module> > arg : 20
+L <module> > default : 22
+L inner > deep : 25
+L method > call : 29
+L outer > f : 30
+L outer > g : 30
+L outer > print : 31
+L outer > fmt : 31
+L outer > width : 31
+L outer > other : 31
+L outer > lam : 32
+L <module> > Meta : 41
+L <module> > value : 43
+L prop > c : 48
+L prop > b : 48
+L prop > open : 49
+L prop > lock : 49
+L prop > read : 50
+L conditional > cond : 56
+L conditional > cond : 58
+L match_it > split : 62
+L match_it > check : 63
+L match_it > match : 64
+L match_it > type : 66
+L match_it > done : 67
+L match_it > match : 69
+L match_it > call : 71
+L match_it > exec : 72
+L match_it > parens : 74
+L match_it > b : 74
+L match_it > c : 74
+L match_it > join : 74
+L match_it > append : 74
+L match_it > get : 74
+L match_it > real : 74
+L match_it > cont : 76
+L match_it > fmt : 77
+L match_it > walrus : 78
+L match_it > one : 78
+L match_it > two : 79
+L match_it > three : 80
+L match_it > t : 81
+L match_it > E : 82
+L match_it > t : 82
+L match_it > t : 83
+L match_it > ok : 84
+L match_it > msg : 84
+L match_it > key : 85
+L match_it > Err : 86
+L match_it > cause : 86
+L tabs > b : 90
+N 91
+----
+F f | - | 1-5 | (a=g(1)) | - | """doc""" | - | 37e79918da64
+F g | - | 11-12 | () | - | - | - | d7677ff2f155
+C A | 8-8 | - | - | 259718e2c205
+C B | 9-9 | (C) | - | b4602d924cfa
+V z | 1 | 17
+L <module> > g : 1
+N 17
+----
+V type(self).a | 1 | 1
+V type(self).b | c = 2 | 2
+V type(self)[1] | 3 | 3
+V type(self).a | 4 | 4
+V type (a).b | f(6) | 6
+V type(self).a.b(7).c | d | 7
+V type(self).a | lambda: 8 | 8
+V type(self).a | 9, 10 | 9
+V type(self).a, b | 9, 10 | 10
+V type(self) | 11 | 11
+V type(self).a | yield | 12
+V type.a | 12 | 13
+V type[a] | 13 | 14
+V type[a].b | 14 | 15
+L <module> > type : 1
+L <module> > type : 2
+L <module> > type : 3
+L <module> > type : 4
+L <module> > type : 5
+L <module> > type : 6
+L <module> > f : 6
+L <module> > b : 7
+L <module> > type : 7
+L <module> > type : 8
+L <module> > type : 9
+L <module> > type : 10
+L <module> > type : 11
+L <module> > type : 12
+L <module> > type : 16
+L <module> > type : 17
+L <module> > type : 17
+N 17
+----
+F f | - | 40-42 | ( # c\n   a) | - | "doc" | - | add51a6e9155
+F f | - | 43-45 | (a) | b | - | - | 065bc92c48f4
+F g | - | 49-50 | () | - | - | async | 5b30afe68e5a
+F h | - | 53-53 | () | - | - | - | 9d6224544755
+C A | 46-48 | (B \\\n     ) | "x" | 018ac9b04a70
+I a | b | c | from | 27
+I a | d | - | from | 27
+I a | e | f | from | 36
+I a.b | - | c | import | 38
+I d | - | - | import | 38
+V type(a # c\n  ).b | 1 | 19
+V x | ( # c\n  yield) | 21
+V x | "a" \\\n  .f11(1) | 23
+V x | ("a" # c\n  "b".f12(1)) | 25
+V x | 2 | 54
+L <module> > f2 : 3
+L <module> > f3 : 5
+L <module> > f4 : 7
+L <module> > f5 : 8
+L <module> > f6 : 9
+L <module> > g : 11
+L <module> > f7 : 12
+L <module> > g : 13
+L <module> > f8 : 14
+L <module> > f9 : 16
+L <module> > print : 17
+L <module> > g : 17
+L <module> > f10 : 17
+L <module> > type : 19
+L <module> > f11 : 23
+L <module> > f12 : 25
+N 57
+----
+V x | *f(1).a, 2 | 1
+V x | *f(2), 3 | 2
+V x | 3, *f(3) | 3
+V x | [*f(6)] | 6
+V (a, b) | [*f(7)] | 7
+V (a, b) | g(*f(8)) | 8
+V (a, b,) | g([*f(9)]) | 9
+V (a, b,) | g(h, [*f(10)]) | 10
+V [a, b] | g(h, [*f(11)]) | 11
+V a, b | g(h, [*f(12)]) | 12
+V (\n  a,\n  b,\n) | g(h, [*f(13)]) | 13
+V x | (*f(14), 1) | 17
+V (a, b) | 1, *f(17) | 20
+V x | *f(19).a(20), 2 | 22
+V y | {*f(21)} | 23
+L <module> > f : 1
+L <module> > f : 2
+L <module> > f : 3
+L <module> > f : 4
+L <module> > return_ : 5
+L <module> > f : 5
+L <module> > f : 6
+L <module> > f : 7
+L <module> > g : 8
+L <module> > f : 8
+L <module> > g : 9
+L <module> > f : 9
+L <module> > g : 10
+L <module> > f : 10
+L <module> > g : 11
+L <module> > f : 11
+L <module> > g : 12
+L <module> > f : 12
+L <module> > g : 16
+L <module> > f : 16
+L <module> > f : 17
+L <module> > f : 18
+L <module> > f : 19
+L <module> > f : 20
+L <module> > print : 21
+L <module> > f : 21
+L <module> > a : 22
+L <module> > f : 22
+L <module> > f : 23
+L <module> > f : 24
+L <module> > f : 25
+N 25
+----
+F g | - | 37-37 | () | - | - | - | 89340802f036
+F g | - | 38-38 | () | - | - | - | 88c04cc2c8d6
+C A | 41-41 | (*f42(1)) | - | 6391b521036b
+V x | [*f1(1), 1] | 1
+V x | [1, *f2(1)] | 2
+V x | [1, *f3(1), 2] | 3
+V x | [*a.f4(1)] | 4
+V x | [*f5(1).g5(2)] | 5
+V x | [*(f6)(1)] | 6
+V x | [*"".f7(1)] | 7
+V x | {*f8(1), 1} | 8
+V x | {1, *f9(1)} | 9
+V x | (*f10(1),) | 10
+V x | (1, *f11(1)) | 11
+V x | (1, *f12(1), 1) | 12
+V x | 1 + [*f18(1)] | 18
+V x | [[*f19(1)]] | 19
+V x | ([*f20(1)], 1) | 20
+V x | [*f21[0](1)] | 21
+V x | [*f22(1) + 1] | 22
+V x | [*f23(1) or 1] | 23
+V x | [*f24(1) if a else b] | 24
+V x | [*a or f25(1)] | 25
+V x | [*(f28(1))] | 28
+V x | [*[f29(1)]] | 29
+V x | [*f30(1)[0]] | 30
+V x | [*f31(1).a] | 31
+V x | [*-f32(1)] | 32
+V x | [* f33 (1)] | 33
+V x | [*a.b.f34(1), *f35(1), *c] | 34
+V x | [*f36(1) for a in b] | 35
+V x | "a" % (*f37(1), 1) | 36
+V x | [*await f41(1)] | 40
+V x | f43(*f44(1), *f45(1), **f46(1)) | 42
+V x | {**f47(1)} | 43
+V x | (*f48(1) + 1, 2) | 44
+V x | [ # c\n *f49(1)] | 45
+L <module> > f1 : 1
+L <module> > f2 : 2
+L <module> > f3 : 3
+L <module> > f4 : 4
+L <module> > g5 : 5
+L <module> > f5 : 5
+L <module> > f6 : 6
+L <module> > f7 : 7
+L <module> > f8 : 8
+L <module> > f9 : 9
+L <module> > f10 : 10
+L <module> > f11 : 11
+L <module> > f12 : 12
+L <module> > h : 13
+L <module> > f13 : 13
+L <module> > h : 14
+L <module> > f14 : 14
+L <module> > f15 : 15
+L <module> > f16 : 16
+L <module> > f17 : 17
+L <module> > f18 : 18
+L <module> > f19 : 19
+L <module> > f20 : 20
+L <module> > f22 : 22
+L <module> > f23 : 23
+L <module> > f24 : 24
+L <module> > f25 : 25
+L <module> > print : 26
+L <module> > f26 : 26
+L <module> > f27 : 27
+L <module> > f28 : 28
+L <module> > f29 : 29
+L <module> > f30 : 30
+L <module> > f31 : 31
+L <module> > f32 : 32
+L <module> > f33 : 33
+L <module> > f34 : 34
+L <module> > f35 : 34
+L <module> > f36 : 35
+L <module> > f37 : 36
+L g > f38 : 37
+L g > f39 : 38
+L <module> > f40 : 39
+L <module> > f41 : 40
+L <module> > f42 : 41
+L <module> > f43 : 42
+L <module> > f44 : 42
+L <module> > f45 : 42
+L <module> > f46 : 42
+L <module> > f47 : 43
+L <module> > f48 : 44
+L <module> > f49 : 46
+N 46
+----
+F g | - | 15-15 | () | - | - | - | d9f8ad25848a
+F g | - | 16-16 | () | - | - | - | 5cdece5ae68d
+V x | [*f1(1),] | 1
+V x | [*f2(1) + 1, 2] | 2
+V x | [1, *f3(1) + 1] | 3
+V x | [1, *f4(1).a] | 4
+V x | [*f5(1).g5(2), 1] | 5
+V x | [*f6(1).a.g6(2), 1] | 6
+V x | [*f7(1) or 1, 1] | 7
+V x | [*a.f8(1), 1] | 8
+V x | [*f9(1)(2), 1] | 9
+V x | [*f10(1)[0], 1] | 10
+V x | [*f11(1) if a else b, 1] | 11
+V x | {*f12(1) | a, 1} | 12
+V x | f"{*f13(1), 2}" | 13
+V x | f"{[*f14(1), 2]}" | 14
+V *a, b | *f17(1), 2 | 17
+V x | *f18(1), 2 | 18
+V x | [a, [*f23(1)]] | 23
+V x | [a, [*f24(1), b]] | 24
+V x | [[*f25(1), b]] | 25
+V x | [*[*f26(1)], 1] | 26
+V x | [*(*f27(1), 2)] | 27
+V x | [*{*f28(1)}] | 28
+V x | [*a, *f29(1)] | 29
+V x | (*f30(1).a, 2) | 30
+V x | (*f31(1) if a else b, 2) | 31
+V x | (*f32(1).g32(2), 2) | 32
+V x | (*f33(1) or b, 2) | 33
+V x | (2, *f34(1) or b) | 34
+V x | [*f35(1), *f36(2)] | 35
+V x | {*f37(1).a, *f38(2) + 1} | 36
+V x | [*f39(1) - a, 2] | 37
+V x | [*f40(1) and a, 2] | 38
+V x | [*f41(1) == a, 2] | 39
+V x | [*f42(1) in a, 2] | 40
+V x | [2, *f43(1) in a] | 41
+V x | (*f44(1) in a, 2) | 42
+V x | (*f45(1) == a, 2) | 43
+V x | [not *f46(1), 1] | 44
+V x | (a, *f47(1) or 2) | 45
+V x | [(*f48(1),)] | 46
+V x | [(*f49(1), 2), 3] | 47
+V x | [*f50(1)(2)(3), 1] | 48
+V x | [*f51(1)(2)] | 49
+V x | g(*f52(1).a, *f53(1).b()) | 50
+V x | g(*f54(1) or 2) | 51
+V x | g(*f55(1) if a else b) | 52
+V x | *f56(1), | 53
+V x | (yield *f57(1), 2) | 54
+L <module> > f1 : 1
+L <module> > f2 : 2
+L <module> > f3 : 3
+L <module> > f4 : 4
+L <module> > g5 : 5
+L <module> > f5 : 5
+L <module> > g6 : 6
+L <module> > f6 : 6
+L <module> > f7 : 7
+L <module> > f8 : 8
+L <module> > f9 : 9
+L <module> > f10 : 10
+L <module> > f11 : 11
+L <module> > f12 : 12
+L <module> > f13 : 13
+L <module> > f14 : 14
+L g > f15 : 15
+L g > f16 : 16
+L <module> > f17 : 17
+L <module> > f18 : 18
+L <module> > f19 : 19
+L <module> > f20 : 20
+L <module> > f21 : 21
+L <module> > f22 : 22
+L <module> > f23 : 23
+L <module> > f24 : 24
+L <module> > f25 : 25
+L <module> > f26 : 26
+L <module> > f27 : 27
+L <module> > f28 : 28
+L <module> > f29 : 29
+L <module> > f30 : 30
+L <module> > f31 : 31
+L <module> > g32 : 32
+L <module> > f32 : 32
+L <module> > f33 : 33
+L <module> > f34 : 34
+L <module> > f35 : 35
+L <module> > f36 : 35
+L <module> > f37 : 36
+L <module> > f38 : 36
+L <module> > f39 : 37
+L <module> > f40 : 38
+L <module> > f41 : 39
+L <module> > f42 : 40
+L <module> > f43 : 41
+L <module> > f44 : 42
+L <module> > f45 : 43
+L <module> > f46 : 44
+L <module> > f47 : 45
+L <module> > f48 : 46
+L <module> > f49 : 47
+L <module> > f50 : 48
+L <module> > f51 : 49
+L <module> > g : 50
+L <module> > f52 : 50
+L <module> > b : 50
+L <module> > f53 : 50
+L <module> > g : 51
+L <module> > f54 : 51
+L <module> > g : 52
+L <module> > f55 : 52
+L <module> > f56 : 53
+L <module> > f57 : 54
+N 54
+----
+V x | [\n    # c\n    *f1(1), 1] | 1
+V x | [a, # c\n  *f5(1)] | 12
+V x | [*f6(1) # c\n , 2] | 14
+V x | [*f7(1), # c\n] | 16
+V x | [*"".f25(1), 2] | 36
+V x | [2, *"".f26(1)] | 37
+V x | *"".f27(1), 2 | 38
+V x | *f"".f28(1), 2 | 39
+V x | [*f"{a}".f29(1)] | 40
+L <module> > f1 : 3
+L <module> > g : 4
+L <module> > f2 : 6
+L <module> > g : 7
+L <module> > f3 : 8
+L <module> > g : 9
+L <module> > f4 : 10
+L <module> > f5 : 13
+L <module> > f6 : 14
+L <module> > f7 : 16
+L <module> > g : 18
+L <module> > f8 : 18
+L <module> > g : 20
+L <module> > f9 : 20
+L <module> > print : 22
+L <module> > f10 : 22
+L <module> > print : 23
+L <module> > split : 23
+L <module> > f11 : 23
+L <module> > print : 24
+L <module> > split : 24
+L <module> > f12 : 24
+L <module> > print : 25
+L <module> > split : 25
+L <module> > f13 : 25
+L <module> > print : 26
+L <module> > split : 26
+L <module> > f14 : 26
+L <module> > print : 27
+L <module> > split : 27
+L <module> > f15 : 27
+L <module> > print : 28
+L <module> > split : 28
+L <module> > f16 : 28
+L <module> > print : 29
+L <module> > split : 29
+L <module> > f17 : 29
+L <module> > print : 30
+L <module> > f18 : 30
+L <module> > print : 31
+L <module> > f19 : 31
+L <module> > print : 32
+L <module> > f20 : 32
+L <module> > f21 : 32
+L <module> > print : 33
+L <module> > f22 : 33
+L <module> > print : 34
+L <module> > f23 : 34
+L <module> > print : 35
+L <module> > f24 : 35
+L <module> > f25 : 36
+L <module> > f26 : 37
+L <module> > f27 : 38
+L <module> > f28 : 39
+L <module> > f29 : 40
+L <module> > print : 41
+L <module> > f30 : 41
+L <module> > print : 42
+L <module> > f31 : 42
+L <module> > print : 43
+L <module> > f32 : 43
+N 43
+----
+V x | print(1, *f26(1)) | 24
+V x | [print(1, *f27(1))] | 25
+L <module> > print : 1
+L <module> > f1 : 1
+L <module> > print : 2
+L <module> > f2 : 2
+L <module> > print : 3
+L <module> > f3 : 3
+L <module> > print : 4
+L <module> > f4 : 4
+L <module> > print : 5
+L <module> > f5 : 5
+L <module> > print : 6
+L <module> > f6 : 6
+L <module> > print : 7
+L <module> > f7 : 7
+L <module> > print : 8
+L <module> > g8 : 8
+L <module> > f8 : 8
+L <module> > print : 9
+L <module> > g9 : 9
+L <module> > f9 : 9
+L <module> > print : 10
+L <module> > g10 : 10
+L <module> > f10 : 10
+L <module> > print : 11
+L <module> > g11 : 11
+L <module> > f11 : 11
+L <module> > print : 12
+L <module> > g12 : 12
+L <module> > f12 : 12
+L <module> > print : 13
+L <module> > g13 : 13
+L <module> > f13 : 13
+L <module> > print : 14
+L <module> > g14 : 14
+L <module> > f14 : 14
+L <module> > print : 15
+L <module> > f15 : 15
+L <module> > print : 16
+L <module> > f16 : 16
+L <module> > print : 17
+L <module> > f17 : 17
+L <module> > print : 18
+L <module> > f18 : 18
+L <module> > print : 19
+L <module> > f19 : 19
+L <module> > print : 20
+L <module> > f20 : 20
+L <module> > print : 21
+L <module> > f21 : 21
+L <module> > print : 22
+L <module> > f22 : 22
+L <module> > print : 23
+L <module> > f23 : 23
+L <module> > f24 : 23
+L <module> > f25 : 23
+L <module> > print : 24
+L <module> > f26 : 24
+L <module> > print : 25
+L <module> > f27 : 25
+L <module> > print : 26
+L <module> > f28 : 26
+L <module> > print : 27
+L <module> > f29 : 27
+L <module> > print : 28
+L <module> > f30 : 28
+L <module> > print : 29
+L <module> > f31 : 29
+L <module> > print : 30
+L <module> > f32 : 30
+L <module> > print : 31
+L <module> > f33 : 31
+L <module> > print : 32
+L <module> > f34 : 32
+L <module> > f35 : 32
+L <module> > print : 33
+L <module> > f36 : 33
+L <module> > f37 : 33
+L <module> > print : 34
+L <module> > f38 : 34
+L <module> > g39 : 34
+L <module> > f39 : 34
+L <module> > print : 35
+L <module> > f40 : 35
+L <module> > print : 36
+L <module> > f41 : 36
+L <module> > print : 37
+L <module> > f42 : 37
+L <module> > b : 37
+L <module> > print : 38
+L <module> > g43 : 38
+L <module> > f43 : 38
+L <module> > print : 39
+L <module> > f44 : 39
+L <module> > exec : 40
+L <module> > f45 : 40
+L <module> > exec : 41
+L <module> > g46 : 41
+L <module> > f46 : 41
+L <module> > exec : 42
+L <module> > g47 : 42
+L <module> > f47 : 42
+L <module> > await_ : 43
+L <module> > g48 : 43
+L <module> > f48 : 43
+L <module> > print : 44
+L <module> > g49 : 44
+L <module> > f49 : 44
+L <module> > print : 45
+L <module> > g50 : 45
+L <module> > f50 : 45
+L <module> > print : 46
+L <module> > g51 : 46
+L <module> > f51 : 46
+L <module> > print : 47
+L <module> > g52 : 47
+L <module> > f52 : 47
+L <module> > print : 48
+L <module> > f53 : 48
+L <module> > print : 49
+L <module> > f54 : 49
+L <module> > print : 50
+L <module> > g55 : 50
+L <module> > f55 : 50
+L <module> > print : 51
+L <module> > g56 : 51
+L <module> > f56 : 51
+L <module> > print : 52
+L <module> > g57 : 52
+L <module> > f57 : 52
+N 52

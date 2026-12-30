@@ -1,0 +1,245 @@
+const a = b / c / d(1); const r = /x\/[/]y/g.test(s); if (x) /re/.exec(y); f(/a/, b / 2);
+----
+x = a++ / b(1) / c; y = (a) / b(2) / c; z = {} / b(3); w = [1] / b(4) / 2;
+----
+function f() {} /re/.test(q(1));
+----
+var o = {}; /re(/.test(1); o()
+----
+`a${b(1)}c${`d${e(2)}`}f`; tag`x${y(3)}`; a.b`q`; `\${no(1)}`; `$ {no(2)}`; `}${z({a: 1})}`
+----
+const f = async x => { await g(x); }; const h = async (x) => k(x); const j = x => y => z(y);
+----
+const f = async => async(1); async(2); async.x(3); const async1 = async function () { q(1) };
+----
+label: for (const x of y(1)) { if (z(2)) continue label; break label; }
+----
+for (var i = 0, n = a(1); i < n; i++) b(i); for (const k in c(2)) d(k); for await (const q of e(3)) f(q);
+----
+class A { static = 1; get = 2; set; async; static static() {} get get() {} async async() {} static async = 5; }
+----
+class A { a = 1
+ b
+ 'c' = 2
+ get
+ d() {} 
+ static
+ e() {}
+ x = () => { y(1) }
+ ;*gen() {} }
+----
+import a, { b as c, default as d } from 'm'; import * as n from "m2"; import 'side'; import {} from 'e'; import json from './x.json' with { type: 'json' }; import { 'str-name' as s } from 'q';
+----
+export default function () { a(1) }
+----
+export default class { m() { b(2) } }
+----
+export default class X { m() { b(2) } } export { a, b as c }; export * from 'x'; export * as y from 'z'; export default async () => { q(1) };
+----
+export default foo(1); export const z = 1, y = () => {}; export let q; export function* gen() { a(1); } export async function af() {}
+----
+new A(b(1)); new A.B.C(1); new (f(2))(3); new a.b().c(4); new A; new A().b(5); new new X()(6);
+----
+a?.b(1); a?.(2); a?.[b(3)]; a?.b?.c(4); a?.b.c`x`;
+----
+import('x').then(m => m.d()); import.meta.url.f(1); new.target;
+----
+super.x(1); class A extends B { constructor() { super(1); super.m(2); } }
+----
+var a = function b() { c(1) }; var d = function* () { e(2) }; (function () { f(3) })(); !function () { g(4) }(); (() => { h(5) })();
+----
+if (a) b(1); else if (c) d(2); else e(3);
+while (a(1)) b(2); do c(3); while (d(4)) 
+e(5)
+----
+switch (a(1)) { case b(2): c(3); break; case 1: { let x = d(4); } default: e(5); }
+----
+try { a(1) } catch { b(2) } finally { c(3) } try { a() } catch ({ message }) { d(message) }
+----
+a = b
+++c
+d(1)
+----
+a = b
+(c)(1)
+----
+a = b
+[c(1)].d(2)
+----
+return
+a(1)
+----
+var s = "a\
+b"; f(1); var t = 'it\'s'; g(2);
+----
+<!-- html comment
+a(1)
+--> end
+b(2)
+----
+#!/usr/bin/env node
+a(1)
+----
+0x1F.f(1); 1..g(2); 1.5.h(3); .5.i(4); 1e3.j(5); 10n.k(6); 0b11.m(8);
+----
+a ? b(1) : c ? d(2) : e(3); a ? (b) : c => d(1); a ? (b, c) => d(1) : e(2);
+----
+x = a ? function () { b(1) } : () => { c(2) };
+----
+yield; function* g() { yield; yield* a(1); yield b(2); const x = yield; const y = yield c(3); }
+----
+(a, b(1), c(2)); a = b = c(3); a ||= d(4); a ??= e(5); a **= f(6); a >>>= g(7); a <<= h(8);
+----
+a ** b(1) ** c(2); -a(3); typeof b(4) === c(5); void d(6); delete e.f(7); a in b(8); a instanceof c(9);
+----
+var $ = _ => _; var ünï = 1; ünï(2); \u0061bc(3); 变量(4);
+----
+/** doc a */
+function a() {}
+/** doc b */
+export function b() {}
+/** doc c */
+const c = () => {};
+/** doc d */
+export const d = () => {};
+/** doc e */ class E { /** doc m */ m() {} /* no */ n() {} }
+/** doc f */
+// sep
+function f() {}
+----
+const o = { a() { x(1) }, async b() {}, get c() { return y(2) }, *d() {}, async *e() {}, ['f' + g(3)]: h(4), 'i': j(5), k, l: function () { m(6) }, n: () => { o(7) }, ...p(8), 1: q(9), get: 1, set: 2, async: 3, static() {} };
+----
+x = <div a={b(1)} {...c(2)} d="e" f='g'>text {h(3)} <br/> <A.B x:y="z">{i(4)}</A.B> &nbsp; it's "q" </div>;
+----
+x = <><a/>{/* c */}{}</>; y = <a b=<c d={e(1)}/> />; z = <a>{b ? <c/> : <d>{f(2)}</d>}</a>;
+----
+const C = () => <div onClick={() => { go(1) }}>{list.map(i => <li key={i}>{fmt(i)}</li>)}</div>;
+----
+a < b; c > d; a<b, c>(d(1)); if (a < b && c > d) e(2);
+----
+let x = a
+/re/g.exec(b)
+----
+var x = y => ({ a: b(1) }).c(2); var z = () => [d(3)];
+----
+debugger; with (a(1)) b(2); throw c(3); ;;; {} { a(4) }
+----
+let async; async
+function f() { a(1) }
+----
+var get = 1, set = 2, of = 3, from = 4, as = 5, type = 6, static1 = 7; get(1); of(2); from(3); type(4);
+----
+a.if(1).class(2).function(3); ({ if: 1, class: b(4) }); a.#p; 
+----
+a?.5:1; a ?.5 : b(1); a??b(2)
+----
+const re = /[/\]]+/.source.replace(/\//g, 'x'); a = b / /re/.x(1);
+----
+var f = async function* () { for await (const x of y()) yield z(x) }
+----
+const {a} = b(1), c = () => d(2), e = async () => { f(3) }, [g] = h(4)
+----
+function a(){return/re/.test(b(1))} function c(){return b/2/d(2)} typeof/x/; x=y/z(3)
+----
+var a = b ? c : d
+/e/f(1)
+----
+class A { 'use strict'; constructor() { a(1) } }
+----
+!a(1), ~b(2), +c(3), - -d(4), + +e(5), a - -b, a+ +b(6), a++ + ++b;
+----
+var x = a /* c1 */ (/* c2 */ b(1) /* c3 */) // c4
+/* c5 */ var y = 1
+----
+class A { get
+ d() {} }
+----
+class A { static
+ e() {} }
+----
+class A { async
+ e() {} }
+----
+class A { a = 1
+ 'c' = 2
+ [d] = 3
+ b }
+----
+class A { a = 1
+ static b = 2; static async
+ c() {} }
+----
+a(1)
+--> b(2)
+c(3)
+----
+a(1); --> b(2)
+c(3)
+----
+<!-- a(1)
+b(2) <!-- c(3)
+d(4)
+----
+while (n --> 0) f(1); while (n
+--> 0) g(2)
+----
+function if() { a(1) }
+----
+const f = function delete() { a(1) }
+----
+/** d */
+<!-- x
+function a() {}
+----
+class A{} // c
+foo(); export class B{} // d
+function b(){} // e
+export function c(){} // f
+export async
+function d(){ a(1) }
+----
+function a(){ b(1) } // последняя строка файла
+----
+{ class A{} // c
+ }
+----
+const a = function(){}
+<b>c;
+function d(){ let e = class {} / 2 }
+----
+export let
+a = 1
+----
+x = async
+() => { a(1) }; const y = async
+function f(){ a(1) }
+----
+class A{ static get
+m(){ a(1) } get
+n(){ b(2) } static async
+*k(){} }
+----
+const { readFile } = require('fs');
+const own = require(name);
+class Box {
+  /** Площадь */
+  area = (x) => mul(x);
+  old = function (y) { return y; };
+  size = count();
+  empty;
+}
+----
+class A { run(x) { return inMethod(x); } }
+function f(list) { return list.map(x => inArrow(x)); }
+const g = x => inShort(x);
+const h = function () { return inExpr(1); };
+const b = (x) => { const local = inBlock(x); return local; };
+----
+function* plain() { yield one(); }
+export function* exported() { yield* two(); }
+const assigned = function* () { three(); };
+class C { field = function* () { four(); }; *method() { five(); } }
+----
+export default class extends Component { render() { return inDefault(); } }
+const A = class { run() { inExpression(); } };
+module.exports = class { stop() { inExports(); } };

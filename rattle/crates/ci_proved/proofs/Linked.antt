@@ -1,0 +1,43 @@
+-- Путь по графу вызовов: шаг определения и длины списков.
+from Rattle.ci_proved.specs use linked_from
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use Bool, List, Option, Some, [], eqb, false, inl, inr, true, ℕ, ◌+◌, ◌<◌, ◌≤◌, ◌≡◌, ◌≢◌, ◌∷◌, ◌&&◌, ◌||◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next
+from native.List use drop, drop_of_length-le, get_elem?, get_elem?-eq-get_or, get_or, length
+from std.Path use ap, refl, sym, ◌∙◌
+
+-- У годного пути шагов столько же, сколько концов.
+pub linked_len : (fs ts : List ℕ) (a : ℕ) → linked_from fs ts a ≡ true → length fs ≡ length ts
+unfolding linked_from
+linked_len [] [] a h = refl
+linked_len [] (t ∷ ts) a h = absurd (grind (h))
+linked_len (f ∷ fs) [] a h = absurd (grind (h))
+linked_len (f ∷ fs) (t ∷ ts) a h = ap suc (linked_len fs ts t (grind (h)))
+
+pub linked_unequal : (fs ts : List ℕ) (a : ℕ) → length fs ≢ length ts → linked_from fs ts a ≡ false
+linked_unequal fs ts a differ = grind (λ (h : linked_from fs ts a ≡ true). differ (linked_len fs ts a h))
+
+-- Шаг `k`: узел `f` начала шага, остаток пути — от его конца.
+pub linked_step : (fs ts : List ℕ) (k f a : ℕ) → get_elem? fs k ≡ Some f → k < length ts
+    → linked_from (drop k fs) (drop k ts) a ≡ (eqb f a && linked_from (drop (suc k) fs) (drop (suc k) ts) (get_or ts k 0))
+unfolding linked_from
+linked_step fs ts k f a found inside =
+    let next : k + 1 ≡ suc k = omega in
+    let left : drop k fs ≡ f ∷ drop (suc k) fs = drop_next fs k found ∙ ap (λ m. f ∷ drop m fs) next in
+    let there : get_elem? ts k ≡ Some (get_or ts k 0) = get_elem?-eq-get_or ts 0 inside in
+    let right : drop k ts ≡ get_or ts k 0 ∷ drop (suc k) ts = drop_next ts k there ∙ ap (λ m. get_or ts k 0 ∷ drop m ts) next in
+    ap (λ l. linked_from l (drop k ts) a) left ∙ ap (λ l. linked_from (f ∷ drop (suc k) fs) l a) right
+
+-- Пройдены все шаги: остаток пуст.
+pub linked_end : (fs ts : List ℕ) (k a : ℕ) → length fs ≤ k → length ts ≤ k → linked_from (drop k fs) (drop k ts) a ≡ true
+unfolding linked_from
+linked_end fs ts k a hf ht =
+    ap (λ l. linked_from l (drop k ts) a) (drop_of_length-le fs hf) ∙ ap (λ l. linked_from [] l a) (drop_of_length-le ts ht)
+
+-- За концом списка `get_or` даёт значение по умолчанию.
+pub get_or_past : (l : List ℕ) (k : ℕ) → length l ≤ k → get_or l k 0 ≡ 0
+unfolding get_or
+get_or_past [] k h = refl
+get_or_past (x ∷ xs) zero h = absurd (omega h)
+get_or_past (x ∷ xs) (suc k) h = get_or_past xs k (omega h)
+

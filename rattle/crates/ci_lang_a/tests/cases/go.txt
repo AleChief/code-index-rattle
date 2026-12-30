@@ -1,0 +1,160 @@
+// Пакет.
+package main
+
+import "fmt"
+
+import (
+	_ "embed"
+	. "math"
+	js "encoding/json" // хвост
+)
+
+// Глобальная константа.
+const One = 1
+const (
+	A = iota
+	B
+)
+
+var Out = make(map[string]int)
+var typed int = conv(1)
+
+// Generic — обобщённый тип.
+type Generic[K comparable, V any] struct {
+	Embedded
+	field map[K]func(V) error `json:"f"`
+}
+
+type (
+	// Alias — псевдоним.
+	Alias = Generic[int, string]
+	Num   interface{ ~int | ~float64 }
+	Fn    func(a, b int) (err error)
+)
+
+/* Блочный. */
+func (g *Generic) Put(k K, vs ...V) (n int, err error) {
+	defer func() { recover() }()
+	go worker(k, func(x int) int { return x + inner(x) })
+	switch v := any(k).(type) {
+	case int, []string:
+		use(v)
+	default:
+		panic("x")
+	}
+	for i, x := range list(1) {
+		g.m().n(i)(x)
+	}
+	if v, ok := get(1); ok && v.done() {
+		return len(vs), nil
+	}
+	select {
+	case x := <-recv(1):
+		_ = x
+	case out <- send(2):
+	}
+	var local = local(1)
+	arr := [...]int{f(1), 2}
+	m := map[string]T{"a": {g1(1)}, "b": T{g2(2)}}
+	_ = Max[int, string](1, 2)
+	_ = Max[int](1, 2)
+	_ = Conv(1)
+	_ = []byte("x")
+	_ = (*T)(nil)
+	_ = (func())(nil)
+	s := `raw "(call(1)`
+	r := '('
+label:
+	for {
+		break label
+	}
+	return
+}
+
+func (Value) NoName() {}
+func Plain[T any](t T) T { return struct{ a T }{t}.a }
+func Multi(
+	a int,
+) (
+	b int,
+) {
+	return id(a)
+}
+----
+package p
+var a int // c1
+func A() {}
+var b = f() // c2
+func B() {}
+var c = 1 // c3
+func C() {}
+var d = x // c4
+func D() {}
+var e = "s" // c5
+func E() {}
+type T struct{} // c6
+func F() {}
+type U int // c7
+func G() {}
+var g = T{} // c8
+func H() {}
+func I() {} // c9
+func J() {}
+const k = 1 // c10
+func K() {}
+var l = a.b // c11
+func L() {}
+var m = func() {} // c12
+func M() {}
+var n [5]int // c13
+func N() {}
+var o map[a]b // c14
+func O() {}
+import "x" // c15
+func P() {}
+var q = nil // c16
+func Q() {}
+var r = x + 1.5 // c17
+func R() {}
+var s *T // c18
+func S() {}
+var t = 'c' // c19
+func Tt() {}
+const (
+	x = 1
+) // c20
+func Uu() {}
+func V() // c21
+func W() {}
+package y // c22
+func X() {}
+----
+package a
+
+var x = 1 // хвост
+func f() {}
+
+// док
+
+// ещё
+func g() {}
+----
+package a
+
+// Док.
+func f() {
+	g(1)
+}
+
+----
+func f() { if x := (T{a(1)}); b(x) { c(1) } else if d(1) { e(1) } ; for range f(1) { g(1) } }
+----
+package a
+
+func f() {
+	var x = [][len(s)]int{}
+	y := [...][f(1)]int{}
+	var z [][g(2)]int
+	var p *[h(3)]int
+	m[a(1)][b(2)] = c(3)
+}

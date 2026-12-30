@@ -1,0 +1,12 @@
+# Отдельно от порта: в одной сборке cargo берёт для крейтов порта workspace оригинала.
+[package]
+name = "original"
+version = "0.0.0"
+edition = "2024"
+[workspace]
+[dependencies]
+bsl-extension = { path = "../../../../crates/bsl-extension" }
+code-index-core = { path = "../../../../crates/code-index-core" }
+rusqlite = { version = "0.41", features = ["bundled"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }

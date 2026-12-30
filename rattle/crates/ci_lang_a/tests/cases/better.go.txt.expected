@@ -1,0 +1,170 @@
+F Put | Generic.Put | 39-75 | (k K, vs ...V) | (n int, err error) | /* Блочный. */ | - | b632cb1a1e77
+F NoName | Value.NoName | 77-77 | () | - | - | - | 4d1701701228
+F Plain | - | 78-78 | (t T) | T | - | - | 8e53c58c3486
+F Multi | - | 79-85 | (\n\ta int,\n) | (\n\tb int,\n) | - | - | 4f72cdfd4f71
+C Generic | 26-29 | - | // Generic — обобщённый тип. | b6b71be1d8cc
+C Num | 34-34 | interface | - | 9a1cad7cc0bb
+I - | fmt | - | import | 4
+I - | embed | _ | import | 7
+I - | math | . | import | 8
+I encoding | json | js | import | 9
+V One | 1 | 13
+V Two | 2 | 13
+V A | iota | 15
+V B | - | 16
+V Out | make(map[string]int) | 19
+V typed | conv(1) | 20
+V grouped | call(1) | 22
+L <module> > make : 19
+L <module> > conv : 20
+L <module> > call : 22
+L Put > recover : 40
+L Put > worker : 41
+L Put > inner : 41
+L Put > any : 42
+L Put > use : 44
+L Put > panic : 46
+L Put > list : 48
+L Put > n : 49
+L Put > m : 49
+L Put > get : 51
+L Put > done : 51
+L Put > len : 52
+L Put > recv : 55
+L Put > send : 57
+L Put > local : 59
+L Put > f : 60
+L Put > g1 : 61
+L Put > g2 : 61
+L Put > Max : 62
+L Put > Max : 63
+L Put > Conv : 64
+L Multi > id : 84
+N 85
+----
+F F | - | 14-40 | (a, b int) | (c string, err error) | // d1\n/* d2 */\n// d3 | - | 2dbf9bb9b6ab
+I - | C | - | import | 3
+I - | fmt | . | import | 4
+I a | b | _ | import | 6
+I r | s | x | import | 7
+L F > foo : 15
+L F > bar : 16
+L F > bar : 17
+L F > bar : 21
+L F > bar : 22
+L F > bar : 23
+L F > foo : 24
+L F > foo : 25
+L F > T : 27
+L F > T : 28
+L F > f : 29
+L F > g : 30
+L F > f : 32
+L F > f : 33
+L F > new : 33
+L F > f : 34
+L F > make : 34
+L F > h : 34
+L F > q : 35
+L F > q : 35
+L F > q : 35
+L F > q : 36
+L F > q : 36
+L F > q : 37
+L F > x : 37
+L F > q : 38
+L F > q : 39
+N 40
+----
+F F | - | 3-44 | () | - | - | - | 53b4b87d0737
+L F > bar : 4
+L F > bar : 5
+L F > bar : 6
+L F > bar : 8
+L F > bar : 11
+L F > bar : 12
+L F > bar : 13
+L F > bar : 14
+L F > bar : 15
+L F > bar : 16
+L F > f : 18
+L F > bar : 19
+L F > bar : 20
+L F > bar : 21
+L F > bar : 22
+L F > bar : 23
+L F > bar : 24
+L F > bar : 25
+L F > g : 25
+L F > f : 26
+L F > f : 27
+L F > g : 28
+L F > f : 28
+L F > bar : 32
+L F > bar : 33
+L F > bar : 34
+L F > bar : 35
+L F > bar : 36
+L F > bar : 38
+L F > bar : 42
+L F > bar : 43
+N 44
+----
+F a | - | 2-17 | () | - | - | - | 6196dbb48f3d
+L a > f2 : 4
+L a > f5 : 7
+L a > f6 : 8
+L a > f7 : 9
+L a > T : 10
+L a > T : 11
+L a > T2 : 12
+L a > T3 : 13
+L a > T4 : 14
+L a > f8 : 16
+N 17
+----
+F f | - | 2-2 | () | - | - | - | bbe3c070ec8b
+F g | Server.g | 3-3 | () | - | - | - | da5f2766296b
+F h | Server.h | 4-4 | () | - | - | - | e846e2d3d2fe
+F i | Server.i | 5-5 | () | - | - | - | cfa12852e98c
+F j | pkg.j | 6-6 | () | - | - | - | 017e399738d8
+N 6
+----
+F main | - | 17-38 | () | - | - | - | a80f2a1ad3ba
+V top | inVar() | 3
+V grouped | inGroup() | 6
+V a | first() | 7
+V b | second(third()) | 7
+V size | len("abc") | 10
+V handler | func(x int) int {\n\ty := inLiteral(x)\n\treturn y\n} | 12
+L <module> > inVar : 3
+L <module> > inGroup : 6
+L <module> > first : 7
+L <module> > second : 7
+L <module> > third : 7
+L <module> > len : 10
+L <module> > inLiteral : 13
+L main > inShort : 18
+L main > inIf : 19
+L main > key : 22
+L main > check : 22
+L main > start : 24
+L main > stop : 24
+L main > kind : 26
+L main > name : 31
+L main > build : 31
+L main > source : 32
+L main > inClosure : 34
+L main > f : 37
+N 38
+----
+F main | - | 9-19 | () | - | - | - | 766c338d2c78
+V top | inVar() | 3
+V grouped | inGroup() | 6
+L <module> > inVar : 3
+L <module> > inGroup : 6
+L main > inShort : 10
+L main > inIf : 11
+L main > inClosure : 15
+L main > f : 18
+N 19

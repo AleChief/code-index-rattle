@@ -1,0 +1,90 @@
+F a | A.a | 1-1 | () | - | - | - | 67c337e5b5b1
+F a | A.a | 1-1 | (v) | - | - | - | 50887e9d0fbc
+F gen | A.gen | 1-1 | () | - | - | async | 311aa96b6909
+F 'str' | A.'str' | 1-1 | () | - | - | - | c6ddeec85d16
+F 42 | A.42 | 1-1 | () | - | - | - | 86e67bc39afa
+F [k(6)] | A.[k(6)] | 1-1 | () | - | - | - | 1df523bfcbee
+F #priv | A.#priv | 1-1 | () | - | - | - | d68440d75e94
+C A | 1-1 | extends B(C, D) | - | da3ed054217a
+L <module> > B : 1
+L <module> > f : 1
+L <module> > g : 1
+L <module> > h : 1
+L a > i : 1
+L a > j : 1
+L <module> > k : 1
+N 1
+----
+V { a, b: { c = d(1) }, ...e } | f(2) | 1
+V [g, , h = i(3)] | j(4) | 1
+L <module> > d : 1
+L <module> > f : 1
+L <module> > i : 1
+L <module> > j : 1
+L <module> > z : 1
+L <module> > d : 1
+N 1
+----
+F x | - | 1-1 | (a = b(1), { c = d(2) } = {}, [e] = f(3), ...g) | - | - | - | 9342679b9a18
+L x > b : 1
+L x > d : 1
+L x > f : 1
+L x > h : 1
+N 1
+----
+F f | - | 1-1 | (a = b(1), { c = d(2) }) | - | - | - | 3670d9e00459
+F g | - | 1-1 | (a = h(4)) | - | - | - | bed3d4c922fd
+L f > b : 1
+L f > d : 1
+L f > e : 1
+L g > h : 1
+N 1
+----
+F d | D.d | 1-1 | () | - | - | - | f8cc1f7e0254
+F g | D.g | 1-1 | () | - | - | - | 3b878ac3f911
+C A | 1-1 | - | - | c25cd64187ae
+C B | 1-1 | - | - | 9712d0ed754b
+C C | 1-1 | - | - | 3841bbe2e25d
+C D | 1-1 | - | - | 25747828a31e
+L <module> > dec : 1
+L <module> > dec : 1
+L <module> > c : 1
+L <module> > f : 1
+N 1
+----
+F a | - | 1-1 | () | - | - | - | 7d0ce854a675
+F c | - | 3-3 | () | - | - | - | 06fe95797f79
+L a > f : 1
+L <module> > map : 4
+N 4
+----
+V a | 1 | 2
+V b | c(2) | 2
+L <module> > c : 2
+N 2
+----
+F #hidden | Box.#hidden | 3-3 | x | - | /** Стрелка. */ | async | c71afe19bf55
+F "строка" | Box."строка" | 4-4 | () | - | - | - | 94cd355d85b8
+F [computed()] | Box.[computed()] | 5-5 | () | - | - | - | da1443148eff
+F decorated | Box.decorated | 7-7 | async | - | - | async | 805f27f197a9
+F f | - | 9-9 | (a, b) | - | - | async | a15fdda70cf7
+F gen | - | 11-11 | () | - | - | - | 796f518555e0
+C Box | 1-8 | - | - | ce48971f311d
+I a | - | - | require | 10
+L #hidden > load : 3
+L "строка" > inString : 4
+L <module> > computed : 5
+L [computed()] > inObject : 5
+L <module> > inParens : 6
+L <module> > dec : 7
+L <module> > inDecorator : 7
+L f > a : 9
+L <module> > require : 10
+L <module> > require : 10
+L <module> > require : 10
+L <module> > require : 10
+L <module> > require : 10
+L <module> > require : 10
+L gen > inGen : 11
+L <module> > inDefault : 12
+N 12

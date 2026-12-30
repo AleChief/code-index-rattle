@@ -1,0 +1,37 @@
+F a | - | 1-1 | - | - | - | - | - | - | 9f90cebddee5
+F b | - | 2-2 | - | - | - | - | - | - | a6bbc15f9c7e
+F c | - | 3-3 | - | - | - | - | - | - | f672fad780ae
+F d | - | 4-4 | - | - | - | - | - | - | d35aa5763664
+F e | - | 5-5 | - | - | - | - | - | - | 3f5c9831c90d
+F f | - | 6-6 | - | - | - | - | - | - | e00d1084b75e
+F g | - | 7-7 | - | - | - | - | - | - | f548f815bf1a
+F h | - | 8-8 | - | - | - | - | - | - | e86d1923376c
+F i | - | 13-13 | - | - | # doc | - | - | - | 55fcd4a91be0
+F j | - | 29-29 | - | - | # doc2 | - | - | - | aa778fc7fc92
+C self.class::T | 9-9 | < R | - | 1b396c460fdb
+C ::X | 10-10 | - | - | 5d41b0c22da0
+V z | <<~A | 30
+L b > k : 2
+L c > y : 3
+L d > k : 4
+L e > bar : 5
+L e > y : 5
+L f > bar : 6
+L g > b : 7
+L <module> > d : 8
+L <module> > tr : 17
+L <module> > g : 17
+L <module> > q : 17
+L <module> > z : 17
+L <module> > z : 18
+L <module> > q : 23
+L <module> > k : 26
+L <module> > y : 33
+L <module> > foo : 37
+L <module> > x : 39
+L <module> > k : 91
+L <module> > k : 91
+L <module> > k : 92
+L <module> > k : 93
+L <module> > k : 94
+N 109

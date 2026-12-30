@@ -1,0 +1,257 @@
+SELECT id, lead(id, NULL, 7) OVER (ORDER BY id) FROM files ORDER BY id
+SELECT id, lead(id, 'a', 7) OVER (ORDER BY id) FROM files ORDER BY id
+SELECT id, lead(id, 1.0, 7) OVER (ORDER BY id) FROM files ORDER BY id
+SELECT id, lead(id, '2', 7) OVER (ORDER BY id) FROM files ORDER BY id
+SELECT * FROM files f, functions f LIMIT 1
+SELECT * FROM (SELECT 1 a) f, (SELECT 2 a) f
+SELECT f.* FROM (SELECT 1 a) f, (SELECT 2 b) f
+SELECT * FROM (SELECT 1 a), (SELECT 2 a)
+SELECT * FROM files, files LIMIT 1
+SELECT files.* FROM files JOIN files LIMIT 1
+SELECT 1 GROUP BY 0
+SELECT 1 GROUP BY 70000
+SELECT 1 ORDER BY 0
+SELECT 1 ORDER BY -1
+SELECT 1 ORDER BY 5
+SELECT 1 UNION SELECT 2 ORDER BY 5
+SELECT 1 UNION SELECT 2 ORDER BY -5
+SELECT sum(1) WHERE sum(2) > 0
+SELECT 5 WHERE sum(2) > 0
+SELECT count(*) FROM files WHERE count(*) > 1
+SELECT max(id) FROM files WHERE id > max(id)
+SELECT * FROM files a JOIN functions b ON nofunc(1)
+SELECT * FROM files a JOIN functions b ON a.id = CASE WHEN zz.id THEN 1 END
+SELECT * FROM files a JOIN functions b ON a.id IN (zz.id)
+SELECT * FROM files a JOIN functions b ON a.id = (SELECT zz.id)
+SELECT * FROM files a JOIN functions b ON abs(zz) = 1
+SELECT * FROM files a JOIN functions b ON zz BETWEEN 1 AND 2
+SELECT * FROM files a LEFT JOIN functions b ON sum(1)
+SELECT 1 WHERE 'a' MATCH 'b' AND 0
+SELECT 'a' MATCH 'b' FROM files WHERE 0
+SELECT match('a','b')
+SELECT 1 ORDER BY sum(1), max(2)
+SELECT 1 FROM files ORDER BY count(*)
+SELECT max(1) WHERE sum(2) > 0 AND count(*) > 0
+SELECT max(1) FROM files JOIN functions ON sum(2) > 0
+SELECT -(9223372036854775808), - -9223372036854775808, -9223372036854775808.0, -09223372036854775808
+SELECT typeof(-9223372036854775808), typeof(-(9223372036854775808)), abs(-9223372036854775807), -9_223_372_036_854_775_808
+SELECT 1-9223372036854775808
+SELECT -9223372036854775808 IN (-9223372036854775808), CAST(-9223372036854775808 AS INTEGER)
+SELECT 1, 2 UNION ALL VALUES (1,2),(3)
+SELECT 1, 2 UNION ALL VALUES (1,2),(3,4) UNION SELECT 1
+SELECT (SELECT 1, 2)
+SELECT 1, (SELECT 1, 2) + 1
+SELECT (1, 2)
+SELECT printf('%!.17g', avg(x)), avg(x) FROM (SELECT 0.1 x UNION ALL SELECT 0.2 UNION ALL SELECT 0.3)
+SELECT json_quote((SELECT json('[1]')))
+SELECT json_quote((SELECT json_array(1)))
+SELECT json_quote((SELECT json_group_array(1)))
+SELECT json_quote((SELECT json_group_array(id) FROM dcs_schemas))
+SELECT json_quote((SELECT json_group_array(id) FROM dcs_schemas f WHERE f.id > x.id)) FROM dcs_schemas x ORDER BY 1
+SELECT json_quote((SELECT json_array(x.id) FROM dcs_schemas f WHERE f.id = x.id)) FROM dcs_schemas x ORDER BY 1
+SELECT json_quote(a) FROM (SELECT json_array(1) a)
+SELECT json_quote(a) FROM (SELECT json_group_array(1) a)
+SELECT json_quote(a) FROM (SELECT json_group_array(id) a FROM dcs_schemas)
+SELECT json_quote(a) FROM (SELECT json_group_array(id) a FROM dcs_schemas GROUP BY id)
+SELECT json_quote(a) FROM (SELECT json_group_array(id) a FROM dcs_schemas GROUP BY id ORDER BY id)
+SELECT json_quote(a) FROM (SELECT json_array(id) a FROM dcs_schemas ORDER BY id)
+SELECT json_quote(a) FROM (SELECT json_array(id) a FROM dcs_schemas ORDER BY id LIMIT 2)
+SELECT json_quote(a) FROM (SELECT DISTINCT json_array(id) a FROM dcs_schemas) ORDER BY 1
+SELECT json_quote(a) FROM (SELECT json_array(1) a UNION ALL SELECT json_array(2)) ORDER BY 1
+SELECT json_quote(a) FROM (SELECT json_array(1) a UNION SELECT json_array(2)) ORDER BY 1
+WITH t AS MATERIALIZED (SELECT json_array(1) a) SELECT json_quote(a) FROM t
+WITH t AS (SELECT json_array(1) a) SELECT json_quote(a), json_quote((SELECT a FROM t)) FROM t
+SELECT json_quote(json_array(id)) q FROM dcs_schemas GROUP BY json_array(id) ORDER BY 1
+SELECT json_quote(max(json_array(id))) q FROM dcs_schemas
+SELECT json_quote(max(json_array(1), 'a')), json_quote(max('Z', json_array(1)))
+SELECT json_quote(coalesce(NULL, json_array(1))), json_quote(ifnull(json_array(1), 2)), json_quote(iif(1, json_array(1), 2)), json_quote(CASE WHEN 1 THEN json_array(1) END)
+SELECT json_quote(+json_array(1)), json_quote(json_array(1) COLLATE NOCASE), json_quote(CAST(json_array(1) AS TEXT)), json_quote(likely(json_array(1))), json_quote(nullif(json_array(1), 1))
+SELECT json_quote(first_value(json_array(id)) OVER (ORDER BY id)) FROM dcs_schemas ORDER BY 1
+SELECT json_quote(json_group_array(id) OVER (ORDER BY id)) FROM dcs_schemas ORDER BY 1
+SELECT json_group_array(a) FROM (SELECT json_array(id) a FROM dcs_schemas)
+SELECT json_group_array(a ORDER BY a) FROM (SELECT json_array(id) a FROM dcs_schemas)
+SELECT json_group_array((SELECT json_array(1)))
+SELECT json_array((SELECT json_group_array(id) FROM dcs_schemas), (SELECT json_object('a', 1)))
+SELECT json_group_array(DISTINCT json_array(1)) FROM dcs_schemas
+SELECT json_group_array(json_array(id) ORDER BY id DESC) FROM dcs_schemas
+SELECT json_quote(value), json_quote((SELECT value)) FROM json_each('[[1],2]')
+SELECT json_group_array(json(value)) FROM json_each('[[1],2]')
+WITH RECURSIVE c(n, x) AS (SELECT 1, json_array(1) UNION ALL SELECT n + 1, json_array(n) FROM c WHERE n < 3) SELECT json_quote(x) FROM c
+SELECT json_array(json_object('a', json_array(1))), json_quote((SELECT json_array(1) LIMIT 1)), json_quote((SELECT json_array(id) FROM files ORDER BY id LIMIT 1))
+SELECT json_quote(a) FROM (SELECT json_array(id) a, 1 b FROM dcs_schemas) q WHERE b = 1
+SELECT json_quote(a), x.id FROM dcs_schemas x JOIN (SELECT json_array(id) a, id FROM dcs_schemas) q ON q.id = x.id ORDER BY 2
+SELECT json_quote(a), x.id FROM dcs_schemas x LEFT JOIN (SELECT json_array(id) a, id FROM dcs_schemas) q ON q.id = x.id ORDER BY 2
+SELECT json_group_array(a) FROM (SELECT json_object('i', id) a FROM dcs_schemas ORDER BY id)
+SELECT json_group_array(a) FROM (SELECT json_object('i', id) a FROM dcs_schemas ORDER BY id LIMIT 3)
+WITH t AS (SELECT json_object('i', id) a FROM dcs_schemas) SELECT json_group_array(a) FROM t
+WITH t AS (SELECT json_object('i', id) a FROM dcs_schemas) SELECT json_group_array(a), (SELECT json_group_array(a) FROM t) FROM t
+SELECT json_group_array(json_object('n', a)) FROM (SELECT json_group_array(id) a FROM dcs_schemas GROUP BY id)
+SELECT json_group_array(a) FROM (SELECT json_array(id) a FROM dcs_schemas UNION ALL SELECT json_array(-id) FROM dcs_schemas)
+SELECT json_object('a', (SELECT json_group_array(json_object('i', id)) FROM dcs_schemas))
+SELECT json_object('a', json((SELECT json_group_array(json_object('i', id)) FROM dcs_schemas)))
+SELECT json_quote(max(json_array(id))), json_quote(min(json_array(id))) FROM dcs_schemas GROUP BY id % 2 ORDER BY 1
+SELECT id, json_quote(json_array(id)) FROM dcs_schemas ORDER BY json_array(id) DESC
+SELECT json_quote(json_array(id)), count(*) FROM dcs_schemas GROUP BY json_array(id)
+SELECT json_quote(group_concat(json_array(id))) FROM dcs_schemas
+SELECT json_quote(lag(json_array(id), 1) OVER (ORDER BY id)), json_quote(max(json_array(id)) OVER ()) FROM dcs_schemas ORDER BY 1
+SELECT json_quote(x || ''), json_quote(x) FROM (SELECT DISTINCT json_array(id) x FROM dcs_schemas) ORDER BY 1
+WITH t AS (SELECT value a FROM json_each('[[1],2]')) SELECT json_quote(x.a), json_quote(y.a) FROM t x JOIN t y ORDER BY 1, 2
+WITH t AS (SELECT value a FROM json_each('[[1],2]')) SELECT json_quote(a) FROM t WHERE a IN (SELECT a FROM t)
+WITH t AS NOT MATERIALIZED (SELECT value a FROM json_each('[[1],2]')) SELECT json_quote(a) FROM t
+WITH t AS MATERIALIZED (SELECT value a FROM json_each('[[1],2]')) SELECT json_quote(a) FROM t
+SELECT NULL IS 1, 1 IS NULL, NULL IS NOT 1, NULL IS NULL, NULL IS id FROM files WHERE id < 3
+SELECT name FROM functions ORDER BY NULL IS 1 LIMIT 1
+SELECT name FROM functions ORDER BY NULL IS NOT 1, 1 LIMIT 1
+SELECT a.id, b.id FROM files a LEFT JOIN functions b ON b.file_id = a.id AND b.name LIKE 'А%' AND b.line_start > 100 ORDER BY 1, 2
+SELECT a.id, b.id FROM files a LEFT JOIN functions b ON b.name LIKE 'А%' AND b.line_start > 900 WHERE a.id < 5 ORDER BY 1, 2
+SELECT a.id, b.id FROM files a JOIN functions b ON b.line_start > 900 AND b.id > a.id * 10 WHERE a.id < 50 ORDER BY 1, 2
+SELECT a.id, b.id FROM functions b RIGHT JOIN files a ON b.line_start > 900 AND b.id = a.id ORDER BY 1, 2 LIMIT 100
+SELECT a.id, b.id FROM functions b FULL JOIN files a ON b.line_start > 900 AND b.id = a.id WHERE a.id IS NULL OR b.id IS NULL ORDER BY 1, 2 LIMIT 100
+SELECT id, (SELECT max(line_end) FROM functions f WHERE f.file_id = x.file_id), typeof((SELECT x.file_id * 1.0)), EXISTS (SELECT 1 FROM calls c WHERE c.callee = x.name) FROM functions x ORDER BY id LIMIT 500
+SELECT (SELECT typeof(q.x)) FROM (SELECT 1 x UNION ALL SELECT 1.0 UNION ALL SELECT '1' UNION ALL SELECT x'31' UNION ALL SELECT NULL UNION ALL SELECT 1 UNION ALL SELECT 1.0 UNION ALL SELECT -0.0 UNION ALL SELECT 0.0) q
+SELECT (SELECT json_quote(value)) FROM json_each('[[1],"[1]",[1],"[1]"]')
+SELECT id, (SELECT count(*) FROM files b WHERE b.language = a.language AND b.id <= a.id) FROM files a ORDER BY 1 LIMIT 500
+SELECT count(*), count(DISTINCT r) FROM (SELECT (SELECT abs(random()) + f.id * 0) r FROM files f)
+SELECT json_quote(a) FROM (SELECT value a FROM json_each('[[1],2]'))
+SELECT json_quote(a) FROM (SELECT DISTINCT value a FROM json_each('[[1],2]'))
+SELECT json_quote(a) FROM (SELECT value a FROM json_each('[[1],2]') ORDER BY 1)
+SELECT json_quote(a) FROM (SELECT value a FROM json_each('[[1],2]') UNION ALL SELECT 1)
+SELECT json_quote(a) FROM (SELECT value a FROM json_each('[[1],2]') LIMIT 5)
+SELECT json_quote(value) FROM json_each('[[1],2]') ORDER BY value
+SELECT value, json_quote(value) FROM json_each('[[1],2]') GROUP BY value
+SELECT json_quote(max(value)) FROM json_each('[[1],2]')
+SELECT json_quote((SELECT value || '')) FROM json_each('[[1],2]')
+SELECT json_quote((SELECT ifnull(value, 1))) FROM json_each('[[1],2]')
+SELECT json_quote((SELECT CASE WHEN 1 THEN value END)) FROM json_each('[[1],2]')
+SELECT json_quote((SELECT max(value) FROM json_each('["a",[1]]')))
+SELECT json_quote((SELECT value FROM json_each('[[1],2]') LIMIT 1))
+SELECT json_quote((SELECT value FROM json_each('[[1],2]') ORDER BY value DESC LIMIT 1))
+SELECT json_quote(CAST(json_array(1) AS BLOB))
+SELECT json_quote(CAST(json_array(1) AS INT)), json_quote(CAST(json_array(1) AS NUMERIC)), json_array(CAST(json_array(1) AS TEXT))
+SELECT json_quote(value -> '$') FROM json_each('[[1],2]')
+SELECT json_quote((SELECT value -> '$')) FROM json_each('[[1],2]')
+SELECT json_quote((SELECT value ->> '$')) FROM json_each('[[1],2]')
+SELECT json_quote((SELECT json_extract('[[1]]', '$[0]'))), json_quote(json_extract('[[1]]', '$[0]'))
+SELECT json_quote(a) FROM (SELECT json_extract('[[1]]', '$[0]') a)
+SELECT json_quote(first_value(value) OVER ()) FROM json_each('[[1],2]')
+SELECT json_quote(value), row_number() OVER () FROM json_each('[[1],2]')
+SELECT json_quote(json_array(value)), row_number() OVER () FROM json_each('[[1],2]')
+SELECT json_group_array(value) FROM json_each('[[1],2]')
+SELECT json_group_array(value ORDER BY key) FROM json_each('[[1],2]')
+SELECT json_group_array(DISTINCT value) FROM json_each('[[1],2,[1]]')
+SELECT json_group_array(json_array(value) ORDER BY key) FROM json_each('[[1],2]')
+SELECT json_group_object(key, value) FROM json_each('{"a":[1],"b":2}')
+SELECT json_group_object(key, a) FROM (SELECT key, json_array(value) a FROM json_each('{"a":[1],"b":2}'))
+SELECT json_array(value), json_object('a', value), json_insert('{}', '$.a', value), json_set('{}', '$.a', (SELECT json_array(1))) FROM json_each('[[1],2]')
+SELECT json_set('{}', '$.a', a) FROM (SELECT json_array(1) a)
+SELECT json_quote(a), json_quote(b) FROM (SELECT json_array(1) a, json(' [1] ') b) JOIN (SELECT 1 c)
+SELECT json_quote(a) FROM (VALUES (json_array(1))) v JOIN (SELECT 1 a)
+SELECT json_quote(column1) FROM (VALUES (json_array(1)))
+SELECT json_quote(column1) FROM (VALUES (json_array(1)), (json_array(2)))
+SELECT json_quote(CASE WHEN 1 THEN (SELECT json_array(1)) END), json_quote(coalesce((SELECT json_array(1)), 2)), json_quote(max(json_array(1), (SELECT json_array(2))))
+SELECT count(*) FROM functions GROUP BY 'x' IS NULL
+SELECT count(*) FROM functions GROUP BY 'x' IS NOT NULL
+SELECT name, count(*) FROM functions GROUP BY 'x' IS NOT NULL ORDER BY 1 LIMIT 3
+SELECT name FROM functions ORDER BY 1 IS NOT NULL LIMIT 3
+SELECT name FROM functions ORDER BY 1 IS NULL LIMIT 3
+SELECT name FROM functions ORDER BY (1 IS NOT NULL) LIMIT 3
+SELECT name FROM functions ORDER BY 1 NOTNULL LIMIT 3
+SELECT name FROM functions ORDER BY 1 NOT NULL LIMIT 3
+SELECT name FROM functions ORDER BY x'01' ISNULL LIMIT 3
+SELECT name FROM functions ORDER BY 1.5 IS NULL LIMIT 3
+SELECT name FROM functions ORDER BY 'x' COLLATE NOCASE IS NULL LIMIT 3
+SELECT name FROM functions ORDER BY -1 IS NULL LIMIT 3
+SELECT name FROM functions ORDER BY NULL IS NULL LIMIT 3
+SELECT name FROM functions ORDER BY NULL IS NOT NULL LIMIT 3
+SELECT name FROM functions ORDER BY (1) IS NULL LIMIT 3
+SELECT name FROM functions ORDER BY 1+1 IS NULL LIMIT 3
+SELECT name FROM functions ORDER BY +1 IS NULL LIMIT 3
+SELECT name FROM functions ORDER BY 1 IS NOT DISTINCT FROM NULL LIMIT 3
+SELECT name FROM functions ORDER BY NOT 1 IS NULL LIMIT 3
+SELECT name FROM functions UNION ALL SELECT 'z' ORDER BY 'x' IS NULL LIMIT 3
+SELECT name FROM functions UNION ALL SELECT 'z' ORDER BY 'x' IS NOT NULL LIMIT 3
+SELECT name FROM functions ORDER BY 1 IN () LIMIT 3
+SELECT name FROM functions GROUP BY 1 AND 0 LIMIT 3
+SELECT name FROM functions GROUP BY name AND 0 LIMIT 3
+SELECT name FROM functions ORDER BY name AND 0 LIMIT 3
+SELECT name FROM functions ORDER BY 0 OR 0 LIMIT 3
+SELECT name FROM functions ORDER BY TRUE LIMIT 3
+SELECT name FROM functions ORDER BY name IN () LIMIT 3
+SELECT name FROM functions ORDER BY name NOT IN () LIMIT 3
+SELECT nope AND 0
+SELECT 0 AND nope
+SELECT 1 FROM files WHERE nope AND 0
+SELECT nope AND 1 IS NULL
+SELECT 'x' IS NULL AND nope
+SELECT nope AND (0)
+SELECT nope AND NOT 1
+SELECT nope AND (0 AND nope)
+SELECT nope AND FALSE
+SELECT nope AND 0 AND nope2
+SELECT nope IN ()
+SELECT nope NOT IN ()
+SELECT name FROM functions GROUP BY 1 AND 1 LIMIT 3
+SELECT nope AND -0
+SELECT nope AND 00
+SELECT nope AND 0x0
+SELECT nope AND 0.0
+SELECT count(*) AND 0 FROM files
+SELECT count(*) FROM files x LEFT JOIN files y ON 0 AND y.id = x.id
+SELECT count(*) FROM files x LEFT JOIN files y ON y.id = x.id AND 0
+SELECT nope IS 1 IS NULL
+SELECT 2 IS NULL IS NULL
+SELECT 0 UNION SELECT 0.0
+SELECT 0.0 UNION SELECT 0
+SELECT * FROM (SELECT 0 UNION SELECT 0.0)
+SELECT * FROM (SELECT 0.0 UNION SELECT 0)
+SELECT * FROM (SELECT 0 UNION SELECT 0.0) ORDER BY 1
+SELECT 0 UNION SELECT 0.0 ORDER BY 1
+SELECT 0.0 UNION SELECT 0 ORDER BY 1
+SELECT 0 UNION ALL SELECT 0.0 UNION SELECT 0
+SELECT 0 UNION SELECT 0.0 UNION SELECT 0
+SELECT * FROM (SELECT 1 x UNION ALL SELECT 1.0) UNION SELECT 2
+SELECT * FROM (SELECT 1.0 x UNION ALL SELECT 1) UNION SELECT 2
+SELECT * FROM (SELECT 1 x UNION ALL SELECT 1.0) UNION SELECT 1 UNION SELECT 2.0 UNION SELECT 2
+SELECT DISTINCT x FROM (SELECT 1 x UNION ALL SELECT 1.0)
+SELECT DISTINCT x FROM (SELECT 1.0 x UNION ALL SELECT 1)
+SELECT x FROM (SELECT 1 x UNION ALL SELECT 1.0) GROUP BY x
+SELECT x FROM (SELECT 1.0 x UNION ALL SELECT 1) GROUP BY x
+SELECT * FROM (SELECT 1 x UNION ALL SELECT 1.0) EXCEPT SELECT 2
+SELECT * FROM (SELECT 1 x UNION ALL SELECT 1.0) INTERSECT SELECT 1
+SELECT 1 INTERSECT SELECT 1.0
+SELECT 1.0 INTERSECT SELECT 1
+SELECT NULL c WHERE 0 UNION ALL SELECT * FROM (SELECT 0 UNION SELECT 0.0)
+SELECT NULL c WHERE 0 UNION ALL SELECT * FROM (SELECT 0.0 UNION SELECT 0)
+SELECT * FROM (SELECT NULL c WHERE 0 UNION ALL SELECT * FROM (SELECT 0 UNION SELECT 0.0)) ORDER BY 1
+SELECT 'a' COLLATE NOCASE UNION SELECT 'A'
+SELECT 'A' COLLATE NOCASE UNION SELECT 'a'
+SELECT 'a' COLLATE NOCASE UNION SELECT 'A' ORDER BY 1
+SELECT * FROM (SELECT 'a' COLLATE NOCASE x UNION SELECT 'A')
+WITH RECURSIVE t(x) AS (SELECT 1 UNION SELECT x * 1.0 FROM t) SELECT x FROM t
+SELECT 0 UNION SELECT CAST(5 AS REAL)
+SELECT * FROM (SELECT 0 UNION SELECT CAST(5 AS REAL))
+SELECT * FROM (SELECT 0 x UNION SELECT CAST(5 AS REAL)) ORDER BY 1
+SELECT * FROM (SELECT NULL c0 WHERE 0 UNION ALL SELECT * FROM (SELECT 0 UNION SELECT CAST(5 AS REAL)))
+SELECT * FROM (SELECT NULL c0 WHERE 0 UNION ALL SELECT * FROM (SELECT 0 UNION SELECT CAST(5 AS REAL))) ORDER BY 1
+SELECT * FROM (SELECT NULL c0 WHERE 0 UNION ALL SELECT * FROM (SELECT 0 UNION ALL SELECT CAST(5 AS REAL))) ORDER BY 1
+SELECT * FROM (SELECT NULL c0 WHERE 0 UNION ALL SELECT * FROM (SELECT 0 INTERSECT SELECT CAST(0 AS REAL))) ORDER BY 1
+SELECT * FROM (SELECT NULL c0 UNION ALL SELECT * FROM (SELECT 0 UNION SELECT CAST(5 AS REAL))) ORDER BY 1
+SELECT NULL c0 UNION ALL SELECT * FROM (SELECT 0 UNION SELECT CAST(5 AS REAL))
+SELECT NULL c0 UNION ALL SELECT * FROM (SELECT 0 UNION SELECT CAST(5 AS REAL)) ORDER BY 1
+SELECT * FROM (SELECT 0 a UNION SELECT CAST(5 AS REAL)) x JOIN (SELECT 1) y
+SELECT * FROM (SELECT 1) y JOIN (SELECT 0 a UNION SELECT CAST(5 AS REAL)) x
+SELECT * FROM (SELECT 0 a EXCEPT SELECT CAST(5 AS REAL)) x JOIN (SELECT 1) y
+SELECT * FROM (SELECT '5' a UNION SELECT CAST(7 AS INT)) x JOIN (SELECT 1) y
+SELECT * FROM (SELECT NULL c UNION ALL SELECT * FROM (SELECT '5' a UNION SELECT CAST(7 AS INT))) ORDER BY 1
+SELECT * FROM (SELECT NULL c UNION ALL SELECT * FROM (SELECT 5 a UNION SELECT CAST(7 AS TEXT))) ORDER BY 1
+SELECT * FROM (SELECT NULL c UNION ALL SELECT * FROM (SELECT 5 a UNION SELECT CAST(7 AS TEXT)))
+SELECT typeof(a) FROM (SELECT 5 a UNION SELECT CAST(7 AS TEXT))
+SELECT typeof(a) FROM (SELECT 5 a UNION SELECT CAST(7 AS TEXT)) ORDER BY a
+WITH t AS MATERIALIZED (SELECT 5 a UNION SELECT CAST(7 AS TEXT)) SELECT typeof(a) FROM t
+WITH t AS MATERIALIZED (SELECT 5 a UNION ALL SELECT CAST(7 AS TEXT)) SELECT typeof(a) FROM t
+WITH t(a) AS (VALUES (5), (CAST(7 AS TEXT))) SELECT typeof(a) FROM t
+WITH t(a) AS MATERIALIZED (VALUES (CAST(7 AS TEXT)), (5)) SELECT typeof(a) FROM t
+SELECT typeof(a) FROM (SELECT CAST(7 AS TEXT) a UNION ALL SELECT 5) x JOIN (SELECT 1)
+SELECT typeof(a) FROM (SELECT 1) JOIN (SELECT CAST(7 AS TEXT) a UNION ALL SELECT 5) x
+SELECT typeof(a) FROM (SELECT 1 b) y LEFT JOIN (SELECT CAST(7 AS TEXT) a UNION ALL SELECT 5) x ON y.b = 1
+SELECT typeof((SELECT a FROM (SELECT CAST(7 AS REAL) a UNION SELECT 5) ORDER BY a LIMIT 1))

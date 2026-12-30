@@ -1,0 +1,427 @@
+-- Чтение строки JSON: вычисление `sign` совпадает с правилом `Sign`, а цикл разбирает `Means` с начала.
+from Rattle.ci_proved.specs use
+    AreDigits, Escaped, Left, Means, Progress, Sign, Written, as_is, backslash, backspace, code, digit, end, ends,
+        escaped,
+    first_half, form_feed, hex, hex4, letter, line_feed, long, low_half, pair, plain, quote, return, second, short,
+    sign, signed, single, tab, unit
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌
+from Rattle.core.specs.Text.Utf8 use IsScalar, encode
+from RattleGenerated.Prelude use None, Option, Some
+from native.Bool use eqb, leb, ltb
+from native.List use drop, drop-drop, drop_of_length-le, get_elem?, length, length-append
+from Rattle.core.specs.Lemmas.Text.Str use after_ascii
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound, drop_next
+from Rattle.core.specs.Text.Str use IsBoundary, between, is_utf8
+from Rattle.ci_proved.crate.proofs.Text use grows, nothing_between
+from std.Bool use Bool, cond, false, true, ◌&&◌, ◌||◌
+from std.List use List, [], append-nil, append_assoc, ◌++◌, ◌∷◌
+from std.Logic use ◌≢◌, ◌⊎◌, inl, inr
+from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
+
+-- ---- Знак после обратной черты
+
+-- Что означает ответ `sign`: запись `written` стоит в начале, за ней идёт остальное; её последний байт — ASCII.
+abbrev pub Read : (rest : List ℕ) (c size : ℕ) → Type 0
+Read rest c size =
+    (written : List ℕ) × (rest ≡ written ++ drop size rest) × (length written ≡ size)
+      × Sign (encode c) (92 ∷ written)
+      × ((last : ℕ) × (0 < size) × (get_elem? rest (size - 1) ≡ Some last) × (last < 128))
+
+letter_small : (byte c : ℕ) → short byte ≡ Some c → byte < 128
+unfolding short
+letter_small byte c is = grind
+
+digit_small : (byte : ℕ) → hex byte < 16 → byte < 128
+unfolding hex
+digit_small byte is = grind
+
+-- Четыре цифры прочитаны — значит, они стоят в начале.
+abbrev pub Four : (rest : List ℕ) (value : ℕ) → Type 0
+Four rest value =
+    (a b c d : ℕ) × (tail : List ℕ) × (rest ≡ a ∷ (b ∷ (c ∷ (d ∷ tail)))) × AreDigits a b c d × (value ≡ unit a b c
+        d)
+
+pub four_sound : (rest : List ℕ) (value : ℕ) → hex4 rest ≡ Some value → Four rest value
+unfolding hex4
+four_sound (a ∷ (b ∷ (c ∷ (d ∷ tail)))) value is =
+    let known : AreDigits a b c d × (value ≡ unit a b c d) = grind in
+    (a, b, c, d, tail, refl, known.0, known.1)
+four_sound [] value is = absurd (grind)
+four_sound (_ ∷ []) value is = absurd (grind)
+four_sound (_ ∷ (_ ∷ [])) value is = absurd (grind)
+four_sound (_ ∷ (_ ∷ (_ ∷ []))) value is = absurd (grind)
+
+pub four_complete : (a b c d : ℕ) (tail : List ℕ) → AreDigits a b c d
+    → hex4 (a ∷ (b ∷ (c ∷ (d ∷ tail)))) ≡ Some (unit a b c d)
+unfolding hex4
+four_complete a b c d tail are = grind
+
+pub sign_sound : (rest : List ℕ) (c size : ℕ) → sign rest ≡ Some (c, size) → Read rest c size
+unfolding sign long first_half second low_half
+sign_sound [] c size is = absurd (grind)
+sign_sound (byte ∷ rest) c size is = by_letter (short byte) refl is
+  where
+    pair_sound : (high : ℕ) → Four rest high → byte ≡ 117 → 55296 ≤ high → high < 56320
+        → (back : List ℕ) → drop 4 rest ≡ back → second high back ≡ Some (c, size) → Read (byte ∷ rest) c size
+    pair_sound high four u large small [] _ now = absurd (grind)
+    pair_sound high four u large small (_ ∷ []) _ now = absurd (grind)
+    pair_sound high (a, b, d, e, tail, shape, are, value) u large small (x ∷ (y ∷ back)) cut now =
+      by_low (hex4 back) refl (grind)
+      where
+        by_low : (low : Option ℕ) → hex4 back ≡ low → low_half high low ≡ Some (c, size) → Read (byte ∷ rest) c size
+        by_low None _ now = absurd (grind)
+        by_low (Some low) found now =
+          let known : (56320 ≤ low) × (low < 57344) × (c ≡ 65536 + (high - 55296) * 1024 + (low - 56320))
+              × (size ≡ 11) = grind in
+          let (f, g, h, i, end_of, low_shape, low_are, low_value) = four_sound back low found in
+          let marks : (x ≡ 92) × (y ≡ 117) = grind in
+          let whole : byte ∷ rest ≡ [ 117, a, b, d, e, 92, 117, f, g, h, i ] ++ end_of = grind in
+          let same : 65536 + (unit a b d e - 55296) * 1024 + (unit f g h i - 56320) ≡ c = grind only (known, value,
+              low_value) in
+          ([ 117, a, b, d, e, 92, 117, f, g, h, i ], grind, grind,
+            subst (λ n. Sign (encode n) [ 92, 117, a, b, d, e, 92, 117, f, g, h, i ]) same
+              (pair are (omega (large, value)) (omega (small, value)) low_are (omega (known, low_value))
+                (omega (known, low_value))),
+            (i, omega, grind, digit_small i low_are.3))
+    by_high : (high : Option ℕ) → hex4 rest ≡ high → byte ≡ 117 → first_half rest high ≡ Some (c, size)
+        → Read (byte ∷ rest) c size
+    by_high None _ _ now = absurd (grind)
+    by_high (Some high) found u now =
+      let four = four_sound rest high found in
+      elim (split high) [
+        | inl alone ↦
+            let known : (c ≡ high) × (size ≡ 5) = grind in
+            let (a, b, d, e, tail, shape, are, value) = four in
+            let same : unit a b d e ≡ c = sym (known.0 ∙ value) in
+            ([ 117, a, b, d, e ], grind, grind,
+              subst (λ n. Sign (encode n) [ 92, 117, a, b, d, e ]) same
+                (single are (subst (λ n. (n < 55296) ⊎ (57344 ≤ n)) value alone)),
+              (e, omega, grind, digit_small e are.3))
+        | inr both ↦
+            let known : (high < 56320) × (second high (drop 4 rest) ≡ Some (c, size)) = grind in
+            pair_sound high four u both.0 known.0 (drop 4 rest) refl known.1
+      ]
+      where
+        split : (n : ℕ) → ((n < 55296) ⊎ (57344 ≤ n)) ⊎ ((55296 ≤ n) × (n < 57344))
+        split n = omega
+    by_letter : (found : Option ℕ) → short byte ≡ found → sign (byte ∷ rest) ≡ Some (c, size)
+        → Read (byte ∷ rest) c size
+    by_letter (Some one) found now =
+      let known : (c ≡ one) × (size ≡ 1) = grind in
+      ([ byte ], grind, grind, letter (found ∙ ap Some (sym known.0)), (byte, omega, grind, letter_small byte one
+          found))
+    by_letter None found now =
+      let known : (byte ≡ 117) × (first_half rest (hex4 rest) ≡ Some (c, size)) = grind in
+      by_high (hex4 rest) refl known.0 known.1
+
+-- Запись по правилу читается: и знак, и длина.
+abbrev pub Reads_as : (one written : List ℕ) → Type 0
+Reads_as one written =
+    (c : ℕ) × (after : List ℕ) × (written ≡ 92 ∷ after) × (encode c ≡ one)
+      × ((rest : List ℕ) → sign (after ++ rest) ≡ Some (c, length after))
+
+pub sign_complete : {one written : List ℕ} → Sign one written → Reads_as one written
+unfolding sign long first_half second low_half short
+sign_complete (letter {byte} {sign = c} is) = (c, [ byte ], refl, refl, λ rest. grind)
+sign_complete (single {a} {b} {c} {d} are way) =
+    (unit a b c d, [ 117, a, b, c, d ], refl, refl, λ rest.
+      let four = four_complete a b c d rest are in grind)
+sign_complete (pair {a} {b} {c} {d} {e} {f} {g} {h} are large small low_are low_large low_small) =
+    (65536 + (unit a b c d - 55296) * 1024 + (unit e f g h - 56320), [ 117, a, b, c, d, 92, 117, e, f, g, h ],
+      refl, refl, λ rest.
+        let four = four_complete a b c d ([ 92, 117, e, f, g, h ] ++ rest) are in
+        let low = four_complete e f g h rest low_are in
+        grind)
+
+-- ---- Весь текст
+
+pub means_append : {t s w v : List ℕ} → Means t w → Means s v → Means (t ++ s) (w ++ v)
+means_append ends more = more
+means_append (as_is a b c rest) more = as_is a b c (means_append rest more)
+means_append {s} {v} (signed {one} {some_written} {text} {written} is rest) more =
+    subst (λ l. Means l ((some_written ++ written) ++ v)) (sym (append_assoc one text s))
+      (subst (λ l. Means (one ++ (text ++ s)) l) (sym (append_assoc some_written written v))
+        (signed is (means_append rest more)))
+
+pub left_end : {tail value written rest : List ℕ} → Left (34 ∷ tail) value written rest
+    → (value ≡ []) × (written ≡ []) × (rest ≡ tail)
+left_end (ends, is) = grind
+left_end (as_is _ bad _ _, is) = absurd (grind)
+left_end (signed one _, is) = let (_, _, shape, _, _) = sign_complete one in absurd (grind)
+
+pub left_plain : {byte : ℕ} {tail value written rest : List ℕ} → byte ≢ 34 → byte ≢ 92
+    → Left (byte ∷ tail) value written rest
+    → (32 ≤ byte) × ((v w : List ℕ) × Left tail v w rest × (value ≡ byte ∷ v) × (written ≡ byte ∷ w))
+left_plain bad _ (ends, is) = absurd (grind)
+left_plain _ _ (as_is {text = v} {written = w} large _ _ more, is) = (grind, (v, w, (more, grind), grind, grind))
+left_plain _ bad (signed one _, is) = let (_, _, shape, _, _) = sign_complete one in absurd (grind)
+
+pub left_sign : {tail value written rest : List ℕ} → Left (92 ∷ tail) value written rest
+    → (c size : ℕ) × (sign tail ≡ Some (c, size))
+      × ((v w : List ℕ) × Left (drop size tail) v w rest × (value ≡ encode c ++ v) × (length written ≡ suc size +
+          length w))
+left_sign (ends, is) = absurd (grind)
+left_sign (as_is _ _ bad _, is) = absurd (grind)
+left_sign {tail} {rest = rest} (signed {text = v} {written = w} one_is more, is) =
+    let (c, after, shape, same, reads) = sign_complete one_is in
+    let here : tail ≡ after ++ (w ++ ([ 34 ] ++ rest)) = grind in
+    (c, length after, ap sign here ∙ reads _, (v, w, (more, grind), grind, grind))
+
+pub left_nothing : {value written rest : List ℕ} → Left [] value written rest → ⊥
+left_nothing (ends, is) = grind
+left_nothing (as_is _ _ _ _, is) = grind
+left_nothing (signed one _, is) = let (_, _, shape, _, _) = sign_complete one in grind
+
+-- ---- Цикл `take_text`
+
+at_drop : (n i : ℕ) (bytes : List ℕ) → get_elem? (drop n bytes) i ≡ get_elem? bytes (n + i)
+at_drop zero i bytes = ap (get_elem? bytes) omega
+at_drop (suc n) i [] = refl
+at_drop (suc n) i (byte ∷ bytes) =
+    let next : suc (n + i) ≡ suc n + i = omega in at_drop n i bytes ∙ ap (get_elem? (byte ∷ bytes)) next
+
+pub progress_init : (text : List ℕ) (start : ℕ) → IsBoundary text start → Progress text start start start []
+progress_init text start cut =
+    let none = nothing_between text start cut.0 in
+    (omega, omega, cut.0, cut, ([], refl, omega, rw none ends),
+      λ v w rest left. (v, w, left, rw none refl, refl))
+
+mod _ (text : List ℕ) (start from at byte : ℕ) (value : List ℕ) (now : Progress text start from at value)
+    (is : get_elem? text at ≡ Some byte) where
+
+  inside : at < length text
+  inside = at_bound text at is
+
+  here : drop at text ≡ byte ∷ drop (at + 1) text
+  here = drop_next text at is
+
+  pub progress_plain : 32 ≤ byte → byte ≢ 34 → byte ≢ 92 → Progress text start from (at + 1) value
+  progress_plain large no_quote no_slash =
+      let (written, before, count, means) = now.4 in
+      let wider = ap (λ l. value ++ l) (grows text from at byte is now.1 inside)
+        ∙ sym (append_assoc value (between text from at) [ byte ]) in
+      (now.0, omega now.1, omega inside, now.3,
+        (written ++ [ byte ], before ∙ ap (λ l. written ++ l) here ∙ sym (append_assoc written [ byte ] _),
+          omega (count, length-append written [ byte ]),
+          subst (λ l. Means l (written ++ [ byte ])) (sym wider)
+            (means_append means (as_is large no_quote no_slash ends))),
+        λ v w rest left.
+          let (v1, w1, (more, shape), of_v, of_w) = now.5 v w rest left in
+          let (_, (v2, w2, left2, is_v, is_w)) = left_plain no_quote no_slash (more, sym here ∙ shape) in
+          (v2, w2, left2,
+            of_v ∙ ap (λ l. (value ++ between text from at) ++ l) is_v
+              ∙ sym (append_assoc (value ++ between text from at) [ byte ] v2) ∙ ap (λ l. l ++ v2) (sym wider),
+            omega (of_w, ap length is_w)))
+
+  pub progress_sign : (c size : ℕ) → byte ≡ 92 → is_utf8 text ≡ true
+      → sign (drop (at + 1) text) ≡ Some (c, size)
+      → Progress text start (at + (1 + size)) (at + (1 + size)) ((value ++ between text from at) ++ encode c)
+  progress_sign c size slash good found =
+      let (written, before, count, means) = now.4 in
+      let (one, shape, long_as, rule, (last, some, last_is, small)) = sign_sound (drop (at + 1) text) c size found
+          in
+      let at_last : get_elem? text (at + size) ≡ Some last =
+        ap (get_elem? text) (omega some) ∙ sym (at_drop (at + 1) (size - 1) text) ∙ last_is in
+      let cut : IsBoundary text (at + (1 + size)) =
+        subst (IsBoundary text) (omega) (after_ascii text (at + size) last good at_last small) in
+      let none = nothing_between text (at + (1 + size)) cut.0 in
+      let after : drop size (drop (at + 1) text) ≡ drop (at + (1 + size)) text =
+        drop-drop size (at + 1) text ∙ ap (λ n. drop n text) omega in
+      let same : ((value ++ between text from at) ++ encode c) ++ between text (at + (1 + size)) (at + (1 + size))
+          ≡ (value ++ between text from at) ++ encode c =
+        ap (λ l. ((value ++ between text from at) ++ encode c) ++ l) none ∙ append-nil _ in
+      (omega (now.0, now.1), omega, cut.0, cut,
+        (written ++ (92 ∷ one),
+          before ∙ ap (λ l. written ++ l) (here ∙ ap (λ b. b ∷ drop (at + 1) text) slash
+              ∙ ap (λ l. 92 ∷ l) (shape ∙ ap (λ l. one ++ l) after))
+            ∙ sym (append_assoc written (92 ∷ one) _),
+          omega (count, length-append written (92 ∷ one), long_as),
+          subst (λ l. Means l (written ++ (92 ∷ one))) (sym same)
+            (means_append means
+              (subst (λ l. Means l (92 ∷ one)) (append-nil (encode c))
+                (subst (λ l. Means (encode c ++ []) l) (append-nil (92 ∷ one)) (signed rule ends))))),
+        λ v w rest left.
+          let (v1, w1, (more, shape1), of_v, of_w) = now.5 v w rest left in
+          let (c1, size1, found1, (v2, w2, left2, is_v, is_w)) =
+            left_sign (more, sym (here ∙ ap (λ b. b ∷ drop (at + 1) text) slash) ∙ shape1) in
+          let agree : (c1 ≡ c) × (size1 ≡ size) = grind only (found, found1) in
+          (v2, w2,
+            (left2.0, sym after ∙ ap (λ n. drop n (drop (at + 1) text)) (sym agree.1) ∙ left2.1),
+            of_v ∙ ap (λ l. (value ++ between text from at) ++ l) (is_v ∙ ap (λ n. encode n ++ v2) agree.0)
+              ∙ sym (append_assoc (value ++ between text from at) (encode c) v2) ∙ ap (λ l. l ++ v2) (sym same),
+            omega (of_w, is_w, agree.1)))
+
+  -- Кавычка: строка прочитана.
+  pub done_means : byte ≡ 34
+      → (written : List ℕ) × (drop start text ≡ written ++ ([ 34 ] ++ drop (at + 1) text))
+        × (at + 1 ≡ start + length written + 1) × Means (value ++ between text from at) written
+  done_means quoted =
+      let (written, before, count, means) = now.4 in
+      (written, before ∙ ap (λ l. written ++ l) (here ∙ ap (λ b. b ∷ drop (at + 1) text) quoted), omega count,
+          means)
+
+  pub done_reads : byte ≡ 34 → (v w rest : List ℕ) → Left (drop start text) v w rest
+      → (value ++ between text from at ≡ v) × (at + 1 ≡ start + length w + 1)
+  done_reads quoted v w rest left =
+      let (v1, w1, (more, shape), of_v, of_w) = now.5 v w rest left in
+      let (none_v, none_w, _) = left_end (more, sym (here ∙ ap (λ b. b ∷ drop (at + 1) text) quoted) ∙ shape) in
+      (sym (of_v ∙ ap (λ l. (value ++ between text from at) ++ l) none_v ∙ append-nil _),
+        omega (of_w, ap length none_w))
+
+  -- Отказы: верной записи здесь нет.
+  pub never_control : byte < 32 → (v w rest : List ℕ) → Left (drop start text) v w rest → ⊥
+  never_control small v w rest left =
+      let (v1, w1, (more, shape), _, _) = now.5 v w rest left in
+      let fine = left_plain {byte = byte} (omega small) (omega small) (more, sym here ∙ shape) in omega (small,
+          fine.0)
+
+  pub never_wrong_sign : byte ≡ 92 → sign (drop (at + 1) text) ≡ None
+      → (v w rest : List ℕ) → Left (drop start text) v w rest → ⊥
+  never_wrong_sign slash none v w rest left =
+      let (v1, w1, (more, shape), _, _) = now.5 v w rest left in
+      let (c, size, found, _) = left_sign (more, sym (here ∙ ap (λ b. b ∷ drop (at + 1) text) slash) ∙ shape) in
+      grind only (none, found)
+
+pub never_cut_off : (text : List ℕ) (start from at : ℕ) (value : List ℕ) → Progress text start from at value
+    → length text ≤ at → (v w rest : List ℕ) → Left (drop start text) v w rest → ⊥
+never_cut_off text start from at value now all v w rest left =
+    let (v1, w1, (more, shape), _, _) = now.5 v w rest left in
+    left_nothing (more, sym (drop_of_length-le text all) ∙ shape)
+
+-- ---- Начало данных по байтам: для внутренних функций
+
+pub front_two : (bytes : List ℕ) (at : ℕ) {a b : ℕ} → get_elem? bytes at ≡ Some a
+    → get_elem? bytes (at + 1) ≡ Some b → drop at bytes ≡ a ∷ (b ∷ drop (at + 2) bytes)
+front_two bytes at {a} {b} is_a is_b =
+    let two : at + 1 + 1 ≡ at + 2 = omega in
+    drop_next bytes at is_a ∙ ap (λ l. a ∷ l) (drop_next bytes (at + 1) is_b ∙ ap (λ n. b ∷ drop n bytes) two)
+
+pub front_four : (bytes : List ℕ) (at : ℕ) {a b c d : ℕ} → get_elem? bytes at ≡ Some a
+    → get_elem? bytes (at + 1) ≡ Some b → get_elem? bytes (at + 2) ≡ Some c → get_elem? bytes (at + 3) ≡ Some d
+    → drop at bytes ≡ a ∷ (b ∷ (c ∷ (d ∷ drop (at + 4) bytes)))
+front_four bytes at {a} {b} {c} {d} is_a is_b is_c is_d =
+    let three : at + 3 ≡ at + 2 + 1 = omega in
+    let four : at + 2 + 2 ≡ at + 4 = omega in
+    front_two bytes at is_a is_b ∙ ap (λ l. a ∷ (b ∷ l))
+      (front_two bytes (at + 2) is_c (ap (get_elem? bytes) (sym three) ∙ is_d) ∙ ap (λ n. c ∷ (d ∷ drop n bytes))
+          four)
+
+-- За первой половиной знака: `\\u` на местах `at + 5` и `at + 6`.
+pub after_half : (bytes : List ℕ) (at : ℕ) {a b : ℕ} → get_elem? bytes (at + 5) ≡ Some a
+    → get_elem? bytes (at + 6) ≡ Some b → drop (at + 5) bytes ≡ a ∷ (b ∷ drop (at + 7) bytes)
+after_half bytes at {a} {b} is_a is_b =
+    let six : at + 6 ≡ at + 5 + 1 = omega in
+    let seven : at + 5 + 2 ≡ at + 7 = omega in
+    front_two bytes (at + 5) is_a (ap (get_elem? bytes) (sym six) ∙ is_b) ∙ ap (λ n. a ∷ (b ∷ drop n bytes)) seven
+
+pub four_short : (rest : List ℕ) → length rest < 4 → hex4 rest ≡ None
+unfolding hex4
+four_short [] _ = refl
+four_short (_ ∷ []) _ = refl
+four_short (_ ∷ (_ ∷ [])) _ = refl
+four_short (_ ∷ (_ ∷ (_ ∷ []))) _ = refl
+four_short (_ ∷ (_ ∷ (_ ∷ (_ ∷ _)))) less = absurd (omega less)
+
+pub second_short : (high : ℕ) (rest : List ℕ) → length rest < 2 → second high rest ≡ None
+unfolding second
+second_short _ [] _ = refl
+second_short _ (_ ∷ []) _ = refl
+second_short _ (_ ∷ (_ ∷ _)) less = absurd (omega less)
+
+-- Ответ `sign` на месте `at` по тому, что увидела программа.
+mod _ (bytes : List ℕ) (at byte : ℕ) (is : get_elem? bytes at ≡ Some byte) where
+
+  pub seen_letter : (c : ℕ) → short byte ≡ Some c → sign (drop at bytes) ≡ Some (c, 1)
+  unfolding sign long
+  seen_letter c found = rw (drop_next bytes at is, found) refl
+
+  pub seen_unknown : short byte ≡ None → byte ≢ 117 → sign (drop at bytes) ≡ None
+  unfolding sign long
+  seen_unknown none other = rw (drop_next bytes at is, none) grind
+
+  mod _ (none : short byte ≡ None) (u : byte ≡ 117) where
+
+    pub seen_no_digits : hex4 (drop (at + 1) bytes) ≡ None → sign (drop at bytes) ≡ None
+    unfolding sign long first_half
+    seen_no_digits found = rw (drop_next bytes at is, none, found) grind
+
+    mod _ (high : ℕ) (found : hex4 (drop (at + 1) bytes) ≡ Some high) where
+
+      pub seen_single : (high < 55296) ⊎ (57344 ≤ high) → sign (drop at bytes) ≡ Some (high, 5)
+      unfolding sign long first_half
+      seen_single way = rw (drop_next bytes at is, none, found) grind
+
+      pub seen_lone_low : 56320 ≤ high → high < 57344 → sign (drop at bytes) ≡ None
+      unfolding sign long first_half
+      seen_lone_low large small = rw (drop_next bytes at is, none, found) grind
+
+      pub seen_high : 55296 ≤ high → high < 56320 → sign (drop at bytes) ≡ second high (drop (at + 5) bytes)
+      unfolding sign long first_half
+      seen_high large small =
+          let further : drop 4 (drop (at + 1) bytes) ≡ drop (at + 5) bytes =
+            drop-drop 4 (at + 1) bytes ∙ ap (λ n. drop n bytes) omega in
+          rw (sym further, drop_next bytes at is, none, found) grind
+
+pub sign_end : sign [] ≡ None
+unfolding sign
+sign_end = refl
+
+pub scalar : (n : ℕ) → n < 65536 → (n < 55296) ⊎ (57344 ≤ n) → IsScalar n
+scalar n small way = elim way [
+    | inl low ↦ inl low
+    | inr high ↦ inr (high, omega small)
+  ]
+
+pub four_small : (rest : List ℕ) (value : ℕ) → hex4 rest ≡ Some value → value < 65536
+four_small rest value found = let (a, b, c, d, _, _, are, is) = four_sound rest value found in omega (are, is)
+
+pub second_other : (high a : ℕ) (rest : List ℕ) → a ≢ 92 → second high (a ∷ rest) ≡ None
+unfolding second
+second_other high a [] _ = refl
+second_other high a (_ ∷ _) other = grind
+
+pub second_no_u : (high a b : ℕ) (rest : List ℕ) → b ≢ 117 → second high (a ∷ (b ∷ rest)) ≡ None
+unfolding second
+second_no_u high a b rest other = grind
+
+pub second_low : (high a b : ℕ) (rest : List ℕ) → a ≡ 92 → b ≡ 117
+    → second high (a ∷ (b ∷ rest)) ≡ low_half high (hex4 rest)
+unfolding second
+second_low high a b rest slash u = grind
+
+pub low_wrong : (high low : ℕ) → (low < 56320) ⊎ (57344 ≤ low) → low_half high (Some low) ≡ None
+unfolding low_half
+low_wrong high low way = grind
+
+pub low_right : (high low : ℕ) → 56320 ≤ low → low < 57344
+    → low_half high (Some low) ≡ Some (65536 + (high - 55296) * 1024 + (low - 56320), 11)
+unfolding low_half
+low_right high low large small = grind
+
+pub low_none : (high : ℕ) → low_half high None ≡ None
+unfolding low_half
+low_none high = refl
+
+-- ---- Записанное `put_text` читается обратно
+
+escaped_sign : {byte : ℕ} {written : List ℕ} → Escaped byte written → Sign [ byte ] written
+unfolding short hex
+escaped_sign quote = letter refl
+escaped_sign backslash = letter refl
+escaped_sign backspace = letter refl
+escaped_sign form_feed = letter refl
+escaped_sign line_feed = letter refl
+escaped_sign return = letter refl
+escaped_sign tab = letter refl
+escaped_sign (code {byte} small) =
+    let high : hex (digit (byte / 16)) ≡ byte / 16 = grind in
+    let low : hex (digit (byte % 16)) ≡ byte % 16 = grind in
+    let value : unit 48 48 (digit (byte / 16)) (digit (byte % 16)) ≡ byte = grind in
+    let one : encode byte ≡ [ byte ] = grind in
+    subst (λ l. Sign l [ 92, 117, 48, 48, digit (byte / 16), digit (byte % 16) ]) (ap encode value ∙ one) (single
+        {a = 48} {b = 48} {c = digit (byte / 16)} {d = digit (byte % 16)} grind (inl (omega value)))
+
+pub written_means : {text written : List ℕ} → Written text written → Means text written
+written_means end = ends
+written_means (plain a b c rest) = as_is a b c (written_means rest)
+written_means (escaped one rest) = signed (escaped_sign one) (written_means rest)

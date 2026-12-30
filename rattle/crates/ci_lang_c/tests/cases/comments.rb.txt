@@ -1,0 +1,99 @@
+F f1 | A#f1 | 3-8 | (a, # e\n     b) | - | - | - | - | - | 47978f4e9692
+F f2 | A.f2 | 9-10 | - | - | - | - | - | - | fa7ae4a761ec
+F f3 | A.f3 | 11-12 | () | - | - | - | - | - | 78d7790edcb1
+F f4 | A#f4 | 13-27 | a, b | - | - | - | - | - | c59ec42c744b
+F f5 | A#f5 | 32-33 | - | - | # doc\n=begin\n doc2\n=end | - | - | - | 3da35bb61fdd
+F f6 | A#f6 | 36-38 | - | - | # doc of f6 | - | - | - | ebc37f2d6656
+F f9 | A#f9 | 46-46 | - | - | # m | - | - | - | 4fe9aa861de3
+F f10 | A#f10 | 48-48 | - | - | - | - | - | - | c61bf4a45e42
+F f11 | - | 56-56 | - | - | - | - | - | - | 6a056e03b340
+F f12 | D#f12 | 60-60 | - | - | - | - | - | - | e67e1522b3fa
+F f13 | - | 62-63 | - | - | - | - | - | - | ed0484350996
+F f | - | 154-154 | (a = b [1]) | - | - | - | - | - | 8ba8a48f7c5b
+F f | - | 155-155 | - | - | - | - | - | - | 28a3ecb917ab
+C A | 1-49 | - | - | 4d86ffe01a7a
+C B::\n  C | 50-53 | - | - | 675a5e82ebc7
+C D | 58-61 | < # p\n  E | - | a8708f55c815
+I :d | - | - | require | 92
+I b.require(:c) | - | - | require | 92
+I :c | - | - | require | 92
+I :a | - | - | require | 93
+I :c | - | - | require | 93
+I :z | - | - | load | 94
+I :y | - | - | require | 94
+I :x | - | - | require | 94
+I :c | - | - | require | 95
+I :b | - | - | require | 95
+V x | [ # t\n  1, # u\n  f(2) # v\n] | 71
+V x | y | 83
+V x | f 1 | 85
+V z | case # c\n    f 1\n    when # d\n      2 then 3\n    end | 87
+V a | b [1] | 103
+V a, c | b [1] | 137
+V x | a && b [1] | 138
+V @a | b [1] | 156
+L f1 > g : 6
+L f4 > b : 15
+L f4 > b : 17
+L f4 > b : 21
+L f4 > b : 23
+L f4 > c : 25
+L f6 > g : 37
+L <module> > private : 47
+L <module> > a : 65
+L <module> > f : 73
+L <module> > f : 75
+L <module> > f : 77
+L <module> > f : 82
+L <module> > f : 86
+L <module> > f : 88
+L <module> > a : 95
+L <module> > b : 103
+L <module> > b : 104
+L <module> > b : 105
+L <module> > b : 108
+L <module> > b : 109
+L <module> > f : 112
+L <module> > b : 112
+L <module> > f : 113
+L <module> > b : 113
+L <module> > f : 114
+L <module> > b : 114
+L <module> > f : 115
+L <module> > b : 115
+L <module> > f : 116
+L <module> > b : 116
+L <module> > f : 117
+L <module> > f : 118
+L <module> > b : 119
+L <module> > b : 120
+L <module> > b : 121
+L <module> > b : 122
+L <module> > b : 123
+L <module> > b : 124
+L <module> > b : 126
+L <module> > b : 127
+L <module> > b : 128
+L <module> > b : 129
+L <module> > b : 131
+L <module> > b : 132
+L <module> > b : 133
+L <module> > f : 135
+L <module> > f : 136
+L <module> > b : 137
+L <module> > p : 139
+L <module> > b : 139
+L <module> > c : 141
+L <module> > w : 146
+L <module> > b : 148
+L <module> > super : 149
+L <module> > b : 149
+L <module> > b : 150
+L <module> > a : 151
+L <module> > b : 151
+L <module> > b : 152
+L <module> > b : 153
+L <module> > d : 153
+L <module> > b : 156
+L <module> > raise : 157
+N 158
