@@ -20,7 +20,7 @@ jobs:
     name: ${{ matrix.part }}
     runs-on: ubuntu-24.04
     # Порт повторяет ответы, сообщения и служебные файлы git 2.43, в новых версиях они другие. В Ubuntu 24.04 — именно она,
-    # а на машинах GitHub стоит последняя. Тестам оригинала и карте нужен cargo, а от версии git они не зависят.
+    # а на машинах GitHub стоит последняя. Тестам оригинала и карте нужен cargo, поэтому карте 2.43 ставится отдельно, а тесты от версии git не зависят.
     container: ${{ matrix.part != 'tests' && matrix.part != 'map' && 'ubuntu:24.04' || '' }}
     timeout-minutes: 30
     strategy:
@@ -33,6 +33,14 @@ jobs:
         run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git git-lfs procps python3 tzdata
 
       - uses: actions/checkout@v5
+
+      - name: Install git 2.43 for the map
+        if: matrix.part == 'map'
+        run: |
+          sudo apt-get update -qq
+          version=$(apt-cache madison git | grep -o '1:2\.43\.[^ ]*' | head -1)
+          sudo apt-get install -y -qq --allow-downgrades "git=$version" "git-man=$version"
+          git --version | grep -F ' 2.43.'
 
       - name: Install Rust 1.97.0
         if: matrix.part == 'tests' || matrix.part == 'map'
