@@ -1,0 +1,121 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/code-index-core",
+    "crates/code-index",
+    "crates/bsl-extension",
+    "crates/bsl-indexer",
+    "crates/bsl-parse",
+    "crates/code-index-guard",
+    "crates/code-index-copy",
+]
+
+# Общие метаданные пакетов воркспейса. Каждый крейт может переопределить.
+[workspace.package]
+version = "1.29.1"
+edition = "2021"
+license = "MIT"
+description = "Rust-native code index MCP server with first-class 1C:Enterprise (BSL) support. Static binary, tree-sitter AST for 14 languages, sub-ms search."
+
+# Общие зависимости — задаём версии один раз, крейты подключают через
+# `dep_name = { workspace = true }`. Это исключает рассинхронизацию версий
+# между core и любым приватным крейтом, который появится позже
+# (`bsl-extension`, `bsl-indexer`).
+[workspace.dependencies]
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# MCP протокол
+# До выпуска SDK с опциональным chrono: https://github.com/modelcontextprotocol/rust-sdk/pull/1474
+rmcp = { version = "3.11.0", git = "https://github.com/modelcontextprotocol/rust-sdk", rev = "9043cdfa8694d83bf506c2f3eb0313ec173edd7e", default-features = false, features = ["base64", "server", "transport-io", "transport-streamable-http-server", "macros"] }
+
+# Парсинг AST
+tree-sitter = "0.25"
+tree-sitter-python = "0.25"
+tree-sitter-javascript = "0.23"
+tree-sitter-typescript = "0.23"
+tree-sitter-java = "0.23"
+tree-sitter-rust = "0.23"
+tree-sitter-bsl = "0.1.7"
+tree-sitter-go = "0.23"
+tree-sitter-html = "0.23"
+tree-sitter-php = "0.23"
+tree-sitter-c = "0.23"
+tree-sitter-cpp = "0.23"
+tree-sitter-c-sharp = "0.23"
+tree-sitter-ruby = "0.23"
+tree-sitter-swift = "0.7"
+# tree-sitter-kotlin исключён: крейт 0.3.5 тянет несовместимое ядро tree-sitter 0.20.
+# Kotlin остаётся текстовым языком, пока не появится крейт под tree-sitter 0.25.
+
+# XML-парсинг (для выгрузок 1С)
+quick-xml = "0.41"
+
+# База данных
+rusqlite = { version = "0.41", features = ["bundled", "backup", "functions"] }
+
+# Сжатие content code-файлов (Phase 2: file_contents)
+zstd = "0.14.3"
+unicode-normalization = "0.1.25"
+
+# Сериализация
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: ответы инструментов разбираются повторно, без него последние
+# знаки дробных чисел меняются
+serde_json = { version = "1", features = ["float_roundtrip"] }
+schemars = "1"
+
+# Файловая система
+walkdir = "2"
+rayon = "1.10"
+notify = "9.0.1"
+notify-debouncer-full = "0.8"
+
+# Хеширование
+sha2 = "0.10"
+
+# Регулярные выражения (для grep_body REGEXP)
+regex = "1"
+regex-syntax = "0.8"
+
+# Glob-матчинг (для exclude_file_patterns)
+globset = "0.4"
+
+# Обработка ошибок
+anyhow = "1"
+thiserror = "2"
+
+# Логирование
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Системная информация (RAM для in-memory решения)
+sysinfo = "0.32"
+
+# Утилиты
+hex = "0.4"
+jiff = "1.0"
+
+# HTTP-сервер демона и клиент
+axum = "0.8"
+tower = "0.5"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# Конфиг и пути
+toml = "0.8"
+toml_edit = "0.22"   # запись обратно в daemon.toml с сохранением комментариев и форматирования
+dirs = "5"
+
+# Атомарная подмена Arc<...> для горячей перезагрузки конфига
+arc-swap = "1"
+
+# Тесты
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

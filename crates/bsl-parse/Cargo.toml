@@ -1,0 +1,14 @@
+[package]
+name = "bsl-parse"
+version = "0.8.0"
+edition = "2021"
+license = "MIT"
+description = "Единый слой разбора BSL: нормализация под грамматику, дерево tree-sitter-bsl, текстовая страховка"
+
+[dependencies]
+tree-sitter = { workspace = true }
+tree-sitter-bsl = { workspace = true }
+
+# Процессорное время потока для предела разбора.
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"

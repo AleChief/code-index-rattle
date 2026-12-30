@@ -1,0 +1,271 @@
+use anyhow::Result;
+
+use super::types::ParseResult;
+use super::LanguageParser;
+
+/// Парсер C++-файлов. Использует общий обход из `c.rs` с флагом `is_cpp = true`
+/// (грамматика tree-sitter-cpp — надмножество C: те же function_definition/
+/// call_expression/preproc_include плюс class_specifier с телом-методами и namespace).
+pub struct CppParser;
+
+impl Default for CppParser {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl CppParser {
+    pub fn new() -> Self {
+        CppParser
+    }
+}
+
+impl LanguageParser for CppParser {
+    fn language_name(&self) -> &str {
+        "cpp"
+    }
+
+    fn file_extensions(&self) -> &[&str] {
+        // `.h` тоже заявляем: в C++-репо заголовки почти всегда C++-ные.
+        // Кто победит на `.h` — определяется порядком регистрации в ParserRegistry.
+        &["cpp", "cxx", "cc", "hpp", "hxx", "hh", "h"]
+    }
+
+    fn parse(&self, source: &str, _file_path: &str) -> Result<ParseResult> {
+        super::c::parse_c(source, true)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::parser::LanguageParser;
+
+    #[test]
+    fn test_parse_cpp_class_method() {
+        let parser = CppParser::new();
+        let source = r#"
+class Widget {
+public:
+    int compute(int x) {
+        return helper(x);
+    }
+};
+"#;
+        let result = parser.parse(source, "test.cpp").unwrap();
+        assert!(result.classes.iter().any(|c| c.name == "Widget"));
+        assert!(result.functions.iter().any(|f| f.name == "compute"));
+        assert!(result.calls.iter().any(|c| c.callee == "helper"));
+    }
+
+    #[test]
+    fn test_parse_cpp_free_function() {
+        let parser = CppParser::new();
+        let source = r#"
+namespace app {
+    void start() {
+        init();
+    }
+}
+"#;
+        let result = parser.parse(source, "test.cpp").unwrap();
+        assert!(result.functions.iter().any(|f| f.name == "start"));
+        assert!(result.calls.iter().any(|c| c.callee == "init"));
+    }
+
+    /// Вызовы с пространством имён и с параметрами шаблона дают одно ребро с
+    /// голым именем, а приведения типов вызовами не считаются.
+    #[test]
+    fn test_parse_cpp_qualified_and_template_calls() {
+        let parser = CppParser::new();
+        let source = r#"
+void m() {
+    ns::inNs();
+    a::b::inDeep();
+    ::inGlobal();
+    inTpl<int>(1);
+    ns::inNsTpl<int>(1);
+    p->inMember<int>(2);
+    plain();
+    static_cast<int>(inCast());
+    dynamic_cast<A*>(p);
+    const_cast<A*>(p);
+    reinterpret_cast<A*>(p);
+}
+"#;
+        let result = parser.parse(source, "test.cpp").unwrap();
+        let names: Vec<&str> = result.calls.iter().map(|c| c.callee.as_str()).collect();
+        assert_eq!(
+            names,
+            ["inNs", "inDeep", "inGlobal", "inTpl", "inNsTpl", "inMember", "plain", "inCast"]
+        );
+        assert!(result.calls.iter().all(|c| c.caller == "m"));
+    }
+
+    /// Ветка `else if` после `#else` функцией не считается, а вызовы в ней — вызовы
+    /// окружающей функции. `short()` — приведение типа (#194).
+    #[test]
+    fn test_parse_cpp_reserved_words_are_not_functions() {
+        let parser = CppParser::new();
+        let source = r#"
+void m(int a, int b) {
+  if (a) { g(); }
+#ifdef Q
+  else if (a) { g(); }
+#else
+  else if (b) { h(); }
+#endif
+  int c = short() + unsigned();
+}
+"#;
+        let result = parser.parse(source, "a.cpp").unwrap();
+        let names: Vec<&str> = result.functions.iter().map(|f| f.name.as_str()).collect();
+        assert_eq!(names, ["m"]);
+        let mut calls: Vec<(&str, &str)> = result
+            .calls
+            .iter()
+            .map(|c| (c.caller.as_str(), c.callee.as_str()))
+            .collect();
+        calls.sort();
+        assert_eq!(calls, [("m", "g"), ("m", "g"), ("m", "h")]);
+    }
+
+    /// Код глубже предела обхода отмечен как разобранный не полностью (#194).
+    #[test]
+    fn too_deep_file_is_marked_incomplete() {
+        let parser = CppParser::new();
+        let deep = format!("void deep() {{ out << f(){}; }}\n", " << 1".repeat(520));
+        let result = parser.parse_guarded(&deep, "a.cpp").unwrap();
+        let reason = result.incomplete.map(|issue| issue.reason);
+        assert_eq!(
+            reason.as_deref(),
+            Some(crate::parser::types::PARSE_TOO_DEEP)
+        );
+        let flat = parser.parse_guarded("void m() { f(); }", "a.cpp").unwrap();
+        assert_eq!(flat.incomplete, None);
+    }
+
+    /// Предки записываются без уровня доступа, тип перечисления предком не считается (#212).
+    #[test]
+    fn test_parse_cpp_bases() {
+        let parser = CppParser::new();
+        let source = r#"
+class Base {};
+class Child : public Base { };
+struct Many final : Base, virtual public ns::Other, private Tpl<int> { };
+enum class Color : int { Red };
+"#;
+        let result = parser.parse(source, "test.cpp").unwrap();
+        let bases: Vec<(&str, Option<&str>)> = result
+            .classes
+            .iter()
+            .map(|c| (c.name.as_str(), c.bases.as_deref()))
+            .collect();
+        assert_eq!(
+            bases,
+            [
+                ("Base", None),
+                ("Child", Some("Base")),
+                ("Many", Some("Base, ns::Other, Tpl<int>")),
+                ("Color", None),
+            ]
+        );
+    }
+
+    /// Операции записываются под своим именем, а не под именем параметра.
+    #[test]
+    fn test_parse_cpp_operators() {
+        let parser = CppParser::new();
+        let source = r#"
+struct T {
+    operator bool() { return true; }
+    operator const char*() const { return text; }
+    T& operator=(const T& other) { return *this; }
+    int operator()(int x) { return x; }
+};
+T operator+(T a, T b) { return a; }
+T T::operator-(T b) { return b; }
+void T::method(int c) { }
+template <class T> Vec<T>& Vec<T>::operator=(const Vec<T>& other) { return *this; }
+template <class T> void Vec<T>::push(T value) { }
+"#;
+        let result = parser.parse(source, "test.cpp").unwrap();
+        let names: Vec<&str> = result.functions.iter().map(|f| f.name.as_str()).collect();
+        assert_eq!(
+            names,
+            [
+                "operator bool",
+                "operator const char*",
+                "operator=",
+                "operator()",
+                "operator+",
+                "operator-",
+                "method",
+                "operator=",
+                "push",
+            ]
+        );
+        assert_eq!(
+            result.functions[0].qualified_name.as_deref(),
+            Some("T::operator bool")
+        );
+        assert_eq!(result.functions[4].args.as_deref(), Some("(T a, T b)"));
+    }
+
+    /// Имя операции из запроса приводится к тому же виду, что пишет разбор.
+    #[test]
+    fn test_canonical_operator() {
+        let canonical = crate::parser::c::canonical_operator;
+        for (name, expected) in [
+            ("operator <<", "operator<<"),
+            (" operator  ++ ", "operator++"),
+            ("Vec<T>::operator ( )", "Vec<T>::operator()"),
+            (
+                "operator std::map<int, char>",
+                "operator std::map<int,char>",
+            ),
+            ("operator new []", "operator new[]"),
+        ] {
+            assert_eq!(canonical(name).as_deref(), Some(expected), "{name}");
+        }
+        for name in [
+            "operator",
+            "operator_name",
+            "my_operator <<",
+            "Каталог.operator <<",
+        ] {
+            assert_eq!(canonical(name), None, "{name}");
+        }
+    }
+
+    /// Пробелы в имени операции её не раздваивают.
+    #[test]
+    fn test_parse_cpp_operator_spacing() {
+        let parser = CppParser::new();
+        let source = r#"
+Out& operator <<(Out& out, T value) { return out; }
+Out& operator<<(Out& out, U value) { return out; }
+T& T::operator  ++ () { return *this; }
+void* operator  new(size_t size) { return get(size); }
+void operator delete [](void* p) { put(p); }
+struct S { operator const char *() const { return text; } };
+struct D { operator const  char* () const { return text; } };
+S::operator unsigned  long() const { return 1; }
+"#;
+        let result = parser.parse(source, "test.cpp").unwrap();
+        let names: Vec<&str> = result.functions.iter().map(|f| f.name.as_str()).collect();
+        assert_eq!(
+            names,
+            [
+                "operator<<",
+                "operator<<",
+                "operator++",
+                "operator new",
+                "operator delete[]",
+                "operator const char*",
+                "operator const char*",
+                "operator unsigned long",
+            ]
+        );
+    }
+}
