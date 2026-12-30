@@ -6,7 +6,7 @@
 настроек, запустить и подключить к клиенту ИИ (Claude Code, Cursor, VS Code и
 другие клиенты MCP). Права администратора не нужны.
 
-Автоматическая установка одной командой — `install.ps1`, см. [README](../README.md#установка).
+Автоматическая установка одной командой — `install.ps1`, см. [README](https://github.com/Regsorm/code-index-mcp/blob/v1.29.1/README.md#установка).
 
 ## Как это устроено
 
@@ -242,4 +242,4 @@ C:\tools\code-index\bsl-indexer.exe daemon status
 | Клиент не видит инструменты | Сервер не запущен (вариант А) или клиент не перезапущен после правки `.mcp.json` |
 | Папка в `daemon status` без `[ready]` | Идёт первая индексация — дождитесь; ход виден в `daemon.log` |
 
-Полное руководство: [README_RU.md](../README_RU.md).
+Полное руководство: [README_RU.md](https://github.com/Regsorm/code-index-mcp/blob/v1.29.1/README_RU.md).

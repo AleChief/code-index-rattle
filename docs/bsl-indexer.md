@@ -1,6 +1,6 @@
 # bsl-indexer — code-index с поддержкой 1С:Предприятие
 
-`bsl-indexer` — приватная сборка [code-index](../README_RU.md), которая дополнительно умеет:
+`bsl-indexer` — приватная сборка [code-index](https://github.com/Regsorm/code-index-mcp/blob/v1.29.1/README_RU.md), которая дополнительно умеет:
 
 * парсить XML-выгрузку конфигурации 1С (`Configuration.xml`, `Forms/*.xml`, `EventSubscriptions/*.xml`);
 * строить граф вызовов BSL-процедур с тремя типами рёбер (`direct`, `subscription`, `form_event`);
@@ -188,5 +188,5 @@ enrichment: attempted=5, written=4, empty=1, failed=0
 
 ## Связанные документы
 
-* [README_RU.md](../README_RU.md) — общий обзор code-index (универсальная часть).
+* [README_RU.md](https://github.com/Regsorm/code-index-mcp/blob/v1.29.1/README_RU.md) — общий обзор code-index (универсальная часть).
 * [bsl-indexer-architecture.md](bsl-indexer-architecture.md) — полное ТЗ workspace-refactor + дизайн-решения по 5 этапам.

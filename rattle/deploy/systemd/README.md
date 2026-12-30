@@ -1,6 +1,6 @@
 # Порт как служба systemd
 
-Программа называется `bsl-indexer`, как у оригинала; это файл `ci_mcp` из сборки порта.
+Файл `ci_mcp` из сборки ставится под именем `bsl-indexer`.
 
 ```bash
 sudo useradd --system --home-dir /var/lib/code-index code-index
@@ -17,7 +17,7 @@ sudo systemctl enable --now bsl-indexer-daemon bsl-indexer-serve
   `/var/lib/code-index` (`ProtectSystem=strict`).
 - Состояние: `CODE_INDEX_HOME=/var/lib/code-index bsl-indexer daemon status`. Журнал: `journalctl -u bsl-indexer-daemon`.
 - `systemctl stop` останавливает сразу. Правки, сделанные без демона, он находит при следующем запуске.
-- `bsl-indexer daemon start` службу не заменяет: порт не запускает другие процессы (в std Rattle этого нет) и только подсказывает команду.
+- `bsl-indexer daemon start` службу не заменяет: сервер не запускает другие процессы (в std Rattle этого нет) и только подсказывает команду.
 - Живая проверка: `rattle/deploy/systemd/test-systemd.sh` ставит службы по этим шагам в контейнер с systemd (`--privileged`) и проверяет
   запуск, ответ, правку, перезапуск, `kill -KILL` демона и отказ записи в репозиторий. Прошла 29.12.2026 с программой cargo и с
   доказанной `ci_mcp.o3` (образ `jrei/systemd-debian:12`, cgroup v1).

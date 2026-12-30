@@ -6,7 +6,7 @@ Installation without scripts or npm: download one file, put it into a folder,
 create a settings file, start it and connect your AI client (Claude Code, Cursor,
 VS Code and other MCP clients). No administrator rights are required.
 
-One-command automatic installation — `install.ps1`, see [README](../README_EN.md#quick-start).
+One-command automatic installation — `install.ps1`, see [README](https://github.com/Regsorm/code-index-mcp/blob/v1.29.1/README_EN.md#quick-start).
 
 ## How it works
 
@@ -245,4 +245,4 @@ Program messages are in Russian; the key phrase is given in the first column.
 | Client does not see the tools | The server is not running (option A) or the client was not restarted after editing `.mcp.json` |
 | Folder in `daemon status` has no `[ready]` | First indexing is in progress — wait; progress is visible in `daemon.log` |
 
-Full guide: [README_EN.md](../README_EN.md).
+Full guide: [README_EN.md](https://github.com/Regsorm/code-index-mcp/blob/v1.29.1/README_EN.md).
