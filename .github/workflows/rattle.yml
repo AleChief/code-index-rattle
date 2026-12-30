@@ -56,6 +56,14 @@ jobs:
         with:
           workspaces: rattle
 
+      # Тесты сверяют порт с git 2.43, а на машинах GitHub стоит последний: в нём ответы другие.
+      - name: Install git 2.43
+        run: |
+          sudo apt-get update -qq
+          version=$(apt-cache madison git | grep -o '1:2\.43\.[^ ]*' | head -1)
+          sudo apt-get install -y -qq --allow-downgrades "git=$version" "git-man=$version"
+          git --version | grep -F ' 2.43.'
+
       - name: Check the port
         run: rattle/scripts/check.sh
 
