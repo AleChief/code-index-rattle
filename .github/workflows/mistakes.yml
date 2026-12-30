@@ -1,0 +1,130 @@
+name: Mistakes
+
+# Опыт: одинаковые ошибки нарочно вносятся в основу на Rust и в порт. Кто их заметит: тесты, карта или компилятор Rattle.
+# Ошибки основы - tools/mistakes/original.txt, порта - rattle/crates/ci_proved/mutants. Итоговую таблицу печатает задача table.
+
+on:
+  push:
+    branches:
+      - experiment
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mistakes
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  original:
+    name: Original ${{ matrix.share }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h /
+
+      - name: Install Rust 1.94.1
+        uses: dtolnay/rust-toolchain@1.94.1
+
+      - name: Install cargo-nextest
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest@0.9.145
+
+      - name: Make the mistakes one by one
+        run: python3 tools/mistakes/run.py original ${{ matrix.share }}/3 original-${{ matrix.share }}.jsonl
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mistakes-original-${{ matrix.share }}
+          path: '*.jsonl'
+
+  port:
+    name: Port ${{ matrix.share }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h /
+
+      - name: Install Rust 1.97.0
+        uses: dtolnay/rust-toolchain@1.97.0
+
+      - name: Make the mistakes one by one
+        run: python3 tools/mistakes/run.py port ${{ matrix.share }}/8 port-${{ matrix.share }}.jsonl
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mistakes-port-${{ matrix.share }}
+          path: '*.jsonl'
+
+  compiler:
+    name: Compiler, ${{ matrix.file }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        file: [arguments, bound, checksum, cut, filter, glob, graph, state, units, window]
+    env:
+      RATTLE: ${{ github.workspace }}/../rattle-lang/rattle
+      RATTLE_COMPILER_URL: ${{ vars.RATTLE_COMPILER_URL }}
+      RATTLE_COMPILER_SHA256: ${{ vars.RATTLE_COMPILER_SHA256 }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h /
+
+      - name: Get the Rattle compiler
+        run: rattle/scripts/fetch-compiler.sh "$GITHUB_WORKSPACE/../rattle-lang"
+
+      # Без этого шага отказ неисправной сборки сошёл бы за замеченную ошибку.
+      - name: Prove the code without mistakes
+        run: rattle/scripts/prove.sh //crates/ci_proved
+
+      - name: Make the mistakes one by one
+        run: |
+          set -o pipefail
+          python3 rattle/scripts/proof-mutants.py rattle rattle/crates/ci_proved/mutants/${{ matrix.file }}.txt | tee proof-${{ matrix.file }}.txt
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mistakes-proof-${{ matrix.file }}
+          path: proof-*.txt
+
+  table:
+    name: Who noticed
+    needs: [original, port, compiler]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mistakes-*
+          path: found
+
+      - name: Print the table
+        run: python3 tools/mistakes/table.py found | tee "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,64 @@
+== cut: на границе список полный, а отметка стоит
+@@ crates/code-index-core/src/mcp/page.rs
+    let has_more = rows.len() > want;
+->
+    let has_more = rows.len() >= want;
+== window: страница на одну запись длиннее
+@@ crates/code-index-core/src/mcp/page.rs
+    rows.truncate(want);
+    PageInfo::open(offset, rows.len(), has_more)
+->
+    rows.truncate(want.saturating_add(1));
+    PageInfo::open(offset, rows.len(), has_more)
+== window: продолжение есть и на последней странице
+@@ crates/code-index-core/src/mcp/page.rs
+            has_more: offset.saturating_add(shown) < total,
+->
+            has_more: offset.saturating_add(shown) <= total,
+== window: страница начинается на запись позже смещения
+@@ crates/code-index-core/src/mcp/page.rs
+    rows.drain(..offset.min(total));
+->
+    rows.drain(..(offset + 1).min(total));
+== cut: обрезанный список без отметки
+@@ crates/code-index-core/src/mcp/cap.rs
+    page.has_more = offset + page.shown < total;
+->
+    page.has_more = false;
+== judge: отрицательное число принимается
+@@ crates/code-index-core/src/mcp/args.rs
+        if value.as_i64().is_some_and(|number| number < 0) && !unknown.contains(name) {
+->
+        if value.as_i64().is_some_and(|number| number == i64::MIN) && !unknown.contains(name) {
+== listed: не смотрит последнее место
+@@ crates/code-index-core/src/mcp/args.rs
+        if !allowed.contains(value) {
+->
+        if !allowed.iter().rev().skip(1).any(|one| one == value) {
+== bound: выше верхней границы остаётся как есть
+@@ crates/code-index-core/src/storage/mod.rs
+        let depth = max_depth.clamp(1, 10);
+        let mut near: Option<DirectCallers> = None;
+->
+        let depth = max_depth.max(1);
+        let mut near: Option<DirectCallers> = None;
+== linked: путь длиной в предел негоден
+@@ crates/code-index-core/src/storage/mod.rs
+            if d >= depth_limit {
+->
+            if d + 1 >= depth_limit {
+== levels: ребро последнего уровня не отмечается
+@@ crates/code-index-core/src/storage/mod.rs
+                 WHERE t.depth < ?2
+->
+                 WHERE t.depth + 1 < ?2
+== may_answer: отвечает по графу, пока он досчитывается
+@@ crates/code-index-core/src/mcp/tools.rs
+        Ok(Some(false)) => true,
+->
+        Ok(Some(false)) => false,
+== chosen: берёт всё подряд
+@@ crates/code-index-core/src/mcp/tools.rs
+        Some(m) => matches_with(m, &lookup_path(storage, file_id)),
+->
+        Some(m) => matches_with(m, &lookup_path(storage, file_id)) || file_id >= 0,
