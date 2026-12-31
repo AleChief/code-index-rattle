@@ -1,6 +1,9 @@
-[![Инфостарт](https://infostart.ru/bitrix/templates/sandbox_empty/assets/tpl/abo/img/logo.svg)](https://infostart.ru/public/2893247/)
+[![Инфостарт](https://infostart.ru/bitrix/templates/sandbox_empty/assets/tpl/abo/img/logo.svg)](https://infostart.ru/public/2896194/)
 
-Статья на Инфостарте: [Карта ошибок MCP-серверов для 1С: промышленный контроль в open source](https://infostart.ru/public/2893247/)
+Статьи на Инфостарте:
+
+- [MCP-сервер для 1С на Rattle: обещания проверяет компилятор](https://infostart.ru/public/2896194/) - об этом проекте;
+- [Карта ошибок MCP-серверов для 1С: промышленный контроль в open source](https://infostart.ru/public/2893247/) - о карте, которой он проверен.
 
 # code-index-rattle
 
